@@ -1,0 +1,169 @@
+/* telephone.css — le hub complet sur le téléphone (lot 91) : barre du bas, en-tête d'une ligne, page « Tout »,
+   semaine jour par jour. Structure ajoutée par js/telephone.js.
+   Deux conditions : 760 px de large au plus, et la classe « tel » posée par theme.js (absente dans une
+   appli Android d'avant la barre, qui affiche encore la sienne). Rien ne change sur un ordinateur. */
+.tb,.tout,.tel-accueil,.tel-loupe,.tel-pli,.sem-liste,.af-ligne.af-tel{display:none}
+@media (max-width:760px){
+  html.tel{--tete:58px;--tb-h:calc(64px + env(safe-area-inset-bottom,0px));scroll-padding-top:120px}
+  .tel body{background:var(--feuille) !important}
+  .tel .menu,.tel .menu-voile,.tel .barre-menu{display:none !important}
+  .tel .feuille{padding:0 12px calc(var(--tb-h) + 22px)}
+
+  /* En-tête : une ligne */
+  .tel .feuille > .barre{height:var(--tete);padding:0;margin:0 -12px;padding-inline:12px;gap:8px;flex-wrap:nowrap;background:var(--feuille);z-index:30}
+  .tel .tel-accueil{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:3px;background:none}
+  .tel .tel-accueil img{width:32px;height:32px}
+  .tel .barre-lieu{font-size:21px}
+  .tel .barre-droite{gap:8px;margin:0}
+  .tel .tel-loupe{display:grid}
+  .tel .barre .bt-rond.grand,.tel .barre #btn-ajouter{width:44px;height:44px;min-height:44px;padding:0;border-radius:3px}
+  .tel .barre #btn-ajouter{font-size:0;gap:0}
+  .tel .barre .rq{display:none}
+  .tel.cherche .barre .rq{display:block;position:absolute;left:12px;right:12px;top:7px;z-index:3;flex:none}
+  .tel.cherche .barre-lieu,.tel.cherche .barre-droite,.tel.cherche .tel-accueil{visibility:hidden}
+
+  /* Phrase du jour et action : une ligne qui défile ; onglets : restent en haut */
+  .tel .feuille > .cat-tete{position:sticky;top:calc(var(--tete) - var(--sous));z-index:25;--sous:48px;display:flex;flex-wrap:wrap;gap:0;margin:0 -12px 12px;padding:0 12px;background:var(--feuille)}
+  .tel .cat-tete[hidden]{display:none !important}
+  .tel .cat-tete::after{display:none}
+  .tel .cat-tete.sans-sous{--sous:0px}
+  .tel .cat-noms{flex:1 1 45%;height:var(--sous);display:flex;align-items:center;overflow:hidden}
+  .tel .cat-noms p{font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tel #cat-action{flex:none;min-height:38px;margin-left:10px;padding:0 13px;font-size:13.5px}
+  .tel .cat-onglets{flex:1 1 100%;border-radius:0;margin:0 -12px;max-width:none;padding:4px 12px 8px;gap:7px;background:none;scroll-padding:0 40px;mask-image:linear-gradient(90deg,transparent 0,#000 14px calc(100% - 30px),transparent)}
+  .tel .cat-onglets a{min-height:40px;padding:0 15px;border-radius:3px;background:var(--rail);font-size:14px}
+  html.tel .feuille .cat-onglets a[aria-current]{background:var(--plein);color:var(--plein-txt);box-shadow:none}
+  .tel #jour{padding-top:4px}
+
+  /* Barre du bas */
+  .tel .tb{position:fixed;inset:auto 0 0;z-index:70;display:flex;height:var(--tb-h);padding:0 4px env(safe-area-inset-bottom,0px);background:var(--menu);color:var(--menu-txt)}
+  .tel .tb a,.tel .tb button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:inherit;font:600 12px/1.1 var(--body);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tel .tb span{position:relative;display:grid;place-items:center;width:54px;height:30px;border-radius:3px}
+  .tel .tb [aria-current] span{background:var(--menu-actif);color:var(--menu-actif-txt)}
+  .tel .tb [aria-current]{color:var(--menu-actif)}
+  .tel .tb i{position:absolute;top:-3px;right:4px;min-width:18px;padding:0 5px;border-radius:3px;background:var(--pastille);color:var(--pastille-txt);font:600 11px/18px var(--body);text-align:center}
+  .tel .tb i[hidden]{display:none}
+  .tel.ecrit .tb{display:none}
+  .tel .hub-message{bottom:calc(var(--tb-h) + 14px);width:max-content}
+
+  /* Tout : les autres catégories et leurs pages */
+  .tel .tout{position:fixed;inset:0 0 var(--tb-h);z-index:65;overflow:auto;overscroll-behavior:contain;padding:0 12px 24px;background:var(--feuille)}
+  .tel.montre-tout .tout{display:block}
+  .tel.montre-tout{overflow:hidden}
+  .tel .tout h1{position:sticky;top:0;z-index:2;display:flex;align-items:center;height:var(--tete);font:600 21px/1 var(--display);background:var(--feuille)}
+  .tel .tout h2{margin:20px 2px 9px;font:600 14px/1.3 var(--body);color:var(--muted)}
+  .tel .to-bloc{margin-bottom:9px;padding:6px 12px 12px;border-radius:3px;background:var(--card);box-shadow:var(--ombre)}
+  .tel .to-bloc.seul{padding-bottom:6px}
+  .tel .to-titre{display:flex;align-items:center;gap:12px;min-height:50px;font-weight:600;font-size:16px;color:var(--txt);text-decoration:none}
+  .tel .to-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:3px;background:var(--c,var(--plein));color:var(--sur-c)}
+  .tel .to-pages{display:flex;flex-wrap:wrap;gap:7px}
+  .tel .to-pages a{display:flex;align-items:center;min-height:40px;padding:0 13px;border-radius:3px;background:var(--bg-2);color:var(--txt);font-size:14px;font-weight:500;text-decoration:none}
+  .tel .to-tel{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .tel .to-tel button,.tel .to-tel a{display:flex;align-items:center;gap:11px;min-height:58px;padding:8px 12px;border:0;border-radius:3px;background:var(--card);box-shadow:var(--ombre);color:var(--txt);font:600 14px/1.25 var(--body);text-align:left;text-decoration:none;cursor:pointer}
+
+  /* Formulaires repliés : un bouton les ouvre */
+  .tel .tel-pli{display:flex;width:100%;margin:14px 0}
+  .tel .tel-pli.secondaire{background:var(--card)}
+  .tel .tel-plie{display:none !important}
+
+  /* Champs : 16 px, sinon le téléphone agrandit la page quand on écrit */
+  .tel .feuille input:not([type=checkbox]):not([type=radio]),.tel .feuille select,.tel .feuille textarea{font-size:16px}
+  .tel .card-head .sub{font-size:13px}
+  .tel .card > .card-head{margin-bottom:12px}
+
+  /* Navi : la conversation prend tout l'écran */
+  html.tel[data-cat="navi"][data-page="discussion"] .feuille{padding-bottom:var(--tb-h)}
+  html.tel[data-page="discussion"] #navi-card{display:flex;flex-direction:column;height:calc(100dvh - var(--tete) - 52px - 12px - var(--tb-h));min-height:330px;margin:0 -12px !important;padding:0 12px 8px;border-radius:3px 3px 0 0;box-shadow:none}
+  html.tel.ecrit[data-page="discussion"]{--tb-h:0px}
+  .tel #navi-card > .card-head{min-height:52px;margin:0;gap:8px}
+  .tel #navi-card > .card-head h3{display:none}
+  .tel #navi-card > .card-head .sub{order:2;margin-left:auto;flex:none}
+  .tel #navi-card .tel-convs{display:flex;order:1;flex:1 1 0;min-width:0;min-height:40px;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--bord);border-radius:3px;background:var(--champ);font:600 14px/1.2 var(--body);cursor:pointer}
+  .tel .tel-convs b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+  .tel #navi-card > .card-head .icon-btn{order:3}
+  .tel #navi-card .navi-cadre{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
+  .tel #navi-card .navi-col-liste{display:none}
+  .tel #navi-card.liste .navi-col-liste{display:flex;flex:1 1 0;min-height:0}
+  .tel #navi-card.liste .navi-col-chat{display:none}
+  .tel #navi-card .navi-liste{max-height:none;flex:1 1 0}
+  .tel #navi-card .navi-conv{min-height:56px} .tel #navi-card .navi-conv-titre{font-size:15px}
+  .tel #navi-card .navi-col-chat{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
+  .tel #navi-card .navi-fil{flex:1 1 0;min-height:0;max-height:none;height:auto}
+  .tel #navi-card .navi-saisie{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-end;gap:8px;margin-top:8px}
+  .tel #navi-card .navi-texte{flex:1 1 0;min-width:0;height:48px;min-height:48px;padding:11px 14px;resize:none}
+  .tel #navi-card .navi-saisie .inv-add{flex:none;width:48px;height:48px;padding:0;font-size:0;border-radius:3px}
+  .tel #navi-envoyer::before{content:"➤";font-size:18px} .tel #navi-stop::before{content:"■";font-size:18px}
+  .tel #navi-card .navi-pied{display:none}
+
+  /* Finance */
+  .tel .fin-controls{gap:10px;margin-bottom:12px}
+  .tel .fin-nav button,.tel #fb-prev,.tel #fb-next{min-width:44px;min-height:44px}
+  .tel .fin-resume{display:grid !important;grid-template-columns:1fr 1fr;gap:8px}
+  .tel .fin-resume > :last-child{grid-column:1/-1;order:-1}
+  .tel .fin-resume > *{min-width:0} .tel .fin-resume *{white-space:nowrap}
+  .tel #fin-donut{margin-inline:auto}
+
+  /* Frigo : une ligne par produit */
+  .tel .fr-tuiles{gap:8px}
+  .tel .fr-tuile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:11px 11px 11px 14px;align-items:center}
+  .tel .fr-tuile .fr-haut{grid-column:1;justify-content:flex-start;flex-wrap:wrap;gap:0 9px}
+  .tel .fr-tuile .fr-etat{grid-column:1}
+  .tel .fr-tuile .fr-jauge,.tel .fr-tuile .meta{display:none}
+  .tel .fr-tuile .fr-actions{grid-column:2;grid-row:1/3;margin:0}
+  .tel .fr-tuile .fr-actions .bt-vide{padding:0 13px;font-size:14px}
+  .tel .fr-tuile .stock-manger-form{grid-column:1/-1}
+  .tel .fr-rayon{margin-top:14px}
+
+  /* Séances, recettes, agenda */
+  .tel .spt-ligne,.tel .spt-item{min-height:56px}
+  .tel .rec-grille .rec-photo:empty{display:none}
+  .tel .sem-defile{display:none} .tel .sem-liste{display:block}
+  .tel .ag-chip,.tel .obs-bt{min-height:40px}
+
+  .tel .tel-convs svg{transform:rotate(90deg)}
+  .tel #appli-sport-panel{order:9}
+  .tel .rec-grille .rec-actions button,.tel .sys-lien{min-height:40px}
+ .tel .rec-photo:not(:has(img)){height:48px;min-height:0;font-size:0} .tel .fin-filtres .tel-pli{margin:0} 
+
+  .tel .ac-ligne{flex-wrap:nowrap} .tel .ac-ligne .ac-txt{flex:1 1 0}
+  .tel #navi-card > .card-head #navi-sub.ok{display:none}
+
+  /* Finance : l'évolution du patrimoine passe à la ligne au lieu de dépasser (360 px, thème Classique) */
+  .tel .fin-patri > div{max-width:100%}
+
+  /* Agenda : la semaine jour par jour */
+  .tel .sem-tete h3{flex:1 1 100%} .tel .sem-nav{margin-left:0;width:100%} .tel #sem-auj{flex:1}
+  .tel .sl-jour{padding:12px 0 6px;border-top:1px solid var(--line)}
+  .tel .sl-tete{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--txt);font:600 15px/1.3 var(--body);text-align:left;cursor:pointer}
+  .tel .sl-tete em{padding:2px 9px;border-radius:3px;background:var(--agenda);color:var(--sur-c);font:600 12px/1.6 var(--body)}
+  .tel .sl-ev{display:grid;grid-template-columns:50px 4px minmax(0,1fr);gap:0 11px;padding:7px 0;align-items:center}
+  .tel .sl-ev time{font-size:13.5px;font-weight:600;line-height:1.35} .tel .sl-ev time span{display:block;font-weight:400;color:var(--muted)}
+  .tel .sl-ev i{align-self:stretch;min-height:34px;border-radius:3px;background:var(--ev)}
+  .tel .sl-ev b,.tel .sl-ev small{display:block;overflow-wrap:anywhere} .tel .sl-ev b{font-weight:600} .tel .sl-ev small{font-size:13px;color:var(--muted)}
+  .tel .sl-rien{padding:0 0 8px;color:var(--muted);font-size:14px}
+  .tel .sl-passes > summary{min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600;font-size:14px;cursor:pointer}
+  .tel .af-tel{display:flex}
+  .tel .to-tel small{display:block;color:var(--muted);font-weight:400;font-size:12.5px} .tel .to-tel small:empty{display:none}
+
+  /* Lot 93 : retouches vues page par page à 360 et 393 px */
+  .tel .card-head h3{flex:0 1 auto;min-width:0} .tel .card-head .sub{flex:0 1 auto;text-align:right}
+  .tel .mj-head{gap:8px 12px;justify-content:flex-start} .tel .mj-head .nav{display:flex;gap:6px}
+  .tel .mj-head .nav i{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-2);border-radius:3px;background:var(--card);font-style:normal;font-size:16px;cursor:pointer}
+  .tel .mj-head label.mj-date{flex:1 1 100%} .tel #mj-date{font-weight:600;font-size:15px;color:var(--txt)}
+  .tel .nu-ligne{flex-wrap:nowrap} .tel .nu-seances{flex:1 1 0;min-width:0}
+  .tel .fb-ligne{grid-template-columns:minmax(0,1fr) 92px 44px}
+  .tel .fb-ligne .fb-jauge-zone{grid-column:1/-1;order:3}
+  .tel .agc-ligne{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:6px 10px}
+  .tel .agc-ligne .agc-texte{min-width:0} .tel .agc-ligne .inv-check{grid-column:2;grid-row:2}
+  .tel .agc-ligne .icon-btn{grid-column:3;grid-row:1} .tel .agc-ligne > .agc-url,.tel .agc-ligne > .agc-err{grid-column:1/-1}
+  .tel .rec-card .rec-edit{right:58px}
+  .tel .inv-check:has(> input){display:flex;flex-wrap:nowrap;align-items:center;gap:9px} .tel .inv-check > input{flex:none}
+  .tel #spt-filtre{display:flex;width:100%} .tel #spt-filtre button{flex:1 1 auto;padding-inline:6px;white-space:nowrap}
+  .tel .fc-carte{position:relative} .tel .fc-actions .obs-bt{flex:1 1 0;padding-inline:8px;white-space:nowrap}
+  .tel .fc-actions .icon-btn{position:absolute;top:48px;right:12px} .tel .fc-actions .icon-btn[data-fc=modifier]{right:62px}
+  .tel .prj-top > div:first-child{flex:1 1 100% !important} .tel .prj-top .cpt-right{flex:1 1 100%;flex-wrap:wrap}
+  .tel .prj-top .cpt-solde{flex:1 1 100%;text-align:left} .tel .prj-top .inv-input{flex:1 1 0;min-width:0} .tel .cpt-titre + *{white-space:nowrap}
+  .tel .ms-avis:not(:empty){margin-bottom:12px}
+  .tel #fin-donut .center b{font-size:19px;white-space:nowrap}
+  .tel .af-ligne:has(> a[href="/m/"]){display:none}
+}

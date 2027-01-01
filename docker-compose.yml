@@ -1,0 +1,258 @@
+# Mon Hub Perso — pile Docker (projet Compose « hub »)
+# Tous les réglages propres à une installation sont dans le .env (modèle : .env.example).
+# Fichier à réserver à root sur le serveur (qui commande Docker commande la machine).
+
+# Réglages communs à tous les conteneurs (importés dans chaque service avec « <<: *journaux ») :
+#  - journaux Docker : 3 fichiers de 10 Mo maximum par conteneur (rotation automatique) ;
+#  - lot 21 : no-new-privileges — un programme du conteneur ne peut jamais regagner des
+#    droits (setuid, sudo...). Les images qui démarrent en root puis descendent vers un
+#    compte simple (PostgreSQL) fonctionnent normalement : descendre reste permis.
+x-journaux: &journaux
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+  security_opt:
+    - no-new-privileges:true
+
+# Lot 29 — cloisonnement du réseau. Deux réseaux :
+#  - « interne » (internal) : aucune sortie, ni Internet ni réseau local. Les conteneurs s'y
+#    parlent entre eux par leur nom (hub-db, hub-app...). La base et Vaultwarden ne sont
+#    QUE là : même compromis, ils ne peuvent rien envoyer dehors ;
+#  - « sortie » : accès Internet et réseau local. Seuls y sont : Caddy (ports publiés, le
+#    seul point d'entrée du hub), l'app (montre, appli de sport, Open-Meteo, Open Food Facts, Nominatim,
+#    flux RSS, mails en lecture, Ollama sur le PC de jeu).
+#  - « agent » (internal, lot 43) : seulement l'app et Hermes, le moteur de Navi. Hermes n'a donc
+#    aucune sortie et ne voit ni la base, ni Vaultwarden. Il appelle le modele choisi par
+#    le relais du hub, qui garde les cles et decide de ce qui part.
+networks:
+  interne:
+    internal: true
+  agent:
+    internal: true
+  sortie:
+
+services:
+  db:
+    image: postgres:16
+    container_name: hub-db
+    restart: unless-stopped
+    <<: *journaux
+    networks: [interne]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      TZ: Europe/Paris                # horodatage des journaux PostgreSQL
+    volumes:
+      - hub-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: ./app
+    container_name: hub-app
+    restart: unless-stopped
+    <<: *journaux
+    networks: [interne, agent, sortie]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      # Adresse du serveur sur le réseau local, et un service hors de la pile à surveiller (facultatif, « nom:port »).
+      HUB_IP: ${HUB_IP:-192.168.1.10}
+      HUB_SERVICE_EXTERNE: ${HUB_SERVICE_EXTERNE:-}
+      POLAR_CLIENT_ID: ${POLAR_CLIENT_ID:-}
+      POLAR_CLIENT_SECRET: ${POLAR_CLIENT_SECRET:-}
+      GARMIN_CLE_API: ${GARMIN_CLE_API:-}
+      COROS_REGION: ${COROS_REGION:-eu}
+      MONTRE_REDIRECT_URI: ${MONTRE_REDIRECT_URI:-https://${HUB_IP:-192.168.1.10}/api/montre/callback}
+      # Wahoo (import automatique des .fit) : application creee sur developers.wahooligan.com.
+      # Valeurs dans .env ; vide = fonction desactivee.
+      WAHOO_CLIENT_ID: ${WAHOO_CLIENT_ID:-}
+      WAHOO_CLIENT_SECRET: ${WAHOO_CLIENT_SECRET:-}
+      APPLI_SPORT_REDIRECT_URI: ${APPLI_SPORT_REDIRECT_URI:-https://${HUB_IP:-192.168.1.10}/api/appli-sport/callback}
+      TZ: Europe/Paris                # heure locale de l'application (date du jour, vidéos...)
+      PGTZ: Europe/Paris              # fuseau des sessions PostgreSQL ouvertes par l'application
+      # Lot 30 — écran réseau de la tablette : lecture de la Freebox (appareils du réseau, état
+      # d'Internet). Jeton obtenu une fois avec outils/freebox-autoriser.sh (validation
+      # sur la box), rangé dans .env. Vide = écran réseau sans la liste des appareils.
+      FREEBOX_URL: ${FREEBOX_URL:-http://192.168.1.254}
+      FREEBOX_APP_TOKEN: ${FREEBOX_APP_TOKEN:-}
+      # Lot 31 — état des disques et du pool ZFS : API de TrueNAS (JSON-RPC en wss), avec la clé
+      # d'un compte TrueNAS en lecture seule (« Readonly Admin »). Clé, compte et empreinte du
+      # certificat de TrueNAS rangés dans .env par outils/truenas-autoriser.sh.
+      # La clé n'est envoyée que si le certificat reçu a cette empreinte. Vide = pas de carte « Stockage ».
+      TRUENAS_URL: ${TRUENAS_URL:-wss://${HUB_IP:-192.168.1.10}:444/api/current}
+      TRUENAS_USER: ${TRUENAS_USER:-hub-lecture}
+      TRUENAS_API_KEY: ${TRUENAS_API_KEY:-}
+      TRUENAS_CERT_SHA256: ${TRUENAS_CERT_SHA256:-}
+      # Lot 43 — Navi avec Hermes. Les deux premiers secrets relient le hub et Hermes, dans chaque
+      # sens ; les cles des fournisseurs de modeles ne sont donnees qu'a l'app, jamais a Hermes.
+      # Tout est range dans .env par outils/navi-agent-configurer.sh. Vide = Navi locale seule.
+      NAVI_AGENT_CLE: ${NAVI_AGENT_CLE:-}
+      NAVI_AGENT_JETON: ${NAVI_AGENT_JETON:-}
+      NAVI_CLE_ANTHROPIC: ${NAVI_CLE_ANTHROPIC:-}
+      NAVI_CLE_OPENROUTER: ${NAVI_CLE_OPENROUTER:-}
+      NAVI_CLE_MISTRAL: ${NAVI_CLE_MISTRAL:-}
+      # Lot 70 — mails tries par Navi : adresse et mot de passe d'application de chaque boite IMAP, ranges
+      # dans .env par outils/mails-autoriser.sh. Vide = page Mails sans boite.
+      MAIL_1_ADRESSE: ${MAIL_1_ADRESSE:-}
+      MAIL_1_SECRET: ${MAIL_1_SECRET:-}
+      MAIL_1_SERVEUR: ${MAIL_1_SERVEUR:-}
+      MAIL_1_CONTROLE: ${MAIL_1_CONTROLE:-}
+      MAIL_2_ADRESSE: ${MAIL_2_ADRESSE:-}
+      MAIL_2_SECRET: ${MAIL_2_SECRET:-}
+      MAIL_2_SERVEUR: ${MAIL_2_SERVEUR:-}
+      MAIL_2_CONTROLE: ${MAIL_2_CONTROLE:-}
+      MAIL_3_ADRESSE: ${MAIL_3_ADRESSE:-}
+      MAIL_3_SECRET: ${MAIL_3_SECRET:-}
+      MAIL_3_SERVEUR: ${MAIL_3_SERVEUR:-}
+      MAIL_3_CONTROLE: ${MAIL_3_CONTROLE:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./app/static:/app/static:ro   # page web, montée en direct (lecture seule pour l'app)
+      - hub-fichiers-data:/app/data
+      # État des sauvegardes écrit par outils/sauvegarder.sh (root) : lecture seule,
+      # pour l'indicateur « dernière sauvegarde » et l'alerte en cas d'échec.
+      - ${ETAT_SAUVEGARDE:-./etat-sauvegarde}:/app/etat-sauvegarde:ro
+      # Copie du coffre Obsidian (notes .md), alimentee par import .zip depuis le hub.
+      - hub-obsidian:/app/obsidian
+      # Lot 51 : chiffres de chaque conteneur, ecrits par « mesures » (en memoire vive) : lecture seule.
+      - hub-mesures:/app/mesures:ro
+    # Verifie que l'app repond vraiment (endpoint public, pas d'auth requise).
+    # N'utilise que Python (deja present) : aucune dependance a installer.
+    # start_period : on laisse 20 s a uvicorn pour demarrer avant de juger.
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/auth/status').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    # Pas de port publie : l'app n'est accessible que via Caddy (HTTPS).
+
+  hermes:
+    # Lot 43 — Hermes Agent (Nous Research), moteur de Navi quand elle utilise un modele au choix.
+    # Aucun port, aucune sortie, aucun fichier du hub, aucune memoire propre : /opt/data est en
+    # memoire vive et disparait a chaque arret (les conversations sont dans la base du hub).
+    # Reglages et identite : fichiers de root, en lecture seule.
+    image: nousresearch/hermes-agent:latest
+    profiles: ["hermes"]                            # facultatif : COMPOSE_PROFILES dans le .env
+    container_name: hub-hermes
+    restart: unless-stopped
+    <<: *journaux
+    networks: [agent]
+    command: ["gateway", "run"]
+    environment:
+      API_SERVER_ENABLED: "true"
+      API_SERVER_HOST: "0.0.0.0"                    # joignable par l'app seulement (reseau « agent »)
+      API_SERVER_KEY: ${NAVI_AGENT_CLE:-}
+      NAVI_AGENT_JETON: ${NAVI_AGENT_JETON:-}
+      TZ: Europe/Paris
+    depends_on:
+      app:
+        condition: service_healthy                  # Hermes lit la liste des outils du hub au demarrage
+    tmpfs:
+      - /opt/data:size=512m
+    volumes:
+      - ./hermes/config.yaml:/etc/hermes/config.yaml:ro
+      - ./hermes/SOUL.md:/opt/data/SOUL.md:ro
+    mem_limit: 1500m
+    pids_limit: 300
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8642/health').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    # Pas de port publie : la page passe toujours par le hub.
+
+  mesures:
+    # Lot 51 — processeur, memoire, reseau, disque et stockage de chaque conteneur, pour la tablette.
+    # ATTENTION : ce conteneur voit la prise de Docker, qui vaut les droits root sur le serveur (le « :ro »
+    # ne protege que le fichier, pas ce qu'on demande a Docker). C'est pour cela qu'il est seul a
+    # l'avoir, qu'il n'a AUCUN reseau, aucun secret, et que son programme (fichier de root) ne fait
+    # que des lectures. Le hub ne recoit que le fichier de chiffres, en lecture seule.
+    image: python:3.12-slim
+    profiles: ["mesures"]                           # facultatif : COMPOSE_PROFILES dans le .env
+    container_name: hub-mesures
+    restart: unless-stopped
+    <<: *journaux
+    network_mode: "none"
+    user: "0:0"                                     # la prise de Docker appartient a root
+    cap_drop: [ALL]
+    read_only: true
+    command: ["python", "-I", "-u", "/mesures.py"]
+    environment:
+      MESURES_FICHIER: /mesures/etat.json
+    volumes:
+      - ./mesures/mesures.py:/mesures.py:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - hub-mesures:/mesures
+    mem_limit: 128m
+    pids_limit: 20
+
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: hub-vaultwarden
+    restart: unless-stopped
+    <<: *journaux
+    networks: [interne]
+    environment:
+      # URL exacte vue par les clients Bitwarden (extension + app Android).
+      DOMAIN: "https://${HUB_IP:-192.168.1.10}:2443"
+      # Compte deja cree : inscription fermee. Repasser a "true" seulement le
+      # temps de creer un nouveau compte, puis remettre "false".
+      SIGNUPS_ALLOWED: "false"
+      # Pas d'invitations (elles permettraient de creer un compte malgre la fermeture).
+      INVITATIONS_ALLOWED: "false"
+      # Lot 29 : Vaultwarden n'a plus de sortie. Il ne telecharge donc plus les icones des
+      # sites (cela revelait la liste de tes comptes aux sites et a leur hebergeur) :
+      # les clients affichent une icone generique.
+      DISABLE_ICON_DOWNLOAD: "true"
+      TZ: Europe/Paris
+    volumes:
+      - hub-vaultwarden-data:/data
+    # Pas de port publie : accessible uniquement via Caddy (HTTPS).
+
+  caddy:
+    image: caddy:2
+    container_name: hub-caddy
+    restart: unless-stopped
+    <<: *journaux
+    networks: [interne, sortie]
+    depends_on:
+      - app
+      - vaultwarden
+    ports:
+      - "443:443"    # hub, et coffre par son nom
+      - "2443:2443"  # coffre, par l'adresse IP (applis Bitwarden)
+    environment:
+      HUB_IP: ${HUB_IP:-192.168.1.10}
+      HUB_NOM: ${HUB_NOM:-hub.home.arpa}
+      COFFRE_NOM: ${COFFRE_NOM:-coffre.home.arpa}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - hub-caddy-data:/data
+      - hub-caddy-config:/config
+
+volumes:
+  hub-db-data:
+  hub-fichiers-data:
+  hub-vaultwarden-data:
+  hub-caddy-data:
+  hub-caddy-config:
+  hub-obsidian:
+  # Lot 51 : 4 Mo en memoire vive, rien n'est ecrit sur le disque.
+  hub-mesures:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=4m,mode=755"

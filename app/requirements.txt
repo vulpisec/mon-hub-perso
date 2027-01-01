@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+psycopg[binary,pool]
+python-multipart
+pillow
+garmin-fit-sdk
+icalendar
+recurring-ical-events
+pypdf
+cryptography

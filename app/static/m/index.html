@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11171D">
+<title>Hub · mobile</title>
+<script src="/js/theme.js"></script>
+<link href="/m/m.css" rel="stylesheet">
+<link href="/m/theme.css" rel="stylesheet">
+<link href="/css/liseuse.css" rel="stylesheet">
+<link href="/css/ressenti.css" rel="stylesheet">
+<link href="/css/bilan.css" rel="stylesheet">
+<link href="/css/contacts.css" rel="stylesheet">
+<link href="/css/mails.css" rel="stylesheet">
+<link href="/css/navi_tout.css" rel="stylesheet">
+<link href="/css/messages.css" rel="stylesheet">
+<link href="/css/objectifs.css" rel="stylesheet">
+<link href="/css/menu.css" rel="stylesheet">
+<link href="/css/domaine.css" rel="stylesheet">
+<link href="/css/animations.css" rel="stylesheet">
+<!-- Appli installable (PWA) : manifeste, icônes. Le service worker est enregistré par m.js. -->
+<link rel="manifest" href="/m/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/m/icone-192.png">
+<link rel="apple-touch-icon" href="/m/icone-apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+<header class="m-tete">
+  <button type="button" class="m-retour" id="m-retour" aria-label="Retour" hidden><span data-ic="gauche" data-t="22"></span></button>
+  <img class="m-logo logo-img" id="m-logo" src="/logo.svg" alt="" width="30" height="30">
+  <h1 id="m-titre">Aujourd'hui</h1>
+  <span class="m-etat" id="m-etat"></span>
+</header>
+
+<main class="m-corps">
+  <!-- ======================= SPORT ======================= -->
+  <section class="m-vue" id="v-sport" data-titre="Sport" hidden>
+    <div class="m-pages" data-pages="sport"><button type="button" data-page="seances">Séances</button><button type="button" data-page="forme">Forme</button><button type="button" data-page="sommeil">Sommeil</button><button type="button" data-page="objectifs">Objectifs</button></div>
+    <div class="m-bloc" id="sp-haut" data-dans="forme"></div>
+    <div class="m-bloc" id="sp-charge" data-dans="forme"></div>
+    <div class="m-bloc" id="sp-objectifs" data-dans="objectifs"></div>
+    <div class="m-bloc" id="jr-nuit" data-dans="sommeil"></div>
+    <div data-dans="seances">
+    <div class="m-bloc" id="sp-ressenti" hidden></div>
+    <div class="m-puces" id="sp-filtres" role="tablist" aria-label="Filtrer par sport">
+      <button type="button" class="actif" data-sport="">Tout</button>
+      <button type="button" data-sport="course">🏃 Course</button>
+      <button type="button" data-sport="velo">🚴 Vélo</button>
+      <button type="button" data-sport="natation">🏊 Natation</button>
+    </div>
+    <div id="sp-liste"></div>
+    </div>
+  </section>
+
+  <!-- ======================= NAVI ======================= -->
+  <section class="m-vue m-vue-navi" id="v-navi" data-titre="Navi" hidden>
+    <div class="nv-barre">
+      <select id="nv-convs" aria-label="Conversation"></select>
+      <button type="button" class="m-btn petit" id="nv-nouvelle">Nouvelle</button>
+    </div>
+    <div id="navi-tout"></div>
+    <label class="nv-moteur" hidden>Répondre avec <select id="nv-moteur"></select></label>
+    <div class="nv-fil" id="nv-fil" aria-live="polite"></div>
+    <div class="nv-saisie">
+      <textarea id="nv-texte" rows="1" maxlength="8000" placeholder="Write to Navi…" aria-label="Message à Navi"></textarea>
+      <button type="button" class="m-btn" id="nv-envoyer" aria-label="Envoyer">➤</button>
+      <button type="button" class="m-btn stop" id="nv-stop" hidden aria-label="Arrêter">■</button>
+    </div>
+  </section>
+
+  <!-- ======================= AGENDA ======================= -->
+  <section class="m-vue" id="v-agenda" data-titre="Agenda" hidden>
+    <button type="button" class="m-btn large" id="ag-ouvrir-form">Ajouter un événement</button>
+    <div class="m-bloc m-form" id="ag-form" hidden>
+      <input id="ag-titre" type="text" maxlength="200" placeholder="Titre (ex : Vélo 2h)" aria-label="Titre">
+      <div class="m-ligne">
+        <input id="ag-jour" type="date" aria-label="Date">
+      </div>
+      <div class="m-ligne">
+        <label class="m-petit">Début<input id="ag-heure" type="time" aria-label="Heure de début (facultative)"></label>
+        <label class="m-petit">Fin<input id="ag-heure-fin" type="time" aria-label="Heure de fin (facultative)"></label>
+      </div>
+      <input id="ag-lieu" type="text" maxlength="200" placeholder="Lieu (facultatif)" aria-label="Lieu">
+      <select id="ag-cal" aria-label="Calendrier"></select>
+      <div class="m-ligne">
+        <button type="button" class="m-btn" id="ag-ajouter">Ajouter</button>
+        <button type="button" class="m-lien" id="ag-annuler">Annuler</button>
+      </div>
+    </div>
+    <div id="ag-conflits"></div>
+    <div id="ag-liste"></div>
+  </section>
+
+  <!-- ======================= AUJOURD'HUI (refait au lot 42) ======================= -->
+  <section class="m-vue" id="v-jour" data-titre="Aujourd'hui" hidden>
+    <div class="m-haut">
+      <div class="m-date"><b id="jr-date"></b><span id="jr-meteo"></span></div>
+      <div id="jr-suite"></div>
+    </div>
+    <div class="m-bloc" id="jr-ressenti" hidden></div>
+    <div class="m-bloc" id="jr-traiter"></div>
+    <div class="m-bloc" id="jr-sommeil"></div>
+    <div class="m-bloc" id="jr-calories"></div>
+    <div class="m-bloc">
+      <div class="m-bloc-titre">Eau</div>
+      <div class="jr-verres" id="jr-verres" aria-hidden="true"></div>
+      <div class="m-ligne eau">
+        <button type="button" class="m-btn rond" data-eau="-1" aria-label="Retirer un verre">−</button>
+        <div class="eau-val" id="pl-eau">—</div>
+        <button type="button" class="m-btn rond plus" data-eau="1" aria-label="Ajouter un verre">＋</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= TOUT : toutes les catégories (lot 42) ======================= -->
+  <section class="m-vue" id="v-tout" data-titre="Tout" hidden>
+    <h2 class="m-rayon">Dans l'appli</h2>
+    <div class="m-grille" id="tt-appli"></div>
+    <h2 class="m-rayon">Dans le hub complet</h2>
+    <div class="m-grille" id="tt-hub"></div>
+    <div class="m-bloc m-affichage nouvel-affichage">
+      <span class="m-petit">Le hub complet, avec une barre en bas</span>
+      <button type="button" class="m-btn petit" data-affichage-tel="nouveau">Essayer</button>
+    </div>
+    <div class="m-bloc m-affichage">
+      <span class="m-petit">Mouvements (cartes, graphiques)</span>
+      <button type="button" class="m-btn petit secondaire" data-bascule-anim>Animations</button>
+    </div>
+  </section>
+
+  <!-- ======================= BILAN DU MOIS (lot 63) ======================= -->
+  <section class="m-vue" id="v-bilan" data-titre="Bilan du mois" hidden>
+    <div id="bl-zone-m"></div>
+  </section>
+
+  <!-- ======================= CONTACTS (lot 64) ======================= -->
+  <section class="m-vue" id="v-contacts" data-titre="Contacts" hidden>
+    <div class="m-pages"><button type="button" data-aller="contacts" aria-current="page">Fiches</button><button type="button" data-aller="messages">Messages</button></div>
+    <div class="m-bloc" id="ct-zone-m"></div>
+  </section>
+
+  <!-- ======================= MESSAGES (lot 74) ======================= -->
+  <section class="m-vue" id="v-messages" data-titre="Contacts" hidden>
+    <div class="m-pages"><button type="button" data-aller="contacts">Fiches</button><button type="button" data-aller="messages" aria-current="page">Messages</button></div>
+    <div class="m-bloc" id="ms-zone-m"></div>
+  </section>
+
+  <!-- ======================= MAILS (lot 70) ======================= -->
+  <section class="m-vue" id="v-mails" data-titre="Mails" hidden>
+    <div class="m-bloc" id="ml-zone-m"></div>
+  </section>
+
+  <!-- ======================= DOCUMENTS ======================= -->
+  <section class="m-vue" id="v-docs" data-titre="Documents" hidden>
+    <div class="dc-fil" id="dc-fil" aria-label="Emplacement"></div>
+    <div class="m-ligne dc-actions">
+      <button type="button" class="m-btn petit" id="dc-televerser">Ajouter ici</button>
+      <button type="button" class="m-btn petit" id="dc-depot" title="Le hub reconnaît le PDF, le renomme et le range tout seul">Ranger auto (PDF)</button>
+      <button type="button" class="m-btn petit secondaire" id="dc-nouveau">Nouveau dossier</button>
+    </div>
+    <div class="m-ligne" id="dc-form-dossier" hidden>
+      <input id="dc-nom-dossier" type="text" maxlength="120" placeholder="Nom du dossier" aria-label="Nom du nouveau dossier">
+      <button type="button" class="m-btn" id="dc-creer">Créer</button>
+    </div>
+    <input type="file" id="dc-fichiers" multiple hidden aria-label="Fichiers à ajouter">
+    <input type="file" id="dc-depot-fichiers" multiple accept=".pdf,application/pdf" hidden aria-label="PDF à ranger automatiquement">
+    <div id="dc-resultats"></div>
+    <div id="dc-liste"></div>
+  </section>
+
+  <!-- ======================= LIVRES (lot 39) ======================= -->
+  <section class="m-vue" id="v-livres" data-titre="Livres" hidden>
+    <div id="lv-zone-m"></div>
+  </section>
+
+  <!-- ======================= CUISINE (lot 42 : l'ancien onglet Ajouter, en trois pages) ======================= -->
+  <section class="m-vue" id="v-cuisine" data-titre="Cuisine" hidden>
+    <div class="m-pages" data-pages="cuisine"><button type="button" data-page="frigo">Frigo</button><button type="button" data-page="menu">Menu</button><button type="button" data-page="courses">Courses</button><button type="button" data-page="repas">Repas</button></div>
+
+    <div class="m-bloc" data-dans="menu" id="menu-semaine"></div>
+
+    <div data-dans="frigo">
+      <button type="button" class="m-btn large secondaire" data-scan><span data-ic="frigo"></span>Scanner un produit</button>
+      <div class="m-bloc">
+        <div class="m-bloc-titre">Frigo <span class="m-sous" id="pl-frigo-sous"></span></div>
+        <div id="pl-frigo"></div>
+      </div>
+    </div>
+
+    <div class="m-bloc" data-dans="courses">
+      <div class="m-bloc-titre">Liste de courses <span class="m-sous" id="pl-crs-sous"></span></div>
+      <div class="m-ligne">
+        <input id="pl-crs-nom" type="text" maxlength="120" placeholder="À acheter…" aria-label="Article à acheter">
+        <button type="button" class="m-btn" id="pl-crs-ajouter" aria-label="Ajouter à la liste"><span data-ic="plus"></span></button>
+      </div>
+      <div id="pl-crs-liste"></div>
+      <button type="button" class="m-btn large" id="pl-crs-terminer" hidden>Terminer et ranger les cochés au frigo</button>
+    </div>
+
+    <div class="m-bloc" data-dans="repas">
+      <div class="m-bloc-titre">Noter un repas <span class="m-sous" id="pl-repas-sous"></span></div>
+      <div class="m-ligne">
+        <input id="pl-rech" type="search" placeholder="Aliment (CIQUAL / Open Food Facts)" aria-label="Rechercher un aliment">
+        <button type="button" class="m-btn" id="pl-rech-btn" aria-label="Rechercher"><span data-ic="loupe"></span></button>
+      </div>
+      <button type="button" class="m-btn large secondaire" data-scan style="margin:8px 0 0"><span data-ic="cuisine"></span>Scanner un code-barres</button>
+      <div id="pl-resultats"></div>
+      <div class="m-ligne">
+        <select id="pl-recette" aria-label="Recette"><option value="">— ou une recette —</option></select>
+        <input id="pl-portions" type="number" min="0.5" step="0.5" value="1" class="court" aria-label="Portions">
+        <button type="button" class="m-btn" id="pl-recette-btn" aria-label="Ajouter la recette au repas"><span data-ic="plus"></span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Feuille de détail (séance, produit scanné) -->
+<div class="m-feuille" id="m-feuille" role="dialog" aria-modal="true" aria-labelledby="m-feuille-titre" hidden>
+  <div class="m-feuille-boite">
+    <div class="m-feuille-tete">
+      <b id="m-feuille-titre"></b>
+      <button type="button" class="m-lien" id="m-feuille-fermer" aria-label="Fermer">✕</button>
+    </div>
+    <div id="m-feuille-corps"></div>
+  </div>
+</div>
+
+<!-- Caméra : scan de code-barres -->
+<div class="m-scan" id="m-scan" hidden>
+  <video id="m-scan-video" playsinline muted></video>
+  <div class="m-scan-pied"><span id="m-scan-etat">Vise un code-barres…</span>
+    <button type="button" class="m-btn stop" id="m-scan-fermer">Fermer</button></div>
+</div>
+
+<div class="m-toast" id="m-toast" role="status" hidden></div>
+
+<nav class="m-onglets" aria-label="Sections">
+  <button type="button" data-vue="jour"><span class="o-ic" data-ic="jour" data-t="22"></span>Jour<i class="o-nb" id="nb-jour" hidden></i></button>
+  <button type="button" data-vue="sport"><span class="o-ic" data-ic="sante" data-t="22"></span>Sport<i class="o-nb" id="nb-sport" hidden></i></button>
+  <button type="button" class="o-plus" id="m-plus" aria-label="Ajouter"><span data-ic="plus" data-t="26"></span></button>
+  <button type="button" data-vue="navi"><span class="o-ic" data-ic="navi" data-t="22"></span>Navi<i class="o-nb" id="nb-navi" hidden></i></button>
+  <button type="button" data-vue="tout"><span class="o-ic" data-ic="tout" data-t="22"></span>Tout<i class="o-nb" id="nb-tout" hidden></i></button>
+</nav>
+
+<script src="/js/vendor/marked.min.js" defer></script>
+<script src="/js/vendor/purify.min.js" defer></script>
+<script src="/js/liseuse.js" defer></script>
+<script src="/js/dessins.js" defer></script>
+<script src="/js/animations.js" defer></script>
+<script src="/js/ressenti.js" defer></script>
+<script src="/js/bilan.js" defer></script>
+<script src="/js/contacts.js" defer></script>
+<script src="/js/mails.js" defer></script>
+<script src="/js/navi_tout.js" defer></script>
+<script src="/js/messages.js" defer></script>
+<script src="/js/objectifs.js" defer></script>
+<script src="/js/menu.js" defer></script>
+<script src="/js/domaine.js" defer></script>
+<script src="/m/m.js" defer></script>
+</body>
+</html>

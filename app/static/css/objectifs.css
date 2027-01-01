@@ -1,0 +1,65 @@
+/* objectifs.css — événements, semaines et garde-fou de charge (lot 61), partagé par le hub et le téléphone.
+   Couleurs : celles de theme.css. */
+.ob-titre{font-family:var(--display);font-weight:600;font-size:18px;color:var(--txt);margin:0 0 10px}
+.ob-sem ~ .ob-titre,.ob-ev ~ .ob-titre,.ob-btn ~ .ob-titre,.ob-form ~ .ob-titre{margin-top:26px}
+.ob-sous{font-weight:600;font-size:14px;color:var(--txt);margin:20px 0 8px}
+.ob-aide,.ob-vide{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 12px}
+.ob-info{font-size:13.5px;color:var(--muted);margin:0 0 8px}
+.ob-info:empty,.ob-msg:empty{display:none}
+.ob-info.err,.ob-msg{font-size:13.5px;color:var(--alerte,var(--danger));margin:0}
+.ob-ev{display:flex;align-items:center;gap:14px;padding:12px 14px;margin-bottom:8px;border-radius:3px;background:var(--bg-2)}
+.ob-rebours{flex:0 0 92px;display:grid;gap:1px}
+.ob-rebours b{font-weight:600;font-size:16px;color:var(--txt);font-variant-numeric:tabular-nums}
+.ob-rebours span{font-size:12px;color:var(--muted)}
+.ob-ev-txt{flex:1;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.ob-ev-txt b{font-weight:600;color:var(--txt)}
+.ob-ev-txt span{font-size:13px;color:var(--muted)}
+.ob-ev.principal{flex-wrap:wrap;padding:18px}
+.ob-ev.principal .ob-rebours{flex:1 0 100%}
+.ob-ev.principal .ob-rebours b{font-family:var(--display);font-size:32px;line-height:1.1}
+.ob-ev.principal .ob-rebours span{font-size:14px}
+.ob-prepa{height:8px;margin:6px 0 2px;border-radius:3px;background:var(--card);overflow:hidden}
+.ob-prepa i{display:block;height:100%;background:var(--sport)}
+.ob-btn{min-height:44px;padding:0 16px;border:0;border-radius:3px;background:var(--sport);color:var(--sur-c,var(--sur-c));font:inherit;font-weight:600;font-size:14.5px;cursor:pointer}
+.ob-lien{min-height:44px;padding:0 6px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.ob-lien.danger{margin-left:auto;color:var(--alerte,var(--danger))}
+.ob-btn + .ob-aide{margin-top:14px}
+.ob-btn:disabled,.ob-lien:disabled{opacity:.5}
+.ob-btn:focus-visible,.ob-lien:focus-visible,.ob-type:focus-visible,.ob-champ:focus-visible{outline:2px solid var(--sport);outline-offset:2px}
+.ob-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:16px;margin-bottom:10px;border-radius:3px;background:var(--bg-2)}
+.ob-form label{display:grid;gap:4px;align-content:start;font-size:13px;color:var(--muted)}
+.ob-form .ob-coche{grid-column:1 / -1;display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--txt);cursor:pointer}
+.ob-coche input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--sport)}
+.ob-champ{width:100%;min-width:0;min-height:44px;box-sizing:border-box;padding:0 11px;border:1px solid var(--bord,var(--line-2));border-radius:3px;background:var(--card);color:var(--txt);font:inherit;font-size:16px}
+.ob-form .ob-msg,.ob-form .ob-info,.ob-actions{grid-column:1 / -1}
+.ob-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ob-passes,.ob-reglages{margin-top:12px}
+.ob-passes summary,.ob-reglages summary{min-height:44px;line-height:44px;font-size:14px;color:var(--muted);cursor:pointer}
+/* Semaines */
+.ob-sem{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.ob-sem[hidden]{display:none}
+.ob-sem.cette{padding:12px 14px;margin:0 -14px;border-radius:3px;border-top-color:transparent;background:var(--bg-2)}
+.ob-sem.cette + .ob-sem{border-top-color:transparent}
+.ob-sem-tete{display:flex;align-items:center;gap:10px}
+.ob-sem-tete b{font-weight:600;font-size:14.5px;color:var(--txt)}
+.ob-sem-tete span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ob-type{margin-left:auto;min-height:40px;max-width:170px;padding:0 8px;border:1px solid var(--bord,var(--line-2));border-radius:3px;background:var(--card);color:var(--muted);font:inherit;font-size:13.5px}
+.ob-type.t-travail,.ob-type.t-allegee,.ob-type.t-affutage,.ob-type.t-repos{color:var(--txt);font-weight:600}
+.ob-sem-ev{font-size:13.5px;font-weight:600;color:var(--txt)}
+.ob-barre{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;align-items:center}
+.ob-piste i{display:block;height:12px;min-width:2px;border-radius:0 3px 3px 0;background:var(--sport)}
+.ob-barre.prevu i{box-sizing:border-box;background:none;border:1.5px solid var(--sport)}
+.ob-val{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ob-barre.fait .ob-val{color:var(--txt)}
+.ob-sem .ob-vide{margin:0}
+@media (max-width:700px){ .ob-barre{grid-template-columns:minmax(0,1fr);gap:3px} .ob-ev{flex-wrap:wrap;gap:6px 14px} .ob-ev .ob-rebours{flex:1 0 100%} .ob-ev:not(.principal) .ob-rebours{display:flex;align-items:baseline;gap:8px} }
+/* Garde-fou de charge */
+.ob-etat{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--txt)}
+.cg-ligne{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.cg-ligne b{font-weight:600;color:var(--txt)}
+.cg-ligne span{color:var(--muted);line-height:1.45}
+.cg-ligne em{font-style:normal;font-weight:600;color:var(--txt);font-variant-numeric:tabular-nums}
+.cg-ligne em.haut,.ob-etat.haut{color:var(--alerte,var(--danger))}
+.cg-signe{margin:6px 0;font-size:13.5px;line-height:1.5;color:var(--txt)}
+.cg-ligne + .ob-aide,.cg-signe + .ob-aide{margin-top:10px}
+@media (max-width:560px){ .cg-ligne{grid-template-columns:minmax(0,1fr) auto} .cg-ligne span{grid-column:1 / -1;grid-row:2} }

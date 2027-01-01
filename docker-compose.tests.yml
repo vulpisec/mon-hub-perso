@@ -1,0 +1,89 @@
+# Mon Hub Perso — tests automatiques (lot 27). Fichier réservé à root.
+# Lancé par outils/tests-hub.sh, jamais à la main :
+#   - db-test : PostgreSQL 16 vide, en mémoire (tmpfs), effacé à chaque lancement ;
+#   - tests   : le code de app/ (copié dans l'image au lancement) + pytest, tests de tests/ en lecture seule ;
+#   - réseau « isole » sans aucune sortie : les tests ne joignent ni Internet ni le réseau local.
+# Ni volume du hub, ni secret du .env : la vraie base et les vrais fichiers ne sont jamais touchés.
+# Seuls docker-compose.yml et le Caddyfile sont lus (lecture seule) par les tests de configuration.
+name: hub-tests
+
+services:
+  db-test:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: hubtest
+      POSTGRES_PASSWORD: hubtest
+      POSTGRES_DB: hubtest
+    # Lot 50 : base jetable, donc sans les ecritures de securite de PostgreSQL ; assez de connexions
+    # pour plusieurs processus de test (chacun a sa base).
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off",
+              "-c", "max_connections=300"]
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hubtest -d hubtest"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+    networks: [isole]
+
+  tests:
+    build:
+      context: ./app
+      # Mêmes premières étapes que app/Dockerfile (le cache Docker les partage), plus pytest.
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        WORKDIR /app
+        ENV PYTHONUNBUFFERED=1
+        RUN apt-get update \
+            && apt-get install -y --no-install-recommends ffmpeg tzdata \
+            && rm -rf /var/lib/apt/lists/*
+        RUN useradd --system --uid 10001 --user-group --home-dir /app --shell /usr/sbin/nologin hub
+        COPY requirements.txt .
+        RUN pip install --no-cache-dir -r requirements.txt
+        RUN pip install --no-cache-dir pytest pytest-xdist httpx2 pyyaml
+        COPY . .
+    image: hub-tests-app
+    depends_on:
+      db-test:
+        condition: service_healthy
+    environment:
+      HUB_TESTS: "1"
+      POSTGRES_HOST: db-test
+      POSTGRES_USER: hubtest
+      POSTGRES_PASSWORD: hubtest
+      POSTGRES_DB: hubtest
+      TZ: Europe/Paris
+      PGTZ: Europe/Paris
+      PYTHONDONTWRITEBYTECODE: "1"
+      SAUVEGARDE_ETAT_DIR: /tmp/etat-sauvegarde-test
+      OBSIDIAN_DIR: /tmp/obsidian-test
+      NTFY_URL: ""
+      NTFY_TOPIC: ""
+      NTFY_TOKEN: ""
+      POLAR_CLIENT_ID: ""
+      POLAR_CLIENT_SECRET: ""
+      GARMIN_CLE_API: ""
+      WAHOO_CLIENT_ID: ""
+      WAHOO_CLIENT_SECRET: ""
+    volumes:
+      - ./tests:/app/tests:ro
+      # Lot 29 : copie en lecture seule de la configuration, pour les tests de configuration
+      # (jamais le .env : les secrets restent hors du conteneur de test).
+      - ./docker-compose.yml:/app/conf/docker-compose.yml:ro
+      - ./Caddyfile:/app/conf/Caddyfile:ro
+      - ./.env.example:/app/conf/env.example:ro   # modèle sans secret : chaque variable du compose doit y être
+      - ./mesures:/app/conf/mesures:ro          # lot 51 : programme des mesures, essayé avec un faux Docker
+    # Lot 50 : fichiers temporaires des tests en memoire (rien d'ecrit sur le disque), et le hub
+    # garde la priorite sur le processeur pendant les tests.
+    tmpfs:
+      - /tmp
+    cpu_shares: 256
+    working_dir: /app
+    user: "0:0"
+    command: ["python", "-m", "pytest", "-c", "tests/pytest.ini", "-p", "no:cacheprovider", "tests"]
+    networks: [isole]
+
+networks:
+  isole:
+    internal: true

@@ -1,0 +1,69 @@
+# Hermes, moteur de Navi (lot 43). Monte en lecture seule dans le conteneur (/etc/hermes) :
+# ces reglages gagnent sur tout ce que Hermes pourrait ecrire lui-meme.
+# Hermes ne connait que le hub : ses outils (mcp_servers) et le relais vers les modeles (providers).
+# Les cles des fournisseurs restent dans hub-app ; NAVI_AGENT_JETON n'ouvre que ces deux portes.
+# Le modele de chaque message est choisi dans la page Navi et envoye par le hub.
+model:
+  provider: navi-anthropic
+  default: claude-haiku-5-5
+providers:
+  navi-anthropic:
+    base_url: http://hub-app:8000/api/relais/anthropic
+    transport: anthropic_messages
+    key_env: NAVI_AGENT_JETON
+    context_length: 200000
+    discover_models: false
+    extra_headers:
+      Authorization: "Bearer ${NAVI_AGENT_JETON}"
+  navi-openrouter:
+    base_url: http://hub-app:8000/api/relais/openrouter/v1
+    transport: chat_completions
+    key_env: NAVI_AGENT_JETON
+    context_length: 128000
+    discover_models: false
+  navi-mistral:
+    base_url: http://hub-app:8000/api/relais/mistral/v1
+    transport: chat_completions
+    key_env: NAVI_AGENT_JETON
+    context_length: 128000
+    discover_models: false
+  navi-ollama:
+    base_url: http://hub-app:8000/api/relais/ollama/v1
+    transport: chat_completions
+    key_env: NAVI_AGENT_JETON
+    context_length: 65536
+    discover_models: false
+fallback_providers: []
+
+# Seuls outils de Navi : ceux du hub. Ni terminal, ni fichiers, ni web, ni sous-agents.
+mcp_servers:
+  navi:
+    url: http://hub-app:8000/api/mcp
+    headers:
+      Authorization: "Bearer ${NAVI_AGENT_JETON}"
+platform_toolsets:
+  api_server: [navi]
+  cli: [navi]
+  cron: [navi]
+tools:
+  tool_search:
+    enabled: "off"
+
+# Les regles de Navi viennent du hub : consignes de developpement de Hermes retirees.
+agent:
+  task_completion_guidance: false
+  environment_probe: false
+  # Lot 48, deuxieme verrou : meme si une mise a jour les ajoutait d'office, ces outils restent interdits.
+  disabled_toolsets: [terminal, file, code_execution, delegation, cronjob, skills, browser, computer_use, web, search,
+                      x_search, vision, video, image_gen, video_gen, tts, todo, memory, session_search, connections,
+                      project, desktop_ui, onboarding, catalog, clarify, kanban, discord, discord_admin, debugging, coding]
+
+# La memoire de Navi est dans le coffre (Navi/Memoire), pas ici.
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+auxiliary:
+  title_generation:
+    enabled: false
+security:
+  redact_secrets: true

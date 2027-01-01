@@ -1,0 +1,42 @@
+/* ressenti.css — ressenti après chaque séance (lot 60), partagé par le hub et le téléphone.
+   Couleurs : celles de theme.css. */
+.rs-titre{font-family:var(--display);font-weight:600;font-size:18px;color:var(--txt);margin-bottom:10px}
+.rs-quoi{margin-bottom:12px}
+.rs-quoi b{display:block;font-weight:600;color:var(--txt)}
+.rs-quoi span{font-size:13px;color:var(--muted)}
+.rs-choix{display:grid;gap:14px}
+.rs-tete{display:flex;align-items:baseline;gap:8px;margin-bottom:7px;font-size:14px;color:var(--txt)}
+.rs-tete b{font-weight:600}
+.rs-mot{color:var(--muted)}
+.rs-notes{display:grid;gap:6px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.rs-notes button{min-height:46px;padding:0;border:1px solid var(--bord,var(--line-2));border-radius:3px;background:var(--bg-2);color:var(--txt);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.rs-notes button:hover{background:var(--card-hi)}
+.rs-notes button[aria-pressed="true"]{background:var(--sport);border-color:var(--sport);color:var(--sur-c,var(--sur-c))}
+.rs-notes button:focus-visible,.rs-passer:focus-visible{outline:2px solid var(--sport);outline-offset:2px}
+.rs-bouts{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:var(--muted)}
+.rs-etat{min-height:18px;font-size:13px;color:var(--muted)}
+.rs-etat.err{color:var(--alerte,var(--danger))}
+.rs-passer{min-height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+@media (min-width:700px){
+  .rs-choix{grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:28px}
+  .rs-notes.n10{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .rs-notes button{min-height:40px;font-size:14px}
+  .rs-etat{grid-column:1 / -1}
+}
+/* Carte du hub */
+.rs-a-noter{background:var(--bg-2);border-radius:3px;padding:16px 18px 8px;margin-bottom:18px}
+.rs-a-noter .rs-notes button{background:var(--card)}
+.rs-a-noter .rs-notes button[aria-pressed="true"]{background:var(--sport)}
+.rs-partie{font-weight:600;font-size:14px;color:var(--txt);margin:16px 0 8px}
+.rs-signal{margin:0 0 6px;font-size:14px;line-height:1.5;color:var(--txt)}
+.rs-semaine{display:grid;grid-template-columns:110px minmax(0,1fr) 58px;gap:2px 12px;align-items:center;padding:7px 0;font-size:13.5px;color:var(--txt)}
+.rs-semaine > b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.rs-semaine small{grid-column:2 / -1;font-size:12.5px;color:var(--muted)}
+.rs-piste i{display:block;height:12px;min-width:2px;border-radius:0 3px 3px 0;background:var(--sport)}
+#rs-card .rs-aide{margin:10px 0 14px}
+.rs-reglages summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:32px}
+.rs-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:12px 0}
+.rs-grille label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
+.sps-bloc .rs-choix{flex:1 1 100%}
+@media (max-width:560px){ .rs-semaine{grid-template-columns:92px minmax(0,1fr) 48px} .rs-semaine small{grid-column:1 / -1} }
+.sp-ressenti{margin:16px 0 4px}

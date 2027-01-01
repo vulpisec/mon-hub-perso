@@ -1,0 +1,17 @@
+/* navi_tout.css — bouton « Claude gère tout Navi » (lot 79), hub et téléphone. */
+.nt{margin-bottom:12px;padding:10px 12px;border:1px solid var(--line-2);border-radius:3px;font-size:13.5px}
+.nt:empty{display:none}
+.nt.actif{border-color:var(--navi)}
+.nt-ligne{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nt-texte{min-width:0;overflow-wrap:anywhere}
+.nt-texte b{display:block;font-weight:600}
+.nt-texte span{font-size:12.5px;color:var(--muted)}
+.nt-btn{flex:none;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:3px;background:var(--plein,var(--navi));color:var(--plein-txt,var(--sur-c));font:inherit;font-weight:600;cursor:pointer}
+html:root .nt-btn:not(.doux){color:var(--encre-claire)}
+.nt-btn.doux{background:var(--bg-2);border-color:var(--bord,var(--line-2));color:var(--txt)}
+.nt-btn:disabled{opacity:.6;cursor:default}
+.nt-btn:focus-visible{outline:2px solid var(--navi);outline-offset:2px}
+.nt-plus p{max-width:70ch;margin:10px 0 0;line-height:1.5}
+.nt-choix{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.nt-dit{margin:10px 0 0;overflow-wrap:anywhere}
+.nt-dit.err{color:var(--alerte,var(--danger))}

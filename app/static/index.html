@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#11171D">
+<title>Mon Hub Perso</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Couleur choisie appliquée AVANT l'affichage de la page (pas de flash). -->
+<script src="/js/theme.js"></script>
+<link href="/css/hub.css" rel="stylesheet">
+<link href="/css/navi.css" rel="stylesheet">
+<!-- Lot 42 : menu, pages, accueil, fenêtre Ajouter (dans les deux affichages, couleurs prises au thème) -->
+<link href="/css/navigation.css" rel="stylesheet">
+<link href="/css/theme.css" rel="stylesheet">
+<link href="/css/ressenti.css" rel="stylesheet">
+<link href="/css/bilan.css" rel="stylesheet">
+<link href="/css/contacts.css" rel="stylesheet">
+<link href="/css/mails.css" rel="stylesheet">
+<link href="/css/navi_tout.css" rel="stylesheet">
+<link href="/css/messages.css" rel="stylesheet">
+<link href="/css/objectifs.css" rel="stylesheet">
+<link href="/css/menu.css" rel="stylesheet">
+<link href="/css/liseuse.css" rel="stylesheet">
+<link href="/css/domaine.css" rel="stylesheet">
+<!-- Lot 44 : animations (après les autres styles) -->
+<link href="/css/telephone.css" rel="stylesheet">
+<link href="/css/animations.css" rel="stylesheet">
+<!-- Lot 21 : scripts téléchargés en parallèle pendant la lecture de la page (defer),
+     exécutés dans cet ordre une fois la page prête. -->
+<script src="/js/dessins.js" defer></script>
+<script src="/js/animations.js" defer></script>
+<script src="/js/commun.js" defer></script>
+<script src="/js/navigation.js" defer></script>
+<script src="/js/ajouter.js" defer></script>
+<script src="/js/jour.js" defer></script>
+<script src="/js/recherche.js" defer></script>
+<script src="/js/alertes.js" defer></script>
+<script src="/js/domaine.js" defer></script>
+<script src="/js/documents.js" defer></script>
+<script src="/js/objets.js" defer></script>
+<script src="/js/compteurs.js" defer></script>
+<script src="/js/finance.js" defer></script>
+<script src="/js/frigo.js" defer></script>
+<script src="/js/courses.js" defer></script>
+<script src="/js/montre.js" defer></script>
+<script src="/js/appli-sport.js" defer></script>
+<script src="/js/macros.js" defer></script>
+<script src="/js/recettes.js" defer></script>
+<script src="/js/agenda.js" defer></script>
+<script src="/js/silences.js" defer></script>
+<script src="/js/semaine.js" defer></script>
+<script src="/js/vendor/marked.min.js" defer></script>
+<script src="/js/vendor/purify.min.js" defer></script>
+<script src="/js/obsidian.js" defer></script>
+<script src="/js/liseuse.js" defer></script>
+<script src="/js/navi.js" defer></script>
+<script src="/js/navi_prise.js" defer></script>
+<script src="/js/navi_agent.js" defer></script>
+<script src="/js/navi_tout.js" defer></script>
+<script src="/js/navi_seule.js" defer></script>
+<script src="/js/navi_faits.js" defer></script>
+<script src="/js/navi_argent.js" defer></script>
+<script src="/js/veille.js" defer></script>
+<script src="/js/photos.js" defer></script>
+<script src="/js/systeme.js" defer></script>
+<script src="/js/connexions.js" defer></script>
+<script src="/js/double.js" defer></script>
+<script src="/js/rappels.js" defer></script>
+<script src="/js/gagnetemps.js" defer></script>
+<script src="/js/session.js" defer></script>
+<script src="/js/bilan.js" defer></script>
+<script src="/js/contacts.js" defer></script>
+<script src="/js/mails.js" defer></script>
+<script src="/js/messages.js" defer></script>
+<script src="/js/ressenti.js" defer></script>
+<script src="/js/ressenti_carte.js" defer></script>
+<script src="/js/objectifs.js" defer></script>
+<script src="/js/menu.js" defer></script>
+<script src="/js/sport.js" defer></script>
+<script src="/js/sport_seance.js" defer></script>
+<!-- Lot 91 : barre du bas et page « Tout » sur le téléphone, après tous les modules -->
+<script src="/js/telephone.js" defer></script>
+</head>
+<body>
+
+<!-- Lot 42 : menu de gauche (rempli par navigation.js), une seule catégorie affichée à la fois -->
+<a class="saut" href="#contenu">Aller au contenu</a>
+<aside class="menu" id="menu">
+  <a class="menu-marque" href="#jour" title="Aujourd'hui"><img src="/logo.svg" alt="" width="36" height="36"><span class="menu-nom">Mon Hub Perso</span></a>
+  <nav class="menu-liens" id="menu-liens" aria-label="Catégories"></nav>
+  <div class="menu-pied">
+    <a class="menu-lien etroit" href="/m/" data-ic="telephone" title="Revenir à l'appli téléphone"><span class="menu-nom">Appli téléphone</span></a>
+    <a class="menu-lien" id="btn-coffre" href="/coffre" target="_blank" rel="noopener" data-ic="coffre" title="Ouvrir le gestionnaire de mots de passe (Vaultwarden)"><span class="menu-nom">Coffre</span></a>
+    <button type="button" class="menu-lien large" id="menu-replier" data-ic="replier" aria-expanded="true"><span class="menu-nom">Réduire le menu</span></button>
+  </div>
+</aside>
+<div class="menu-voile" id="menu-voile" hidden></div>
+
+<main class="feuille" id="contenu" tabindex="-1">
+  <div class="barre">
+    <button type="button" class="bt-rond grand barre-menu" id="menu-ouvrir" data-ic="menu" aria-label="Ouvrir le menu" aria-controls="menu" aria-expanded="false"></button>
+    <span class="barre-lieu" id="barre-lieu"></span>
+    <div class="rq" id="rq">
+      <span class="rq-loupe" data-ic="loupe"></span>
+      <input type="search" class="rq-champ" id="rq-champ" placeholder="Aller à… ou rechercher ( / )" aria-label="Aller à une page ou rechercher dans tout le hub" autocomplete="off" aria-controls="rq-panneau" aria-expanded="false">
+      <div class="rq-panneau" id="rq-panneau" role="listbox" aria-label="Résultats de recherche" hidden></div>
+    </div>
+    <div class="barre-droite">
+      <span class="chip" id="topbar-sync"><span class="dot" id="topbar-dot"></span><span id="topbar-sync-label">Montre…</span></span>
+      <button type="button" class="bt-rond grand al-cloche" id="btn-alertes" data-ic="cloche" title="Alertes du hub" aria-label="Alertes du hub" aria-haspopup="true" aria-expanded="false" hidden><span class="al-nb" id="alertes-nb">0</span></button>
+      <button type="button" class="bt-plein" id="btn-ajouter" data-ajout="tout" data-ic="plus">Ajouter</button>
+    </div>
+    <div class="al-ancre">
+      <div class="al-panneau" id="al-panneau" role="dialog" aria-label="Alertes du hub" hidden>
+        <div class="al-tete"><b>Alertes</b><button type="button" class="sys-lien" id="al-verifier">Vérifier maintenant</button></div>
+        <div id="al-liste"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== AUJOURD'HUI (accueil, rempli par jour.js) ====================== -->
+  <section class="jour" id="jour" aria-label="Aujourd'hui">
+    <div class="ac-haut">
+      <div class="ac-date"><div><div class="ac-heure" id="jour-heure">00:00</div><h1 id="jour-date">Aujourd'hui</h1><div class="ac-soleil" id="jour-soleil"></div></div><div class="ac-meteo" id="jour-meteo"></div></div>
+      <div class="ac-fil" id="jour-fil" hidden></div>
+    </div>
+    <div class="ac-grille">
+      <section class="ac-bloc l7" data-bloc="traiter"></section>
+      <section class="ac-bloc l5" data-bloc="nuit"></section>
+      <section class="ac-bloc l4" data-bloc="repas"></section>
+      <section class="ac-bloc l5" data-bloc="semaine"></section>
+      <section class="ac-bloc l3" data-bloc="eau"></section>
+      <section class="ac-bloc l5" data-bloc="courses"></section>
+      <section class="ac-bloc l7" data-bloc="finance"></section>
+    </div>
+  </section>
+
+  <!-- En-tête de la catégorie affichée et ses pages (navigation.js) -->
+  <header class="cat-tete" id="cat-tete" hidden>
+    <span class="cat-ic" id="cat-ic"></span>
+    <div class="cat-noms"><h1 id="cat-titre"></h1><p id="cat-sous"></p></div>
+    <button type="button" class="bt-vide" id="cat-action" hidden></button>
+    <nav class="cat-onglets" id="cat-onglets" aria-label="Pages de la catégorie"></nav>
+  </header>
+
+  <details class="secteur" data-secteur="navi">
+    <summary><span class="secteur-emoji">✦</span><span class="secteur-titres"><span class="secteur-titre">Navi</span><span class="secteur-sous" data-defaut="Ton IA locale · discussion, mémoire, propositions">Ton IA locale · discussion, mémoire, propositions</span></span><span class="secteur-chev">›</span></summary>
+    <div class="secteur-corps">
+  <!-- ====================== NAVI (IA locale) ====================== -->
+  <article class="card" id="navi-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--navi) 15%,transparent);color:var(--navi)">✦</div>
+      <h3>Navi</h3>
+      <span class="sub" id="navi-sub">…</span>
+      <button type="button" class="icon-btn" id="navi-reglages-btn" title="Réglages de Navi (Ollama, modèle)" aria-label="Réglages de Navi" aria-expanded="false" aria-controls="navi-reglages">⚙</button>
+    </div>
+    <div id="navi-tout"></div>
+    <div class="navi-reglages" id="navi-reglages" hidden>
+      <label>Adresse d'Ollama
+        <input class="inv-input" id="navi-url" type="url" placeholder="http://192.168.1.30:11434" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Modèle
+        <input class="inv-input" id="navi-modele" type="text" list="navi-modeles" placeholder="llama3.1:8b" autocomplete="off" spellcheck="false">
+        <datalist id="navi-modeles"></datalist>
+      </label>
+      <label class="court">Contexte (jetons)
+        <input class="inv-input" id="navi-ctx" type="number" min="2048" max="131072" step="1024">
+      </label>
+      <button type="button" class="inv-add" id="navi-enregistrer">Enregistrer</button>
+      <p class="sys-aide navi-diag" id="navi-diag"></p>
+      <div class="navi-recap" id="navi-recap">
+        <div class="navi-recap-titre">☀ Récap du matin <span id="navi-recap-dernier"></span></div>
+        <label class="navi-coche"><input type="checkbox" id="navi-recap-actif"> Chaque matin</label>
+        <label class="court">Heure
+          <input class="inv-input" id="navi-recap-heure" type="time">
+        </label>
+        <label class="navi-coche"><input type="checkbox" id="navi-recap-commentaire"> Avec un mot de Navi (si elle est joignable)</label>
+        <button type="button" class="inv-add" id="navi-recap-enregistrer">Enregistrer</button>
+        <button type="button" class="sys-lien" id="navi-recap-apercu">Aperçu</button>
+        <button type="button" class="sys-lien" id="navi-recap-envoyer">Envoyer maintenant</button>
+        <pre class="navi-resultat navi-recap-texte" id="navi-recap-texte" hidden></pre>
+      </div>
+    </div>
+    <div class="navi-alerte" id="navi-alerte" role="status" hidden></div>
+    <div class="navi-cadre">
+      <div class="navi-col-liste">
+        <button type="button" class="inv-add" id="navi-nouvelle">＋ Nouvelle conversation</button>
+        <div class="navi-liste" id="navi-liste" aria-label="Conversations avec Navi"></div>
+      </div>
+      <div class="navi-col-chat">
+        <div class="navi-fil" id="navi-fil" aria-live="polite"></div>
+        <div class="navi-saisie">
+          <textarea class="inv-input navi-texte" id="navi-texte" rows="2" maxlength="8000" placeholder="Write to Navi…  (Entrée : envoyer · Maj+Entrée : nouvelle ligne)" aria-label="Message à Navi"></textarea>
+          <button type="button" class="inv-add" id="navi-envoyer">Envoyer</button>
+          <button type="button" class="inv-add navi-stop" id="navi-stop" hidden>■ Stop</button>
+        </div>
+        <div class="navi-pied"><label class="navi-moteur" hidden>Répondre avec <select class="inv-input" id="navi-moteur"></select></label><span id="navi-etat"></span><button type="button" class="sys-lien" id="navi-suppr" hidden>Supprimer cette conversation</button></div>
+      </div>
+    </div>
+    <div class="doc-msg" id="navi-msg"></div>
+  </article>
+
+  <!-- ====================== CE QUE NAVI A FAIT (lot 72, remplie par navi_faits.js) ====================== -->
+  <article class="card" id="navi-faits-card"></article>
+
+  <!-- ====================== NAVI TRAVAILLE SEULE (lot 48, remplie par navi_seule.js) ====================== -->
+  <article class="card" id="navi-seule-card"></article>
+  <!-- ====================== NAVI ET L'ARGENT (lot 73, remplie par navi_argent.js) ====================== -->
+  <article class="card" id="navi-argent-card"></article>
+
+  <!-- ====================== MOTEUR DE NAVI (lot 43, remplie par navi_agent.js) ====================== -->
+  <article class="card" id="navi-agent-card"></article>
+
+  <!-- ====================== PRISE DE NAVI (lot 41, remplie par navi_prise.js) ====================== -->
+  <article class="card" id="navi-prise-card"></article>
+  <!-- Lot 42 : les propositions passent de Réglages à Navi -->
+  <!-- ====================== PROPOSITIONS DE L'IA ====================== -->
+  <div class="eyebrow">Propositions des programmes · à valider</div>
+  <article class="card" id="pr-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--inventaire) 15%,transparent);color:var(--inventaire)">✋</div>
+      <h3>Propositions à valider</h3>
+      <span class="sub" id="pr-sub">…</span>
+    </div>
+    <p class="sys-aide">Les programmes munis d'un jeton « Propositions » ne modifient rien directement : chaque écriture attend ici ton accord.
+      Vérifie ce qui est demandé avant d'accepter — même si le programme a été trompé par un texte qu'il a lu, rien ne se fait sans toi.</p>
+    <div id="pr-attente"></div>
+    <details class="sys-historique" id="pr-histo-bloc">
+      <summary>Dernières propositions traitées</summary>
+      <div id="pr-histo"></div>
+    </details>
+    <div class="doc-msg" id="pr-msg"></div>
+  </article>
+
+  <!-- ====================== MAILS (lot 70, rempli par mails.js) ====================== -->
+  <article class="card" id="ml-card"></article>
+
+  <!-- ====================== VEILLE TECH (veille.js) ====================== -->
+  <article class="card" id="veille-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--navi) 15%,transparent);color:var(--navi)">📰</div>
+      <h3>Veille tech</h3>
+      <span class="sub" id="veille-sub">…</span>
+      <button type="button" class="icon-btn" id="veille-reglages-btn" title="Réglages et sources de la veille" aria-label="Réglages de la veille" aria-expanded="false" aria-controls="veille-reglages">⚙</button>
+    </div>
+    <div class="navi-reglages veille-reglages" id="veille-reglages" hidden>
+      <label class="navi-coche"><input type="checkbox" id="veille-actif"> Chaque nuit</label>
+      <label class="court">Heure
+        <input class="inv-input" id="veille-heure" type="time">
+      </label>
+      <label class="court">Articles
+        <input class="inv-input" id="veille-nombre" type="number" min="3" max="30">
+      </label>
+      <label class="navi-coche"><input type="checkbox" id="veille-resumes"> Résumés par Navi (articles complets)</label>
+      <button type="button" class="inv-add" id="veille-enregistrer">Enregistrer</button>
+      <div class="veille-sources" id="veille-sources"></div>
+      <div class="veille-ajout">
+        <input class="inv-input" id="veille-src-nom" type="text" placeholder="Nom" maxlength="80" autocomplete="off">
+        <input class="inv-input" id="veille-src-url" type="url" placeholder="https://… (flux RSS ou Atom)" autocomplete="off" spellcheck="false">
+        <select class="inv-input" id="veille-src-cat"><option value="tech">Tech</option><option value="ia">IA</option><option value="cyber">Cybersécurité</option><option value="stack">Tes technos</option></select>
+        <button type="button" class="inv-add" id="veille-src-ajouter">Ajouter</button>
+      </div>
+    </div>
+    <div class="veille-barre">
+      <select class="inv-input" id="veille-jour" aria-label="Jour de la veille"></select>
+      <button type="button" class="sys-lien" id="veille-lancer">Lancer maintenant</button>
+      <span class="veille-etat" id="veille-etat"></span>
+    </div>
+    <div class="veille-liste" id="veille-liste"></div>
+    <div class="doc-msg" id="veille-msg"></div>
+  </article>
+    </div>
+  </details>
+
+  <details class="secteur" data-secteur="sante">
+    <summary><span class="secteur-emoji">🩺</span><span class="secteur-titres"><span class="secteur-titre">Santé &amp; Sport</span><span class="secteur-sous" data-defaut="Sommeil · récupération · séances">Sommeil · récupération · séances</span></span><span class="secteur-chev">›</span></summary>
+    <div class="secteur-corps">
+  <!-- ====================== PANNEAU MONTRE ====================== -->
+  <section class="montre-panel reveal" id="montre-panel">
+    <div class="pp-left">
+      <div class="pp-title">⌚ Montre connectée <span class="pp-etat" id="montre-etat">…</span></div>
+      <div class="pp-sub" id="montre-sub">Connecte ta montre pour voir tes vraies données.</div>
+    </div>
+    <div class="pp-actions">
+      <select class="inv-input" id="montre-marque" aria-label="Marque de la montre" hidden></select>
+      <button class="inv-add" id="montre-connect" style="background:var(--sport)" hidden>Connecter</button>
+      <button class="inv-add" id="montre-syncbtn" style="background:var(--sommeil)" hidden>Synchroniser</button>
+      <input type="file" id="montre-fichier" accept=".zip,.xml,.csv,.json" hidden aria-label="Choisir un fichier de la montre">
+      <button class="sys-lien" id="montre-importer" title="Export d'Apple Santé (.zip), ou tableau .csv ou .json d'une ligne par jour">Importer un fichier</button>
+      <button class="sys-lien" id="montre-deco" hidden>Déconnecter</button>
+    </div>
+  </section>
+
+  <!-- ====================== RESSENTI (lot 60, remplie par ressenti_carte.js) ====================== -->
+  <article class="card" id="rs-card"></article>
+
+  <!-- ====================== GARDE-FOU DE CHARGE ET ÉVÉNEMENTS (lot 61, remplis par objectifs.js) ====================== -->
+  <article class="card" id="cg-card"><div id="cg-zone"></div></article>
+  <article class="card" id="ob-card"><div id="ob-zone"></div></article>
+
+  <!-- ====================== PANNEAU APPLI DE SPORT ====================== -->
+  <section class="montre-panel reveal" id="appli-sport-panel">
+    <div class="pp-left">
+      <div class="pp-title">🚴 Appli de sport <span class="pp-etat" id="appli-sport-etat">…</span></div>
+      <div class="pp-sub" id="appli-sport-sub">Import automatique des séances (.fit) depuis ton compte.</div>
+    </div>
+    <div class="pp-actions">
+      <button class="inv-add" id="appli-sport-connect" style="background:var(--sport)" hidden>Connecter le compte</button>
+      <button class="inv-add" id="appli-sport-sync" style="background:var(--sommeil)" hidden>Synchroniser</button>
+      <button class="sys-lien" id="appli-sport-deco" hidden>Déconnecter</button>
+    </div>
+  </section>
+
+  <!-- ====================== HERO SOMMEIL ====================== -->
+  <section class="hero reveal" id="sommeil-card" aria-label="Sommeil de la nuit">
+    <div class="hero-top">
+      <div>
+        <div class="hero-title"><span id="h-lead">Cette nuit</span> · <span>Sommeil</span></div>
+        <div class="hero-nav">
+          <button id="h-prev" class="hnav" type="button" aria-label="Nuit précédente" disabled>‹</button>
+          <div class="hero-sub" id="h-sub">— · en attente de synchronisation</div>
+          <button id="h-next" class="hnav" type="button" aria-label="Nuit suivante" disabled>›</button>
+        </div>
+      </div>
+      <div class="score">
+        <b id="h-score">—<small>/100</small></b>
+        <em>Sommeil</em>
+      </div>
+    </div>
+
+    <!-- Hypnogramme : couleur = stade de sommeil au fil du temps -->
+    <div class="hypno">
+      <div class="hypno-bar" id="h-hypno" role="img" aria-label="Hypnogramme de la nuit"></div>
+      <div class="hypno-axis" id="h-axis"><span>—</span><span>—</span><span>—</span><span>—</span></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--eveille)"></i>Éveillé <b id="h-t-wake">—</b></span>
+        <span><i class="swatch" style="background:var(--rem)"></i>Paradoxal (REM) <b id="h-t-rem">—</b></span>
+        <span><i class="swatch" style="background:var(--leger)"></i>Léger <b id="h-t-light">—</b></span>
+        <span><i class="swatch" style="background:var(--profond)"></i>Profond <b id="h-t-deep">—</b></span>
+      </div>
+    </div>
+
+    <!-- Lectures d'instruments -->
+    <div class="readouts">
+      <div class="ro"><div class="k">Durée</div><div class="v" id="h-duree">—</div></div>
+      <div class="ro"><div class="k">HRV nocturne</div><div class="v" id="h-hrv">—<small> ms</small></div></div>
+      <div class="ro"><div class="k">FC nocturne</div><div class="v" id="h-fc">—<small> bpm</small></div></div>
+      <div class="ro"><div class="k">Fréq. resp.</div><div class="v" id="h-resp">—<small> /min</small></div></div>
+    </div>
+  </section>
+
+  <!-- Lot 42 : les sept dernières nuits, à toucher pour les revoir (montre.js) -->
+  <article class="card" id="nuits-card">
+    <div class="card-head"><h3>Sept dernières nuits</h3></div>
+    <div class="nuits" id="h-nuits"></div>
+    <div class="hero-semaine" id="h-semaine" hidden></div>
+  </article>
+
+  <!-- Lot 32 : cartes « Sommeil de la semaine » et « Charge d'entraînement » retirées.
+       Moyenne des 7 nuits : sous le bandeau ; statut de charge de la montre : Sport › Tendances. -->
+
+    </div>
+  </details>
+
+  <details class="secteur" data-secteur="cuisine">
+    <summary><span class="secteur-emoji">🍽</span><span class="secteur-titres"><span class="secteur-titre">Cuisine</span><span class="secteur-sous" data-defaut="Frigo · courses · macros &amp; recettes">Frigo · courses · macros &amp; recettes</span></span><span class="secteur-chev">›</span></summary>
+    <div class="secteur-corps">
+  <!-- ====================== CUISINE ====================== -->
+  <div class="eyebrow">Frigo &amp; courses</div>
+  <div class="grid">
+
+    <!-- Menu de la semaine (lot 62, rempli par menu.js) -->
+    <article class="card reveal" id="menu-card">
+      <div class="card-head">
+        <div class="tag" style="background:color-mix(in srgb,var(--recettes) 15%,transparent);color:var(--recettes)">🍽</div>
+        <h3>Menu de la semaine</h3>
+        <span class="sub">composé avec ton frigo et tes séances</span>
+      </div>
+      <div id="menu-corps"></div>
+    </article>
+
+    <!-- Frigo / stock alimentaire (VIVANT) -->
+    <article class="card reveal" id="stock-card">
+      <div class="card-head">
+        <div class="tag" style="background:color-mix(in srgb,var(--frigo) 15%,transparent);color:var(--frigo)">❄</div>
+        <h3>Frigo &amp; stock</h3>
+        <span class="sub" id="stock-sub">…</span>
+      </div>
+
+      <!-- Lot 42 : l'ajout est dans un volet, au-dessus des produits rangés par urgence -->
+      <details class="volet" id="frigo-ajout">
+        <summary><span data-ic="plus"></span>Ajouter ou scanner un produit</summary>
+        <!-- Recherche Open Food Facts + scan caméra -->
+        <div class="stock-tools">
+          <input class="inv-input" id="stock-recherche" type="text" placeholder="Rechercher un aliment (CIQUAL + Open Food Facts)…" aria-label="Rechercher un aliment">
+          <button class="inv-add" id="stock-btn-recherche" style="background:var(--frigo)">Rechercher</button>
+          <button class="inv-add" id="stock-btn-scan" style="background:var(--sommeil)">⎙ Scanner</button>
+        </div>
+        <div id="stock-resultats"></div>
+
+        <!-- Formulaire d'ajout -->
+        <div class="stock-form">
+          <input class="inv-input" id="stock-nom" type="text" placeholder="Nom de l'aliment" aria-label="Nom de l'aliment">
+          <input class="inv-input sqte" id="stock-qte" type="number" min="0" step="0.001" value="1" aria-label="Quantité">
+          <select class="inv-input" id="stock-unite" aria-label="Unité">
+            <option value="unité">unité(s)</option>
+            <option value="kg">kg</option>
+            <option value="g">g</option>
+            <option value="L">L</option>
+            <option value="mL">mL</option>
+          </select>
+          <input class="inv-input" id="stock-date" type="date" title="Date de péremption" aria-label="Date de péremption">
+          <button class="inv-add" id="stock-add" style="background:var(--frigo)">＋ Au stock</button>
+          <button class="inv-add" id="stock-manger" style="background:var(--recettes)" title="Ajouter au journal du jour, sans passer par le stock">🍽 Je mange</button>
+        </div>
+        <div id="stock-macros-apercu"></div>
+
+      <!-- Base CIQUAL (aliments bruts ANSES) : statut + import du ZIP XML officiel -->
+      <div style="display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+        <span class="cpt-titre" style="font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)" id="ciqual-status">Base CIQUAL : …</span>
+        <input type="file" id="ciqual-fichier" accept=".zip" style="display:none" aria-label="Fichier ZIP XML de la table CIQUAL">
+        <button class="inv-add" id="ciqual-btn" style="background:var(--frigo);margin-left:auto">Importer CIQUAL</button>
+      </div>
+
+      </details>
+      <div class="doc-msg" id="stock-msg"></div>
+      <div id="stock-list"></div>
+    </article>
+
+    <!-- Lot 42 : à côté du frigo, les courses et ce qu'il reste à manger (jour.js) -->
+    <aside class="cote" id="frigo-cote">
+      <section class="ac-bloc" data-bloc="courses"></section>
+      <section class="ac-bloc" data-bloc="repas"></section>
+    </aside>
+
+    <!-- Liste de courses -->
+    <article class="card reveal" id="crs-card">
+      <div class="card-head">
+        <div class="tag" style="background:color-mix(in srgb,var(--frigo) 15%,transparent);color:var(--frigo)">🛒</div>
+        <h3>Liste de courses</h3>
+        <span class="sub" id="crs-sub">…</span>
+      </div>
+      <div class="inv-form crs-form">
+        <input class="inv-input nom" id="crs-nom" type="text" placeholder="À acheter…" aria-label="Article à acheter" autocomplete="off">
+        <input class="inv-input qte" id="crs-qte" type="number" min="0" step="any" placeholder="Qté" aria-label="Quantité (facultatif)">
+        <select class="inv-input" id="crs-unite" aria-label="Unité">
+          <option value="">—</option>
+          <option value="unité">unité(s)</option>
+          <option value="g">g</option>
+          <option value="kg">kg</option>
+          <option value="mL">mL</option>
+          <option value="L">L</option>
+        </select>
+        <button class="inv-add" id="crs-add" style="background:var(--frigo)">＋ Ajouter</button>
+      </div>
+      <div id="crs-liste"></div>
+      <div class="crs-actions" id="crs-actions" hidden>
+        <label class="inv-check"><input type="checkbox" id="crs-ranger" checked>Ranger les articles cochés au frigo</label>
+        <button class="inv-add" id="crs-terminer" style="background:var(--frigo)">✓ Terminer les courses</button>
+      </div>
+      <div class="sys-aide crs-aide">Astuce : le bouton « 🛒 Ajouter aux courses » d'une recette ajoute ses ingrédients, moins ce qui est déjà au frigo.</div>
+      <div class="doc-msg" id="crs-msg"></div>
+      <details class="sys-historique gt-panneau" id="ess-panneau">
+        <summary>Produits essentiels (ajoutés seuls quand il n'y en a plus)</summary>
+        <div class="gt-liste" id="ess-liste"></div>
+        <div class="gt-form">
+          <input class="inv-input" id="ess-nom" type="text" placeholder="Produit (ex : Lait)" aria-label="Produit essentiel" maxlength="80">
+          <input class="inv-input gt-num" id="ess-seuil" type="number" min="0" step="any" placeholder="Seuil" title="Ajouté aux courses quand il en reste ce seuil ou moins (vide = plus rien)" aria-label="Seuil">
+          <input class="inv-input gt-num" id="ess-achat" type="number" min="0" step="any" placeholder="À acheter" title="Quantité à mettre sur la liste (facultatif)" aria-label="Quantité à acheter">
+          <select class="inv-input gt-unite" id="ess-unite" aria-label="Unité">
+            <option value="unité">unité(s)</option><option value="g">g</option><option value="kg">kg</option><option value="mL">mL</option><option value="L">L</option>
+          </select>
+          <button class="inv-add" id="ess-ajouter" style="background:var(--frigo)">＋ Essentiel</button>
+        </div>
+        <div class="doc-msg" id="ess-msg"></div>
+      </details>
+    </article>
+
+  </div>
+
+  <!-- ====================== NUTRITION ====================== -->
+  <div class="eyebrow">Nutrition · macros du jour &amp; recettes</div>
+
+  <!-- Macros du jour (VIVANT) -->
+  <article class="card reveal" id="mj-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--recettes) 15%,transparent);color:var(--recettes)">◐</div>
+      <h3>Macros du jour</h3>
+      <span class="sub" id="mj-sub">…</span>
+    </div>
+
+    <div class="mj-head">
+      <span class="nav"><i id="mj-prev" title="Jour précédent">‹</i><i id="mj-next" title="Jour suivant">›</i></span>
+      <span class="mj-date" id="mj-date">…</span>
+      <label class="mj-date" style="display:flex;align-items:center;gap:6px">Objectif
+        <input class="inv-input mj-obj" id="mj-obj" type="number" min="0" step="50" placeholder="kcal" title="Objectif kcal du jour" aria-label="Objectif kcal du jour"> kcal
+      </label>
+    </div>
+
+    <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px">
+      <span class="kcal" id="mj-kcal">0</span>
+      <span style="color:var(--muted);font-size:12px" id="mj-kcal-obj"></span>
+    </div>
+    <div class="mj-reste" id="mj-reste"></div>
+    <div class="macro-track" id="mj-track">
+      <div style="width:0;background:var(--frigo)"></div>
+      <div style="width:0;background:var(--inventaire)"></div>
+      <div style="width:0;background:var(--sport)"></div>
+    </div>
+    <div class="macro-list">
+      <div class="m"><i class="sw" style="background:var(--frigo)"></i>Protéines<span class="g" id="mj-p">0 g</span></div>
+      <div class="m"><i class="sw" style="background:var(--inventaire)"></i>Glucides<span class="g" id="mj-g">0 g</span></div>
+      <div class="m"><i class="sw" style="background:var(--sport)"></i>Lipides<span class="g" id="mj-l">0 g</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin:18px 0 8px">Repas du jour</div>
+    <div id="mj-liste"></div>
+
+    <div class="eyebrow" style="margin:18px 0 8px">Ajouter un aliment</div>
+    <div class="stock-tools">
+      <input class="inv-input" id="mj-rech" type="text" placeholder="Chercher un aliment (Open Food Facts)…" aria-label="Rechercher un aliment">
+      <button class="inv-add" id="mj-rech-btn" style="background:var(--recettes)">Rechercher</button>
+    </div>
+    <div id="mj-resultats"></div>
+
+    <div class="eyebrow" style="margin:14px 0 8px">…ou une de tes recettes</div>
+    <div class="stock-tools">
+      <select class="inv-input" id="mj-recette" aria-label="Choisir une recette"><option value="">— choisir une recette —</option></select>
+      <input class="inv-input" id="mj-portions" type="number" min="0.5" step="0.5" value="1" style="flex:none;width:92px" title="Portions" aria-label="Portions">
+      <button class="inv-add" id="mj-recette-btn" style="background:var(--recettes)">Ajouter</button>
+    </div>
+
+    <div class="doc-msg" id="mj-msg"></div>
+  </article>
+
+  <!-- Mes recettes (VIVANT) -->
+  <article class="card reveal" id="rec-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--recettes) 15%,transparent);color:var(--recettes)">✶</div>
+      <h3>Mes recettes</h3>
+      <span class="sub" id="rec-sub">…</span>
+    </div>
+
+    <!-- Constructeur : nom, portions, photo -->
+    <div class="rec-form">
+      <input class="inv-input" id="rec-nom" type="text" placeholder="Nom du plat (ex : Poêlée poulet épinards)" aria-label="Nom du plat">
+      <input class="inv-input rec-portions" id="rec-portions" type="number" min="1" value="1" title="Nombre de portions" aria-label="Portions">
+      <input type="file" id="rec-photo" accept="image/*" style="display:none">
+      <button class="inv-add" id="rec-photo-btn" style="background:var(--card-hi);color:var(--txt);border:1px solid var(--line-2)">📷 Photo</button>
+    </div>
+    <div class="rec-photo-nom" id="rec-photo-nom"></div>
+
+    <!-- Recherche d'ingrédient (même base que le frigo : CIQUAL + Open Food Facts) -->
+    <div class="stock-tools">
+      <input class="inv-input" id="rec-ing-rech" type="text" placeholder="Ajouter un ingrédient (CIQUAL + Open Food Facts)…" aria-label="Rechercher un ingrédient">
+      <button class="inv-add" id="rec-ing-btn" style="background:var(--recettes)">Rechercher</button>
+    </div>
+    <div id="rec-ing-resultats"></div>
+
+    <!-- Brouillon : ingrédients ajoutés + totaux calculés -->
+    <div id="rec-ing-liste"></div>
+    <div class="rec-totaux" id="rec-totaux">Ajoute des ingrédients pour voir les macros se calculer.</div>
+
+    <!-- Étapes de préparation (facultatif) -->
+    <textarea class="rec-prep-zone" id="rec-prep" placeholder="Préparation (facultatif) — une étape par ligne, ex :&#10;1. Préchauffer le four à 180 °C&#10;2. Mélanger la farine et le sucre…" aria-label="Étapes de préparation, facultatif"></textarea>
+
+    <button class="inv-add" id="rec-save" style="background:var(--recettes)">Enregistrer la recette</button>
+    <button class="inv-add rec-annuler" id="rec-annuler" style="display:none">Annuler la modification</button>
+    <div class="doc-msg" id="rec-msg"></div>
+
+    <!-- Recettes enregistrées -->
+    <div class="rec-grille" id="rec-grille"></div>
+  </article>
+
+    </div>
+  </details>
+
+  <details class="secteur" data-secteur="agenda">
+    <summary><span class="secteur-emoji">📅</span><span class="secteur-titres"><span class="secteur-titre">Agenda</span><span class="secteur-sous" data-defaut="Calendrier · événements à venir">Calendrier · événements à venir</span></span><span class="secteur-chev">›</span></summary>
+    <div class="secteur-corps">
+  <!-- ====================== AGENDA (VIVANT) ====================== -->
+  <!-- Lot 42 : la semaine en grille (semaine.js) -->
+  <article class="card" id="sem-card">
+    <div class="sem-tete">
+      <h3 id="sem-titre">Semaine</h3>
+      <div class="sem-legende" id="sem-legende"></div>
+      <div class="sem-nav">
+        <button type="button" class="bt-rond" id="sem-prec" data-ic="gauche" aria-label="Semaine précédente"></button>
+        <button type="button" class="bt-vide" id="sem-auj">Cette semaine</button>
+        <button type="button" class="bt-rond" id="sem-suiv" data-ic="droite" aria-label="Semaine suivante"></button>
+      </div>
+    </div>
+    <div id="sem-conflits" hidden></div>
+    <div class="sem-defile"><div class="sem-grille" id="sem-grille"></div></div>
+    <div class="sem-liste" id="sem-liste"></div>
+    <div class="doc-msg" id="sem-msg"></div>
+  </article>
+  <article class="card reveal" id="ag-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--agenda) 15%,transparent);color:var(--agenda)">▦</div>
+      <h3>Calendrier</h3>
+      <span class="sub" id="ag-sub">…</span>
+    </div>
+    <div class="agenda-wrap">
+      <!-- Mini calendrier du mois -->
+      <div>
+        <div class="cal-head">
+          <span class="mois" id="ag-mois">…</span>
+          <span class="nav"><i id="ag-prev" title="Mois précédent">‹</i><i id="ag-next" title="Mois suivant">›</i></span>
+        </div>
+        <div class="cal" id="ag-cal"></div>
+        <div class="ag-legende" id="ag-legende" aria-label="Calendriers affichés"></div>
+        <div class="ag-hint">Clique un jour pour préremplir la date du formulaire. Clique un calendrier pour le masquer ou l'afficher.</div>
+      </div>
+      <!-- Événements à venir, ou du jour sélectionné -->
+      <div>
+        <div class="ag-list-head" id="ag-titre">À venir</div>
+        <div class="ev-list" id="ag-list"></div>
+      </div>
+    </div>
+
+    <!-- Ajouter un événement -->
+    <div class="eyebrow" style="margin:20px 0 12px">Ajouter un événement</div>
+    <div class="ag-form">
+      <input class="inv-input" id="ag-titre-in" type="text" placeholder="Titre (ex : RDV dentiste)" aria-label="Titre de l'événement">
+      <input class="inv-input" id="ag-date" type="date" aria-label="Date de l'événement">
+      <input class="inv-input" id="ag-date-fin" type="date" title="Jusqu'au… (facultatif : événement sur plusieurs jours)" aria-label="Date de fin, facultative, pour un événement sur plusieurs jours">
+      <input class="inv-input" id="ag-heure" type="time" title="Heure (facultative)" aria-label="Heure, facultative">
+      <input class="inv-input" id="ag-heure-fin" type="time" title="Heure de fin (facultative)" aria-label="Heure de fin, facultative">
+      <input class="inv-input" id="ag-lieu" type="text" placeholder="Lieu / note (facultatif)" aria-label="Lieu ou note">
+      <select class="inv-input" id="ag-cal-in" title="Calendrier" aria-label="Calendrier de l'événement"></select>
+      <select class="inv-input" id="ag-recur" title="Récurrence" aria-label="Récurrence">
+        <option value="aucune">Ponctuel</option>
+        <option value="quotidien">Chaque jour</option>
+        <option value="hebdomadaire">Chaque semaine</option>
+        <option value="mensuel">Chaque mois</option>
+        <option value="annuel">Chaque année</option>
+      </select>
+      <input class="inv-input" id="ag-recur-fin" type="date" title="Répéter jusqu'au… (facultatif)" aria-label="Fin de la récurrence, facultative" style="display:none">
+      <button class="inv-add" id="ag-add" style="background:var(--agenda)">＋ Événement</button>
+    </div>
+    <div class="doc-msg" id="ag-msg"></div>
+
+  </article>
+
+  <!-- Calendriers : couleurs, calendriers externes (Outlook du travail...) -->
+  <article class="card" id="ag-gestion">
+    <div class="card-head"><h3>Mes calendriers</h3></div>
+    <div class="ag-cals" id="ag-cals"></div>
+    <div class="ag-cal-form">
+      <input class="inv-input" id="agc-nom" type="text" placeholder="Nom (ex : Travail Outlook)" aria-label="Nom du nouveau calendrier" maxlength="60">
+      <input class="ag-couleur" id="agc-couleur" type="color" value="#FF7EB6" aria-label="Couleur du nouveau calendrier">
+      <select class="inv-input" id="agc-type" aria-label="Type de calendrier">
+        <option value="local">Saisi dans le hub</option>
+        <option value="ics">Externe (lien ICS)</option>
+      </select>
+      <input class="inv-input agc-url" id="agc-url" type="url" placeholder="Lien ICS (https://outlook.office365.com/…/calendar.ics)" aria-label="Lien ICS du calendrier externe" hidden>
+      <button class="inv-add" id="agc-ajouter" style="background:var(--agenda)">＋ Calendrier</button>
+    </div>
+    <div class="sys-aide ag-aide" id="agc-aide" hidden>
+      <b>Calendrier Outlook du travail</b> : dans Outlook sur le web → ⚙ Paramètres → Calendrier → Calendriers partagés →
+      « Publier un calendrier » : choisis le calendrier et le niveau de détail (« Peut afficher les titres et les lieux »
+      suffit ; « Peut afficher quand je suis occupé » ne montre que des créneaux occupés), puis <b>Publier</b> et copie
+      le <b>lien ICS</b>. Le hub le relit toutes les
+      15 minutes, en lecture seule. Ce lien donne accès au calendrier à qui le possède : ne le partage pas ; le republier
+      dans Outlook l'invalide. Vérifie aussi que la politique de ton entreprise autorise cette publication.
+    </div>
+    <div class="doc-msg" id="agc-msg"></div>
+  </article>
+  <!-- Lot 32 : silence des notifications de l'agenda (silences.js) -->
+  <article class="card" id="ag-silence">
+    <div class="card-head"><h3>Silence des notifications (week-end, congés…)</h3><span class="sub" id="ags-resume"></span></div>
+    <div class="sys-aide ags-aide">Les événements restent affichés partout ; seuls les rappels sur le téléphone sont coupés.</div>
+    <div id="ags-cals"></div>
+    <div class="ags-titre">Périodes de silence</div>
+    <div id="ags-periodes"></div>
+    <div class="ag-cal-form">
+      <select class="inv-input" id="ags-cal" aria-label="Calendrier concerné"></select>
+      <label class="ags-date">du <input class="inv-input" id="ags-debut" type="date" aria-label="Début de la période de silence"></label>
+      <label class="ags-date">au <input class="inv-input" id="ags-fin" type="date" aria-label="Fin de la période de silence"></label>
+      <input class="inv-input" id="ags-motif" type="text" maxlength="80" placeholder="Motif (ex : congés de Noël)" aria-label="Motif">
+      <button class="inv-add" id="ags-ajouter" style="background:var(--agenda)">＋ Période</button>
+    </div>
+    <div class="doc-msg" id="ags-msg"></div>
+  </article>
+
+    </div>
+  </details>
+
+  <!-- ====================== BILAN DU MOIS (lot 63, rempli par bilan.js) ====================== -->
+  <details class="secteur" data-secteur="bilan">
+    <summary><span class="secteur-titres"><span class="secteur-titre">Bilan du mois</span></span></summary>
+    <div class="secteur-corps">
+      <article class="card" id="bl-card"></article>
+    </div>
+  </details>
+
+  <!-- ====================== CONTACTS (lot 64, rempli par contacts.js) ====================== -->
+  <details class="secteur" data-secteur="contacts">
+    <summary><span class="secteur-titres"><span class="secteur-titre">Contacts</span></span></summary>
+    <div class="secteur-corps">
+      <article class="card" id="ct-card"></article>
+      <article class="card" id="ms-card"></article>
+    </div>
+  </details>
+
+  <details class="secteur" data-secteur="finance">
+    <summary><span class="secteur-emoji">💶</span><span class="secteur-titres"><span class="secteur-titre">Finance</span><span class="secteur-sous" data-defaut="Comptes · budgets · abonnements · relevés">Comptes · budgets · abonnements · relevés</span></span><span class="secteur-chev">›</span></summary>
+    <div class="secteur-corps">
+  <!-- ====================== FINANCE (VIVANT) ====================== -->
+  <div class="eyebrow">Finance</div>
+  <article class="card reveal" id="fin-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--finance) 15%,transparent);color:var(--finance)">€</div>
+      <h3>Finance</h3>
+      <span class="sub" id="fin-sub">…</span>
+    </div>
+
+    <div class="fin-onglets" id="fin-onglets" role="tablist" aria-label="Vues du module finance">
+      <button data-v="bilan" class="actif" role="tab">Bilan</button>
+      <button data-v="mouvements" role="tab">Mouvements</button>
+      <button data-v="comptes" role="tab">Comptes &amp; projets</button>
+      <button data-v="budgets" role="tab">Budgets</button>
+      <button data-v="abonnements" role="tab">Abonnements</button>
+      <button data-v="import" role="tab">Importer</button>
+    </div>
+
+    <!-- ===== BILAN : mois / année, donut, barres ===== -->
+    <section class="fin-vue" id="fin-v-bilan">
+      <div class="fin-controls">
+        <div class="seg-toggle" id="fin-vue">
+          <button data-vue="mois" class="actif">Mois</button>
+          <button data-vue="annee">Année</button>
+        </div>
+        <div class="fin-nav">
+          <button id="fin-prev" title="Période précédente">‹</button>
+          <span class="periode" id="fin-periode">…</span>
+          <button id="fin-next" title="Période suivante">›</button>
+        </div>
+        <select class="inv-input fin-filtre-compte" id="fin-bilan-compte" aria-label="Compte"></select>
+        <div class="seg-toggle" id="fin-unite">
+          <button data-unite="euro" class="actif">€</button>
+          <button data-unite="pourcent">%</button>
+        </div>
+      </div>
+      <div class="fin-resume" id="fin-resume"></div>
+      <div id="fin-vue-mois">
+        <div class="finance-wrap">
+          <div class="donut" id="fin-donut"><div class="center" id="fin-donut-center"></div></div>
+          <div class="fin-list" id="fin-legende"></div>
+        </div>
+      </div>
+      <div id="fin-vue-annee" style="display:none">
+        <div id="fin-bars"></div>
+        <div class="fin-bars-legend">
+          <span><i style="background:var(--frigo)"></i>Revenus</span>
+          <span><i style="background:var(--sport)"></i>Dépenses</span>
+        </div>
+        <div class="fin-list" id="fin-legende-annee" style="margin-top:18px"></div>
+      </div>
+      <div class="eyebrow" style="margin:22px 0 12px">Ajouter</div>
+      <div class="fin-forms">
+        <div class="fin-form">
+          <input class="inv-input" id="fin-dep-montant" type="number" min="0" step="0.01" placeholder="Montant €" aria-label="Montant de la dépense">
+          <select class="inv-input" id="fin-dep-cat" aria-label="Catégorie de la dépense"></select>
+          <input class="inv-input" id="fin-dep-lib" type="text" placeholder="Libellé (optionnel)" aria-label="Libellé de la dépense">
+          <input class="inv-input" id="fin-dep-date" type="date" aria-label="Date de la dépense">
+          <select class="inv-input fin-sel-compte" id="fin-dep-compte" aria-label="Compte de la dépense"></select>
+          <button class="inv-add" id="fin-dep-add" style="background:var(--sport)">＋ Dépense</button>
+        </div>
+        <div class="fin-form">
+          <input class="inv-input" id="fin-rev-montant" type="number" min="0" step="0.01" placeholder="Montant €" aria-label="Montant du revenu">
+          <input class="inv-input" id="fin-rev-lib" type="text" placeholder="Source (ex : Salaire)" aria-label="Source du revenu">
+          <input class="inv-input" id="fin-rev-date" type="date" aria-label="Date du revenu">
+          <select class="inv-input fin-sel-compte" id="fin-rev-compte" aria-label="Compte du revenu"></select>
+          <button class="inv-add" id="fin-rev-add" style="background:var(--frigo)">＋ Revenu</button>
+        </div>
+      </div>
+      <div class="fin-detail" id="fin-detail"></div>
+    </section>
+
+    <!-- ===== MOUVEMENTS : recherche, filtres, modification ===== -->
+    <section class="fin-vue" id="fin-v-mouvements" hidden>
+      <div class="fin-form fin-filtres">
+        <input class="inv-input" id="fm-q" type="search" placeholder="Rechercher (libellé, note, catégorie, montant)" aria-label="Rechercher un mouvement">
+        <select class="inv-input fin-sel-compte" id="fm-compte" aria-label="Compte"></select>
+        <select class="inv-input" id="fm-cat" aria-label="Catégorie"></select>
+        <select class="inv-input" id="fm-type" aria-label="Type">
+          <option value="">Tous les types</option><option value="depense">Dépenses</option>
+          <option value="revenu">Revenus</option><option value="virement">Virements</option>
+        </select>
+        <input class="inv-input" id="fm-du" type="date" title="Du" aria-label="Du">
+        <input class="inv-input" id="fm-au" type="date" title="Au" aria-label="Au">
+      </div>
+      <div class="fin-mvt-resume" id="fm-resume"></div>
+      <div class="list" id="fm-liste"></div>
+      <button class="obs-bt" id="fm-plus" hidden>Afficher plus</button>
+      <div class="doc-msg" id="fm-msg"></div>
+    </section>
+
+    <!-- ===== COMPTES & PROJETS ===== -->
+    <section class="fin-vue" id="fin-v-comptes" hidden>
+      <div class="fin-patri">
+        <div>
+          <div class="fin-patri-k">Patrimoine net</div>
+          <div class="fin-patri-v" id="fc-total">…</div>
+          <div class="fin-patri-var" id="fc-var"></div>
+        </div>
+        <svg class="fin-courbe" id="fc-courbe" viewBox="0 0 600 140" preserveAspectRatio="none" role="img" aria-label="Patrimoine sur 24 mois"></svg>
+      </div>
+      <div class="fin-comptes-grille" id="fc-liste"></div>
+      <div class="fin-form" style="margin-top:12px">
+        <input class="inv-input" id="fc-nom" type="text" placeholder="Nouveau compte (ex : Livret A, PEA, prêt auto…)" aria-label="Nom du compte">
+        <select class="inv-input" id="fc-type" aria-label="Type de compte">
+          <option value="courant">Compte courant</option><option value="epargne" selected>Épargne</option>
+          <option value="investissement">Investissement</option><option value="credit">Crédit (solde négatif)</option>
+          <option value="especes">Espèces</option>
+        </select>
+        <input class="inv-input" id="fc-solde" type="number" step="0.01" placeholder="Solde actuel €" aria-label="Solde actuel">
+        <button class="inv-add" id="fc-ajouter" style="background:var(--inventaire)">＋ Compte</button>
+      </div>
+      <div class="cpt-head"><span class="cpt-titre">Virement entre mes comptes</span></div>
+      <div class="fin-form">
+        <select class="inv-input fin-sel-compte" id="fv-de" aria-label="Compte de départ"></select>
+        <span class="fin-fleche">→</span>
+        <select class="inv-input fin-sel-compte" id="fv-vers" aria-label="Compte d'arrivée"></select>
+        <input class="inv-input" id="fv-montant" type="number" min="0" step="0.01" placeholder="Montant €" aria-label="Montant du virement">
+        <input class="inv-input" id="fv-date" type="date" aria-label="Date du virement">
+        <input class="inv-input" id="fv-lib" type="text" placeholder="Libellé (optionnel)" aria-label="Libellé du virement">
+        <button class="inv-add" id="fv-ajouter" style="background:var(--finance)">⇄ Virement</button>
+      </div>
+      <div class="cpt-head">
+        <span class="cpt-titre">Projets d'épargne</span>
+        <span class="cpt-total" id="fin-projets-total"></span>
+      </div>
+      <div class="fin-form">
+        <input class="inv-input" id="fin-prj-nom" type="text" placeholder="Nom du projet (ex : Voyage, Nouveau PC…)" aria-label="Nom du projet">
+        <input class="inv-input" id="fin-prj-budget" type="number" step="0.01" min="0" placeholder="Objectif €" aria-label="Objectif du projet">
+        <input class="inv-input" id="fin-prj-echeance" type="date" title="Date visée (facultative)" aria-label="Date visée">
+        <fieldset class="prj-comptes" id="fin-prj-comptes"></fieldset>
+        <button class="inv-add" id="fin-prj-add" style="background:var(--inventaire)">＋ Projet</button>
+      </div>
+      <div id="fin-projets" style="margin-top:10px"></div>
+    </section>
+
+    <!-- ===== BUDGETS, CATÉGORIES ET RÈGLES ===== -->
+    <section class="fin-vue" id="fin-v-budgets" hidden>
+      <div class="fin-controls">
+        <div class="fin-nav">
+          <button id="fb-prev" title="Mois précédent">‹</button>
+          <span class="periode" id="fb-periode">…</span>
+          <button id="fb-next" title="Mois suivant">›</button>
+        </div>
+      </div>
+      <div class="fin-mvt-resume" id="fb-resume"></div>
+      <div id="fb-liste"></div>
+      <div class="fin-form" style="margin-top:10px">
+        <input class="inv-input" id="fin-cat-nom" type="text" placeholder="Nouvelle catégorie de dépense" aria-label="Nouvelle catégorie">
+        <button class="inv-add" id="fin-cat-add" style="background:var(--documents)">＋ Catégorie</button>
+      </div>
+      <div class="cpt-head"><span class="cpt-titre">Salaire et loyer de fin de mois</span></div>
+      <p class="fin-aide">Un salaire reçu le 28 peut compter pour le mois suivant, et le loyer payé avec lui aussi. La date, les soldes et l'import ne changent pas.</p>
+      <div class="list" id="fmr-liste"></div>
+      <div class="cpt-head"><span class="cpt-titre">Règles de rangement automatique</span></div>
+      <p class="fin-aide">Un libellé qui contient ces mots va dans cette catégorie (à la saisie, à l'import, et depuis « ✎ » d'un mouvement).</p>
+      <div class="fin-form">
+        <input class="inv-input" id="fr-motif" type="text" placeholder="Mots du libellé (ex : carrefour)" aria-label="Mots du libellé">
+        <select class="inv-input" id="fr-cat" aria-label="Catégorie de la règle"></select>
+        <button class="inv-add" id="fr-ajouter" style="background:var(--documents)">＋ Règle</button>
+        <button class="obs-bt" id="fr-appliquer" title="Range les dépenses sans catégorie avec toutes les règles">Ranger les dépenses sans catégorie</button>
+      </div>
+      <div class="list" id="fr-liste" style="margin-top:8px"></div>
+    </section>
+
+    <!-- ===== ABONNEMENTS ===== -->
+    <section class="fin-vue" id="fin-v-abonnements" hidden>
+      <div class="fin-mvt-resume" id="fa-resume"></div>
+      <div class="list" id="fa-liste"></div>
+      <div class="fin-form" style="margin-top:12px">
+        <input class="inv-input" id="fa-nom" type="text" placeholder="Abonnement (ex : Netflix, assurance)" aria-label="Nom de l'abonnement">
+        <input class="inv-input" id="fa-montant" type="number" min="0" step="0.01" placeholder="Montant €" aria-label="Montant">
+        <select class="inv-input" id="fa-freq" aria-label="Fréquence">
+          <option value="1">par mois</option><option value="2">tous les 2 mois</option><option value="3">par trimestre</option>
+          <option value="6">par semestre</option><option value="12">par an</option>
+        </select>
+        <input class="inv-input" id="fa-echeance" type="date" title="Prochaine échéance (ou une échéance passée)" aria-label="Échéance">
+        <input class="inv-input fa-rappel" id="fa-rappel" type="number" min="0" max="60" value="7" title="Rappel X jours avant (0 = aucun)" aria-label="Rappel, jours avant">
+        <button class="inv-add" id="fa-ajouter" style="background:var(--finance)">＋ Abonnement</button>
+      </div>
+      <div class="cpt-head"><span class="cpt-titre">Repérés dans tes dépenses</span></div>
+      <div class="list" id="fa-suggestions"></div>
+    <details class="sys-historique gt-panneau" id="rec-fin-panneau">
+      <summary>Opérations récurrentes (ajoutées seules chaque mois)</summary>
+      <div class="gt-resume" id="recf-resume"></div>
+      <div class="gt-liste" id="recf-liste"></div>
+      <div class="gt-form">
+        <select class="inv-input gt-unite" id="recf-type" aria-label="Type d'opération">
+          <option value="depense">Dépense</option><option value="revenu">Revenu</option>
+        </select>
+        <input class="inv-input" id="recf-libelle" type="text" placeholder="Libellé (ex : Loyer)" aria-label="Libellé" maxlength="120">
+        <input class="inv-input gt-num" id="recf-montant" type="number" min="0" step="0.01" placeholder="Montant €" aria-label="Montant">
+        <input class="inv-input gt-num" id="recf-jour" type="number" min="1" max="31" placeholder="Jour" title="Jour du mois (31 = dernier jour)" aria-label="Jour du mois">
+        <select class="inv-input" id="recf-cat" aria-label="Catégorie"></select>
+        <input class="inv-input" id="recf-debut" type="date" title="À partir du (vide = aujourd'hui)" aria-label="Date de début">
+        <button class="inv-add" id="recf-ajouter" style="background:var(--finance, var(--inventaire))">＋ Récurrente</button>
+      </div>
+      <div class="doc-msg" id="recf-msg"></div>
+    </details>
+    </section>
+
+    <!-- ===== IMPORT DU RELEVÉ ===== -->
+    <section class="fin-vue" id="fin-v-import" hidden>
+      <p class="fin-aide">Télécharge le relevé sur le site de ta banque (OFX, CAMT, MT940, QIF, Excel ou CSV), puis dépose-le ici. Si le choix existe, prends OFX ou CAMT (XML) : ce sont les plus sûrs. Les lignes déjà importées sont reconnues, et une dépense déjà saisie à la main (même montant, à 4 jours près) est gardée telle quelle.</p>
+      <div class="fin-form">
+        <select class="inv-input fin-sel-compte" id="fi-compte" aria-label="Compte du relevé"></select>
+        <input class="inv-input" id="fi-fichier" type="file" accept=".csv,.ofx,.qfx,.qif,.xml,.sta,.mt940,.940,.xlsx,.txt,text/csv" aria-label="Fichier du relevé">
+        <button class="inv-add" id="fi-lire" style="background:var(--finance)">Lire le fichier</button>
+      </div>
+      <div id="fi-apercu"></div>
+      <div class="doc-msg" id="fi-msg"></div>
+      <div class="cpt-head"><span class="cpt-titre">Imports précédents</span></div>
+      <div class="list" id="fi-historique"></div>
+    </section>
+
+    <div class="doc-msg" id="fin-msg"></div>
+  </article>
+
+    </div>
+  </details>
+
+  <details class="secteur" data-secteur="maison">
+    <summary><span class="secteur-emoji">🏠</span><span class="secteur-titres"><span class="secteur-titre">Maison</span><span class="secteur-sous" data-defaut="Objets de valeur · énergie &amp; eau">Objets de valeur · énergie &amp; eau</span></span><span class="secteur-chev">›</span></summary>
+    <div class="secteur-corps">
+  <!-- ====================== MAISON ====================== -->
+  <div class="eyebrow">Maison · objets &amp; énergie</div>
+  <div class="grid">
+
+    <!-- Inventaire objets de valeur (VIVANT) -->
+    <article class="card reveal" id="inv-card">
+      <div class="card-head">
+        <div class="tag" style="background:color-mix(in srgb,var(--inventaire) 15%,transparent);color:var(--inventaire)">◆</div>
+        <h3>Objets de valeur</h3>
+        <span class="sub" id="inv-sub">…</span>
+      </div>
+
+      <div class="inv-form">
+        <input class="inv-input nom" id="inv-nom" type="text" placeholder="Nom de l'objet">
+        <input class="inv-input qte" id="inv-qte" type="number" min="1" value="1" title="Quantité" aria-label="Quantité">
+        <input class="inv-input prix" id="inv-prix" type="number" min="0" step="0.01" placeholder="Prix €" title="Prix unitaire (facultatif)" aria-label="Prix unitaire en euros, facultatif">
+        <input class="inv-input" id="inv-achat" type="date" title="Date d'achat (facultative) : la garantie de 24 mois est préremplie" aria-label="Date d'achat, facultative">
+        <label class="inv-check"><input type="checkbox" id="inv-utile" checked>Utile</label>
+        <button class="inv-add" id="inv-add">Ajouter</button>
+      </div>
+
+      <div id="inv-list"></div>
+      <div class="doc-msg" id="inv-msg"></div>
+    </article>
+
+    <!-- Compteurs : énergie & eau (relevés d'index → conso + coût) -->
+    <article class="card reveal" id="cmpt-card">
+      <div class="card-head">
+        <div class="tag" style="background:color-mix(in srgb,var(--sommeil) 15%,transparent);color:var(--sommeil)">⚡</div>
+        <h3>Énergie &amp; eau</h3>
+        <span class="sub" id="cmpt-sub">…</span>
+      </div>
+
+      <!-- Choix du compteur -->
+      <div class="cmpt-onglets">
+        <button class="cmpt-onglet actif" data-cmpt="electricite">⚡ Électricité</button>
+        <button class="cmpt-onglet" data-cmpt="eau">💧 Eau</button>
+      </div>
+
+      <!-- Réglage du tarif du compteur sélectionné -->
+      <div class="cmpt-tarif">
+        <label>Prix <span id="cmpt-unite-prix">€/kWh</span>
+          <input class="inv-input" id="cmpt-prix" type="number" min="0" step="0.0001" placeholder="0.0000" aria-label="Prix unitaire">
+        </label>
+        <label>Abonnement €/mois
+          <input class="inv-input" id="cmpt-abo" type="number" min="0" step="0.01" placeholder="0.00" aria-label="Abonnement mensuel">
+        </label>
+        <button class="inv-add" id="cmpt-tarif-save" style="background:var(--sommeil)">Enregistrer le tarif</button>
+      </div>
+
+      <!-- Ajout d'un relevé de compteur -->
+      <div class="cmpt-form">
+        <input class="inv-input" id="cmpt-date" type="date" title="Date du relevé" aria-label="Date du relevé">
+        <input class="inv-input" id="cmpt-index" type="number" min="0" step="0.001" placeholder="Index relevé" aria-label="Index du compteur">
+        <input class="inv-input" id="cmpt-note" type="text" placeholder="Note (facultatif)" aria-label="Note">
+        <button class="inv-add" id="cmpt-add" style="background:var(--sommeil)">＋ Relevé</button>
+      </div>
+
+      <div id="cmpt-list" style="margin-top:6px"></div>
+      <div class="doc-msg" id="cmpt-msg"></div>
+    </article>
+  </div>
+
+    </div>
+  </details>
+
+  <details class="secteur" data-secteur="notes">
+    <summary><span class="secteur-emoji">🗂</span><span class="secteur-titres"><span class="secteur-titre">Notes &amp; Documents</span><span class="secteur-sous" data-defaut="Obsidian · papiers · livres">Obsidian · papiers · livres</span></span><span class="secteur-chev">›</span></summary>
+    <div class="secteur-corps">
+  <!-- ====================== NOTES OBSIDIAN ====================== -->
+  <div class="eyebrow">Notes · mon coffre Obsidian (import .zip)</div>
+  <article class="card reveal" id="obs-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--obsidian) 15%,transparent);color:var(--obsidian)">◆</div>
+      <h3>Notes Obsidian</h3>
+      <span class="sub" id="obs-sub">…</span>
+    </div>
+    <!-- Volume du coffre absent (installation incomplète) -->
+    <div class="obs-inactif" id="obs-inactif" hidden>
+      Le dossier du coffre Obsidian est introuvable sur le serveur (volume <code>hub-obsidian</code> non monté). Vérifie le docker-compose.yml.
+    </div>
+    <div class="obs-apercu" id="obs-apercu" hidden></div>
+    <div class="no-cadre obs-cadre" id="obs-cadre">
+      <!-- Colonne de gauche : recherche, arborescence -->
+      <div class="no-col-liste">
+        <!-- Lot 32 : une seule barre d'outils, boutons avec texte ; les actions rares dans « Plus » -->
+        <div class="no-outils">
+          <input class="inv-input" id="obs-recherche" type="search" placeholder="Rechercher dans le coffre…" aria-label="Rechercher dans les notes Obsidian" autocomplete="off">
+          <button type="button" class="obs-bt primaire" id="obs-nouvelle" title="Nouvelle note dans le dossier sélectionné">＋ Note</button>
+        </div>
+        <div class="obs-barre">
+          <button type="button" class="obs-bt" id="obs-nouveau-dossier">＋ Dossier</button>
+          <button type="button" class="obs-bt" id="obs-tags-btn"># Étiquettes</button>
+          <button type="button" class="obs-bt" id="obs-replier" title="Replier tous les dossiers">⊟ Replier</button>
+          <details class="obs-menu" id="obs-io">
+            <summary class="obs-bt" title="Corbeille, import et export du coffre">⋯ Plus</summary>
+            <div class="obs-menu-liste" role="menu">
+              <button type="button" class="obs-menu-item" id="obs-corbeille-btn" role="menuitem">🗑 Corbeille du coffre</button>
+              <label class="obs-menu-item" role="menuitem" title="Zip de ton coffre Obsidian, ou d'un export du hub">📥 <span id="obs-import-nom">Importer mes notes (.zip)</span>
+                <input type="file" id="obs-import-fichier" accept=".zip,application/zip" hidden>
+              </label>
+              <button type="button" class="obs-menu-item" id="obs-export" role="menuitem">📤 Exporter mes notes (.zip)</button>
+              <button type="button" class="obs-menu-item" id="obs-export-modif" role="menuitem" hidden>📤 Exporter seulement les modifiées</button>
+              <div class="obs-io-etat" id="obs-io-etat"></div>
+            </div>
+          </details>
+        </div>
+        <div class="obs-onglets" id="obs-onglets" role="group" aria-label="Quelles notes montrer, importer et exporter" hidden>
+          <button type="button" data-onglet="miennes" aria-pressed="true">Mes notes <span></span></button>
+          <button type="button" data-onglet="navi" aria-pressed="false">Navi et hub <span></span></button>
+        </div>
+        <div class="no-etiquettes" id="obs-etiquettes" hidden></div>
+        <div class="obs-dossier-courant" id="obs-dossier-courant"></div>
+        <div class="obs-arbre" id="obs-arbre"></div>
+        <div class="obs-corbeille" id="obs-corbeille" hidden></div>
+      </div>
+      <!-- Colonne de droite : la note ouverte -->
+      <div class="no-col-editeur">
+        <div class="no-vide" id="obs-vide">Choisis une note dans l'arborescence.</div>
+        <div class="obs-editeur" id="obs-editeur" hidden>
+          <div class="no-ed-tete obs-tete">
+            <button class="icon-btn no-retour" id="obs-retour" title="Retour à l'arborescence" aria-label="Retour à l'arborescence">‹</button>
+            <div class="obs-titres">
+              <div class="obs-chemin" id="obs-chemin"></div>
+              <div class="obs-titre" id="obs-titre"></div>
+            </div>
+            <div class="obs-actions">
+              <button type="button" class="obs-bt primaire" id="obs-mode" title="Modifier la note (Échap : revenir à la lecture, Ctrl+S : enregistrer)">✎ Modifier</button>
+              <button type="button" class="obs-bt" id="obs-deplacer" title="Renommer ou déplacer">⇄ Déplacer</button>
+              <button type="button" class="obs-bt" id="obs-histo-btn" title="Versions précédentes de la note">🕘 Historique</button>
+              <button type="button" class="obs-bt danger" id="obs-suppr" title="Supprimer (corbeille du coffre)">🗑 Supprimer</button>
+            </div>
+          </div>
+          <!-- Renommer / déplacer -->
+          <div class="obs-dep" id="obs-dep" hidden>
+            <input class="inv-input" id="obs-dep-nom" type="text" aria-label="Nouveau nom" maxlength="150">
+            <select class="inv-input" id="obs-dep-dossier" aria-label="Dossier de destination"></select>
+            <button class="inv-add" id="obs-dep-ok" style="background:var(--obsidian)">Valider</button>
+            <button class="sys-lien" id="obs-dep-annuler" type="button">Annuler</button>
+          </div>
+          <div class="obs-alerte" id="obs-alerte" hidden></div>
+          <div class="obs-lecture md" id="obs-lecture"></div>
+          <textarea class="notepad obs-contenu" id="obs-contenu" hidden aria-label="Contenu de la note (Markdown)"></textarea>
+          <div class="no-pied"><span id="obs-etat"></span></div>
+          <div class="obs-retro" id="obs-retro"></div>
+          <div class="no-histo" id="obs-histo" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div class="doc-msg" id="obs-msg"></div>
+  </article>
+
+  <!-- Lot 32 : carte « Notes rapides » retirée (copiées dans le coffre, dossier « Notes rapides »). -->
+
+  <!-- ====================== DOCUMENTS (VIVANT) ====================== -->
+  <div class="eyebrow">Documents · mes papiers</div>
+  <article class="card reveal" id="doc-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--documents) 15%,transparent);color:var(--documents)">▤</div>
+      <h3>Coffre à documents</h3>
+      <span class="sub" id="doc-sub">…</span>
+    </div>
+
+    <!-- Fil d'Ariane : Coffre › Dossier › Sous-dossier (cliquable pour remonter) -->
+    <div class="doc-fil" id="doc-fil"></div>
+
+    <!-- Dossiers racine, ou sous-dossiers du dossier ouvert -->
+    <div class="folders" id="doc-folders"></div>
+
+    <!-- Fichiers du dossier ouvert -->
+    <div id="doc-files"></div>
+
+    <!-- input fichier cache, declenche par le bouton Téléverser -->
+    <input type="file" id="doc-input-fichier" style="display:none" multiple>
+
+    <div class="doc-actions">
+      <button class="btn" style="background:var(--documents)" id="btn-nouveau-dossier">＋ Nouveau dossier</button>
+      <button class="btn" id="btn-televerser" style="background:var(--card-hi);color:var(--txt);border:1px solid var(--line-2)">⬆ Téléverser un fichier</button>
+      <button class="btn" id="btn-depot" style="background:var(--documents)" title="Le hub reconnaît le document, le renomme et le range tout seul">📥 Déposer et ranger automatiquement</button>
+    </div>
+    <input type="file" id="depot-fichiers" style="display:none" multiple accept=".pdf,application/pdf" aria-label="Documents à ranger automatiquement">
+
+    <div class="doc-msg" id="doc-msg"></div>
+    <div class="gt-resultats" id="depot-resultats"></div>
+    <details class="sys-historique gt-panneau" id="regles-panneau">
+      <summary>Règles de rangement automatique</summary>
+      <div class="sys-aide gt-aide">Le hub prend la première règle dont <b>tous</b> les mots-clés sont dans le PDF (sans tenir compte des majuscules ni des accents).
+        Variables : <code>{annee}</code>, <code>{mois}</code> (01-12), <code>{mois_nom}</code>, <code>{nom}</code> (nom d'origine). Sans règle, le document va dans « À classer ».</div>
+      <div class="gt-liste" id="regles-liste"></div>
+      <div class="gt-form">
+        <input class="inv-input" id="regle-nom" type="text" placeholder="Nom (ex : Facture électricité)" aria-label="Nom de la règle" maxlength="80">
+        <input class="inv-input" id="regle-mots" type="text" placeholder="Mots-clés, séparés par des virgules (ex : facture, edf)" aria-label="Mots-clés">
+        <input class="inv-input" id="regle-dossier" type="text" placeholder="Dossier (ex : Administratif/Factures/{annee})" aria-label="Dossier de rangement">
+        <input class="inv-input" id="regle-fichier" type="text" placeholder="Nom du fichier (ex : {annee}-{mois} Facture EDF)" aria-label="Modèle du nom de fichier">
+        <button class="inv-add" id="regle-ajouter" style="background:var(--documents)">＋ Règle</button>
+      </div>
+      <div class="doc-msg" id="regles-msg"></div>
+    </details>
+  </article>
+
+  <!-- ====================== LIVRES EPUB (lot 39) ====================== -->
+  <div class="eyebrow">Livres · ma bibliothèque</div>
+  <article class="card reveal" id="lv-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--documents) 15%,transparent);color:var(--documents)">📖</div>
+      <h3>Livres</h3>
+      <span class="sub" id="lv-sub">…</span>
+    </div>
+    <div id="lv-zone"></div>
+  </article>
+
+    </div>
+  </details>
+
+  <details class="secteur" data-secteur="photos">
+    <summary><span class="secteur-emoji">🖼</span><span class="secteur-titres"><span class="secteur-titre">Photos</span><span class="secteur-sous" data-defaut="Souvenirs · galerie, carte, albums">Souvenirs · galerie, carte, albums</span></span><span class="secteur-chev">›</span></summary>
+    <div class="secteur-corps">
+  <!-- ====================== PHOTOS (VIVANT) ====================== -->
+  <div class="eyebrow">Photos · souvenirs</div>
+  <article class="card reveal" id="ph-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--photos) 15%,transparent);color:var(--photos)">🖼</div>
+      <h3>Mes photos</h3>
+      <span class="sub" id="ph-sub">chargement…</span>
+    </div>
+
+    <div class="stock-tools" style="align-items:center">
+      <input type="file" id="ph-fichiers" accept=".jpg,.jpeg,.png,.webp,.mp4,.m4v,.mov,.webm,image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" multiple style="display:none" aria-label="Choisir des photos ou vidéos à ajouter">
+      <button class="inv-add" id="ph-upload" style="background:var(--photos)">＋ Ajouter photos / vidéos</button>
+      <button class="inv-add" id="ph-regen" style="background:var(--bg-2);color:var(--muted);border:1px solid var(--line-2)" title="Après installation de ffmpeg : recrée les miniatures des vidéos déjà importées">Régénérer les aperçus vidéo</button>
+      <div class="ph-bascule" role="tablist" aria-label="Mode d'affichage des photos">
+        <button id="ph-vue-date" class="actif">Par date</button>
+        <button id="ph-vue-carte">Carte</button>
+        <button id="ph-vue-albums">Albums</button>
+      </div>
+    </div>
+
+    <!-- Vue « Par date » : galerie groupée par mois -->
+    <div id="ph-galerie"></div>
+
+    <!-- Vue « Carte » : monde + bulles par lieu -->
+    <div id="ph-carte-zone" style="display:none">
+      <div id="ph-carte"></div>
+      <div class="ph-sans-lieu" id="ph-sans-lieu"></div>
+      <div id="ph-groupe"></div>
+    </div>
+
+    <!-- Vue « Albums » : dossiers/sous-albums façon Documents -->
+    <div id="ph-albums-zone" style="display:none">
+      <div class="doc-fil alb-fil" id="alb-fil"></div>
+      <div class="alb-barre">
+        <button class="inv-add" id="alb-nouveau" style="background:var(--bg-2);color:var(--txt);border:1px solid var(--line-2)">＋ Album</button>
+        <button class="inv-add" id="alb-ajouter" style="background:var(--photos);color:#161420;display:none">Ajouter des médias</button>
+        <button class="inv-add" id="alb-selection" style="background:var(--bg-2);color:var(--txt);border:1px solid var(--line-2);display:none">Sélectionner</button>
+        <button class="inv-add" id="alb-dl" style="background:var(--bg-2);color:var(--txt);border:1px solid var(--line-2);display:none">Télécharger</button>
+        <button class="inv-add" id="alb-renommer" style="background:var(--bg-2);color:var(--txt);border:1px solid var(--line-2);display:none">Renommer</button>
+        <button class="inv-add" id="alb-supprimer" style="background:#c0455a;display:none">Supprimer l'album</button>
+      </div>
+      <div class="folders" id="alb-sous"></div>
+      <div id="alb-medias"></div>
+    </div>
+
+    <div id="ph-sentinelle" style="height:1px"></div>
+    <div class="doc-chargement" id="ph-chargement" style="display:none">Chargement…</div>
+    <div class="doc-msg" id="ph-msg"></div>
+  </article>
+
+    </div>
+  </details>
+
+  <details class="secteur" data-secteur="systeme">
+    <summary><span class="secteur-emoji">⚙</span><span class="secteur-titres"><span class="secteur-titre">Réglages</span><span class="secteur-sous" data-defaut="Propositions de l'IA · jetons · corbeille · rappels · sauvegardes · notifications · journal">Propositions de l'IA · jetons · corbeille · rappels · sauvegardes · notifications · journal</span></span><span class="secteur-chev">›</span></summary>
+    <div class="secteur-corps">
+  <!-- ====================== AFFICHAGE (lot 42) ====================== -->
+  <article class="card" id="af-card">
+    <div class="card-head"><h3>Affichage et session</h3></div>
+    <div class="af-ligne"><div><b>Couleur</b><span>Une seule à choisir, tout le hub suit. Le choix vaut aussi pour l'appli téléphone de cet appareil.</span></div>
+      <div class="af-accents" role="group" aria-label="Couleur du hub"><button type="button" data-accent="#4FC3A1" aria-label="Vert d'eau" title="Vert d'eau"></button><button type="button" data-accent="#6CA6F0" aria-label="Bleu" title="Bleu"></button><button type="button" data-accent="#5AD1C8" aria-label="Turquoise" title="Turquoise"></button><button type="button" data-accent="#7BD88F" aria-label="Vert" title="Vert"></button><button type="button" data-accent="#F5C542" aria-label="Jaune" title="Jaune"></button><button type="button" data-accent="#FF9F5A" aria-label="Orange" title="Orange"></button><button type="button" data-accent="#FF7A90" aria-label="Corail" title="Corail"></button><button type="button" data-accent="#F28BD0" aria-label="Rose" title="Rose"></button><button type="button" data-accent="#E8E8E6" aria-label="Blanc" title="Blanc"></button></div></div>
+    <div class="af-ligne"><div><b>Animations</b><span>Cartes et graphiques en mouvement. Le choix vaut pour cet appareil.</span></div>
+      <button type="button" class="bt-vide" id="btn-anim" data-bascule-anim>Animations</button></div>
+    <div class="af-ligne af-tel"><div><b>Affichage du téléphone</b><span>Le hub complet avec la barre en bas. L'ancienne appli reste disponible : elle a un bouton pour revenir ici.</span></div>
+      <button type="button" class="bt-vide" data-affichage-tel="ancien">Reprendre l'ancienne appli</button></div>
+    <div class="af-ligne"><div><b>Appli téléphone</b><span>La version à une main, sport, Navi et journée en tête.</span></div><a class="bt-vide" href="/m/">Ouvrir</a></div>
+    <div class="af-ligne"><div><b>Mots de passe</b><span>Vaultwarden, dans un nouvel onglet.</span></div><a class="bt-vide" href="/coffre" target="_blank" rel="noopener">Ouvrir le coffre</a></div>
+    <div class="af-ligne"><div><b>Session</b><span>Ferme ta session sur cet appareil.</span></div><button type="button" class="bt-vide" id="btn-logout">Déconnexion</button></div>
+  </article>
+
+  <!-- ====================== NOM DE DOMAINE (lot 92) ====================== -->
+  <article class="card" id="dm-card">
+    <div class="card-head"><h3>Nom de domaine</h3><span class="sub" id="dm-sub">…</span></div>
+    <p class="sys-aide">Recopie la date d'expiration affichée chez ton vendeur : certains registres, dont celui des .ch, ne la publient pas. Première alerte 60 jours avant, bandeau rouge à 30 jours, puis une notification par jour la dernière semaine.</p>
+    <form class="inv-form" id="dm-form" autocomplete="off">
+      <input class="inv-input nom" id="dm-nom" maxlength="260" placeholder="mondomaine.ch" aria-label="Nom de domaine" autocapitalize="none" spellcheck="false">
+      <input class="inv-input" id="dm-expire" type="date" aria-label="Date d'expiration">
+      <button class="inv-add" type="submit" style="background:var(--documents)">Enregistrer</button>
+    </form>
+    <button class="sys-lien" id="dm-an" type="button" hidden>Renouvelé : ajouter un an</button>
+    <div class="doc-msg" id="dm-msg" role="status"></div>
+  </article>
+
+  <!-- ====================== MOT DE PASSE ET APPAREILS CONNECTÉS (lot 59) ====================== -->
+  <div class="eyebrow">Mot de passe et appareils connectés</div>
+  <article class="card" id="cx-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--documents) 15%,transparent);color:var(--documents)">⚿</div>
+      <h3>Mot de passe et appareils connectés</h3>
+      <span class="sub" id="cx-sub">…</span>
+    </div>
+    <p class="sys-aide">Les appareils sur lesquels ta session est ouverte. Elle se ferme seule au bout de 30 jours.</p>
+    <div id="cx-liste"></div>
+    <button class="sys-lien" id="cx-tout" type="button">Tout déconnecter, sauf cet appareil</button>
+    <div class="doc-msg" id="cx-msg" role="status"></div>
+    <details class="sys-historique" id="cx-mdp">
+      <summary>Changer le mot de passe du hub</summary>
+      <p class="sys-aide cx-aide">12 caractères au moins, une phrase par exemple. Les autres appareils seront déconnectés.</p>
+      <form class="inv-form" id="cx-mdp-form" autocomplete="off">
+        <input class="inv-input nom" id="cx-actuel" type="password" maxlength="1024" placeholder="Mot de passe actuel" aria-label="Mot de passe actuel" autocomplete="current-password" required>
+        <input class="inv-input nom" id="cx-nouveau" type="password" maxlength="1024" placeholder="Nouveau mot de passe" aria-label="Nouveau mot de passe" autocomplete="new-password" required>
+        <input class="inv-input nom" id="cx-nouveau2" type="password" maxlength="1024" placeholder="Encore une fois" aria-label="Nouveau mot de passe, encore une fois" autocomplete="new-password" required>
+        <button class="inv-add" type="submit" style="background:var(--documents)">Changer</button>
+      </form>
+      <div class="doc-msg" id="cx-mdp-msg" role="status"></div>
+    </details>
+    <details class="sys-historique" id="cx-code">
+      <summary>Code de la tablette · <span id="cx-code-etat">…</span></summary>
+      <p class="sys-aide cx-aide">6 à 12 chiffres, différent du mot de passe. La tablette le demande pour régler la box, pour ce qui change tes alertes, et pour valider une connexion à la place du téléphone.</p>
+      <form class="inv-form" id="cx-code-form" autocomplete="off">
+        <input class="inv-input nom" id="cx-code-mdp" type="password" maxlength="1024" placeholder="Mot de passe du hub" aria-label="Mot de passe du hub" autocomplete="current-password" required>
+        <input class="inv-input nom" id="cx-code-valeur" type="password" inputmode="numeric" maxlength="12" placeholder="Nouveau code" aria-label="Nouveau code de la tablette" autocomplete="off" required>
+        <input class="inv-input nom" id="cx-code-valeur2" type="password" inputmode="numeric" maxlength="12" placeholder="Encore une fois" aria-label="Nouveau code, encore une fois" autocomplete="off" required>
+        <button class="inv-add" type="submit" style="background:var(--documents)">Enregistrer</button>
+      </form>
+      <div class="doc-msg" id="cx-code-msg" role="status"></div>
+    </details>
+  </article>
+
+  <!-- ====================== VALIDATION DES CONNEXIONS (lot 69) ====================== -->
+  <div class="eyebrow">Validation des connexions</div>
+  <article class="card" id="da-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--documents) 15%,transparent);color:var(--documents)">✓</div>
+      <h3>Validation des connexions</h3>
+      <span class="sub" id="da-sub">…</span>
+    </div>
+    <p class="sys-aide" id="da-aide"></p>
+    <div id="da-liste"></div>
+    <div class="doc-msg" id="da-msg" role="status"></div>
+    <div id="da-essai" class="da-essai" hidden><b id="da-numero" class="da-numero"></b><span id="da-essai-texte"></span></div>
+
+    <details class="sys-historique" id="da-lien">
+      <summary>Relier un téléphone</summary>
+      <p class="sys-aide cx-aide">Le hub affiche un code valable 5 minutes. Sur le téléphone : appli Hub, « Tout », Notifications, « Valider les connexions ».</p>
+      <form class="inv-form" id="da-lien-form" autocomplete="off">
+        <input class="inv-input nom" id="da-lien-mdp" type="password" maxlength="1024" placeholder="Mot de passe du hub" aria-label="Mot de passe du hub" autocomplete="current-password" required>
+        <button class="inv-add" type="submit" style="background:var(--documents)">Afficher un code</button>
+      </form>
+      <div class="da-code" id="da-lien-code" hidden></div>
+      <div class="doc-msg" id="da-lien-msg" role="status"></div>
+    </details>
+
+    <details class="sys-historique" id="da-papier">
+      <summary>Codes papier · <span id="da-papier-etat">…</span></summary>
+      <p class="sys-aide cx-aide">Dix codes à imprimer ou recopier, chacun utilisable une fois, avec ton mot de passe. Range-les hors de la maison ou dans ton portefeuille. En faire de nouveaux annule les anciens.</p>
+      <form class="inv-form" id="da-papier-form" autocomplete="off">
+        <input class="inv-input nom" id="da-papier-mdp" type="password" maxlength="1024" placeholder="Mot de passe du hub" aria-label="Mot de passe du hub" autocomplete="current-password" required>
+        <button class="inv-add" type="submit" style="background:var(--documents)">Faire dix codes</button>
+      </form>
+      <div id="da-papier-codes" hidden>
+        <ol class="da-codes" id="da-papier-liste"></ol>
+        <button class="sys-lien" id="da-imprimer" type="button">Imprimer</button>
+        <p class="sys-aide">Ils ne seront plus jamais affichés.</p>
+      </div>
+      <form class="inv-form" id="da-verif-form" autocomplete="off">
+        <input class="inv-input nom" id="da-verif-code" maxlength="20" placeholder="Un code lu sur ton papier" aria-label="Un code lu sur ton papier" autocomplete="off" spellcheck="false" required>
+        <button class="inv-add" type="submit" style="background:var(--documents)">Vérifier</button>
+      </form>
+      <div class="doc-msg" id="da-papier-msg" role="status"></div>
+    </details>
+
+    <details class="sys-historique" id="da-etat">
+      <summary id="da-etat-titre">Allumer la protection</summary>
+      <p class="sys-aide cx-aide" id="da-etat-aide"></p>
+      <form class="inv-form" id="da-etat-form" autocomplete="off">
+        <input class="inv-input nom" id="da-etat-mdp" type="password" maxlength="1024" placeholder="Mot de passe du hub" aria-label="Mot de passe du hub" autocomplete="current-password" required>
+        <button class="inv-add" type="submit" id="da-etat-ok" style="background:var(--documents)">Allumer</button>
+      </form>
+      <div class="doc-msg" id="da-etat-msg" role="status"></div>
+    </details>
+  </article>
+
+  <!-- ====================== JETONS D'API ====================== -->
+  <div class="eyebrow">Accès des programmes · jetons d'API</div>
+  <article class="card" id="jt-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--documents) 15%,transparent);color:var(--documents)">⚿</div>
+      <h3>Jetons d'API</h3>
+      <span class="sub" id="jt-sub">…</span>
+    </div>
+    <p class="sys-aide">Un jeton par programme (ta future IA, un script…). Il s'envoie dans l'en-tête
+      <code>Authorization: Bearer hub_…</code>. « Propositions » consulte librement mais
+      chaque modification attend ta validation ; « Lecture » ne fait que consulter ; « Écriture » modifie directement.
+      Aucun jeton n'accède à la connexion, aux jetons, au journal, à la connexion des comptes, à la validation des propositions
+      ni aux conversations avec Navi.</p>
+    <div class="inv-form">
+      <input class="inv-input nom" id="jt-nom" type="text" maxlength="60" placeholder="Nom du programme (ex : MonScript)" aria-label="Nom du jeton">
+      <select class="inv-input" id="jt-droits" aria-label="Droits du jeton">
+        <option value="proposition">Propositions (écritures à valider) — recommandé</option>
+        <option value="lecture">Lecture seule</option>
+        <option value="ecriture">Lecture et écriture directe</option>
+      </select>
+      <button class="inv-add" id="jt-creer" style="background:var(--documents)">＋ Créer le jeton</button>
+    </div>
+    <div class="sys-nouveau" id="jt-nouveau" hidden>
+      <div class="sys-nouveau-titre">⚠ Copie ce jeton maintenant : il ne sera plus jamais affiché.</div>
+      <div class="sys-nouveau-ligne">
+        <code id="jt-valeur"></code>
+        <button class="inv-add" id="jt-copier" style="background:var(--frigo)">Copier</button>
+      </div>
+      <button class="sys-lien" id="jt-masquer" type="button">J'ai copié le jeton, masquer</button>
+    </div>
+    <div id="jt-liste"></div>
+    <div class="doc-msg" id="jt-msg"></div>
+  </article>
+
+  <!-- ====================== CORBEILLE ====================== -->
+  <div class="eyebrow">Corbeille · 30 jours</div>
+  <article class="card" id="cb-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--documents) 15%,transparent);color:var(--documents)">🗑</div>
+      <h3>Corbeille</h3>
+      <span class="sub" id="cb-sub">…</span>
+    </div>
+    <p class="sys-aide">Tout ce qui est supprimé dans le hub (objets, dépenses, recettes, photos, dossiers, séances, conversations avec Navi…) reste ici 30 jours,
+      fichiers compris, puis est effacé pour de bon. Restaurer remet l'élément à l'identique, avec ses liens.</p>
+    <div id="cb-liste"></div>
+    <button class="sys-lien" id="cb-vider" type="button" hidden>Vider la corbeille</button>
+    <div class="doc-msg" id="cb-msg"></div>
+  </article>
+
+  <!-- ====================== RAPPELS ====================== -->
+  <div class="eyebrow">Rappels du quotidien · coucher, eau, agenda</div>
+  <article class="card" id="rp-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--sommeil) 15%,transparent);color:var(--sommeil)">⏰</div>
+      <h3>Rappels sur le téléphone</h3>
+      <span class="sub" id="rp-sub">…</span>
+    </div>
+    <p class="sys-aide">Envoyés sur le téléphone avec le sujet <code id="rp-sujet-aff">rappels</code>, séparé des alertes : dans les réglages Android de l'appli, chaque type a son propre son et peut être coupé sans toucher aux alertes importantes. Rien n'est envoyé entre l'heure de coucher et l'heure de lever (sauf l'agenda).</p>
+    <div class="rp-grille">
+      <fieldset class="rp-bloc">
+        <legend>Horaires</legend>
+        <label>Lever <input class="inv-input" id="rp-lever" type="time"></label>
+        <label>Coucher <input class="inv-input" id="rp-coucher" type="time"></label>
+      </fieldset>
+      <fieldset class="rp-bloc">
+        <legend><label class="inv-check"><input type="checkbox" id="rp-coucher-actif">Aller dormir</label></legend>
+        <label>Prévenir <input class="inv-input rp-court" id="rp-coucher-avance" type="number" min="0" max="180" step="5"> min avant</label>
+        <label class="inv-check"><input type="checkbox" id="rp-coucher-adaptatif">Adapter le message à la nuit précédente (montre)</label>
+      </fieldset>
+      <fieldset class="rp-bloc">
+        <legend><label class="inv-check"><input type="checkbox" id="rp-eau-actif">Boire</label></legend>
+        <label><input class="inv-input rp-court" id="rp-eau-nb" type="number" min="1" max="12"> rappels par jour</label>
+        <label>Objectif <input class="inv-input rp-court" id="rp-eau-objectif" type="number" min="1" max="30"> verres</label>
+        <label class="inv-check"><input type="checkbox" id="rp-eau-sport">Rappel après une séance de sport</label>
+      </fieldset>
+      <fieldset class="rp-bloc">
+        <legend><label class="inv-check"><input type="checkbox" id="rp-agenda-actif">Agenda</label></legend>
+        <label>Prévenir <input class="inv-input rp-court" id="rp-agenda-avance" type="number" min="0" max="1440" step="5"> min avant</label>
+        <label>Journée entière : à <input class="inv-input" id="rp-agenda-journee" type="time"></label>
+      </fieldset>
+    </div>
+    <div class="rp-auj-titre">Aujourd'hui</div>
+    <div id="rp-auj"></div>
+    <div class="rp-pied">
+      <label>Sujet <input class="inv-input" id="rp-sujet" type="text" maxlength="64" style="width:130px"></label>
+      <button class="inv-add" id="rp-test" style="background:var(--sommeil)">Tester les rappels</button>
+    </div>
+    <div class="doc-msg" id="rp-msg"></div>
+  </article>
+
+  <!-- ====================== SAUVEGARDES ====================== -->
+  <div class="eyebrow">Sauvegardes · état</div>
+  <article class="card" id="sv-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--frigo) 15%,transparent);color:var(--frigo)">⛁</div>
+      <h3>Dernière sauvegarde</h3>
+      <span class="sub" id="sv-sub">…</span>
+    </div>
+    <div id="sv-corps" class="sys-aide"></div>
+  </article>
+
+  <!-- ====================== NOTIFICATIONS ====================== -->
+  <div class="eyebrow">Notifications · téléphone</div>
+  <article class="card" id="nt-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--documents) 15%,transparent);color:var(--documents)">🔔</div>
+      <h3>Notifications sur le téléphone</h3>
+      <span class="sub" id="nt-sub">…</span>
+    </div>
+    <p class="sys-aide" id="nt-texte"></p>
+    <div id="nt-appareils"></div>
+    <button class="inv-add" id="nt-test" style="background:var(--documents)" hidden>Envoyer une notification de test</button>
+    <div class="doc-msg" id="nt-msg"></div>
+    <details id="nt-histo" hidden><summary class="sys-aide">Dernières notifications envoyées</summary><div id="nt-dernieres"></div></details>
+  </article>
+
+  <!-- ====================== JOURNAL DES ACTIONS ====================== -->
+  <div class="eyebrow">Journal des actions</div>
+  <article class="card" id="ja-card">
+    <div class="card-head">
+      <div class="tag" style="background:color-mix(in srgb,var(--documents) 15%,transparent);color:var(--documents)">☰</div>
+      <h3>Qui a fait quoi</h3>
+      <span class="sub" id="ja-sub">…</span>
+    </div>
+    <p class="sys-aide">Toutes les modifications, tous les appels faits avec un jeton, les connexions, les synchronisations automatiques
+      et les lectures faites par Navi. Le contenu des requêtes n'est jamais enregistré. Conservation : 1 an.</p>
+    <div class="inv-form">
+      <select class="inv-input" id="ja-acteur" aria-label="Filtrer par acteur"><option value="">Tous les acteurs</option></select>
+      <button class="inv-add" id="ja-rafraichir" style="background:var(--card-hi);color:var(--txt);border:1px solid var(--line-2)">↻ Actualiser</button>
+    </div>
+    <div class="sys-table-wrap"><table class="sys-table">
+      <thead><tr><th>Quand</th><th>Acteur</th><th>Action</th><th>Chemin</th><th>Résultat</th></tr></thead>
+      <tbody id="ja-lignes"></tbody>
+    </table></div>
+    <button class="sys-lien" id="ja-plus" type="button" hidden>Afficher les plus anciennes</button>
+    <div class="doc-msg" id="ja-msg"></div>
+  </article>
+    </div>
+  </details>
+
+  <!-- Modale : ajout multiple de médias à l'album courant -->
+  <div id="alb-picker" role="dialog" aria-label="Ajouter des médias à l'album">
+    <div class="alb-picker-carte">
+      <div class="alb-picker-tete">
+        <strong>Ajouter à l'album</strong>
+        <span id="alb-picker-nb">0 sélectionné</span>
+      </div>
+      <div class="ph-grille" id="alb-picker-grille"></div>
+      <div class="alb-picker-pied">
+        <button id="alb-picker-annuler">Annuler</button>
+        <button class="inv-add" id="alb-picker-ok" style="background:var(--photos);color:#161420">Ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale : attribuer un lieu à une sélection de médias -->
+  <div id="lot-lieu" role="dialog" aria-label="Attribuer un lieu à la sélection">
+    <div class="lot-lieu-carte">
+      <strong>Attribuer un lieu à la sélection</strong>
+      <div class="ph-lieu-row" style="margin-top:12px">
+        <input id="lot-lieu-q" placeholder="Nom du lieu (ex. Tour Eiffel, Paris)" autocomplete="off">
+        <button class="inv-add" id="lot-lieu-chercher" style="background:var(--photos);color:#161420">Chercher</button>
+      </div>
+      <div id="lot-lieu-res" class="ph-lieu-res"></div>
+      <div style="text-align:right;margin-top:12px">
+        <button id="lot-lieu-annuler" style="background:none;border:none;color:var(--muted);cursor:pointer;font:inherit;font-size:12px;text-decoration:underline">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visionneuse plein écran -->
+  <div id="ph-lightbox" role="dialog" aria-label="Photo en grand">
+    <img id="ph-lb-img" alt="Photo">
+    <video id="ph-lb-video" controls playsinline preload="metadata" style="display:none"></video>
+    <div class="ph-lb-meta" id="ph-lb-meta"></div>
+    <div class="ph-lb-album">Album&nbsp;: <select id="ph-lb-album"></select></div>
+    <div class="ph-lb-actions">
+      <button class="inv-add" id="ph-lb-fermer" style="background:var(--card-hi);color:var(--txt);border:1px solid var(--line-2)">Fermer</button>
+      <button class="inv-add" id="ph-lb-lieu" style="background:var(--photos);color:#161420">Modifier le lieu</button>
+      <button class="inv-add" id="ph-lb-dl" style="background:var(--bg-2);color:var(--txt);border:1px solid var(--line-2)">Télécharger</button>
+      <button class="inv-add" id="ph-lb-suppr" style="background:#c0455a">Supprimer</button>
+    </div>
+    <div id="ph-lb-editlieu" style="display:none">
+      <div class="ph-lieu-row">
+        <input id="ph-lieu-q" placeholder="Nom du lieu (ex. Tour Eiffel, Paris)" autocomplete="off">
+        <button class="inv-add" id="ph-lieu-chercher" style="background:var(--photos);color:#161420">Chercher</button>
+      </div>
+      <div id="ph-lieu-res" class="ph-lieu-res"></div>
+      <div class="ph-lieu-foot">
+        <button id="ph-lieu-retirer">Retirer le lieu</button>
+        <button id="ph-lieu-annuler">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+
+</main>
+
+<!-- Lot 42 : fenêtre « Ajouter » (ajouter.js) et petit message de confirmation -->
+<dialog class="aj-boite" id="aj-boite" aria-labelledby="aj-titre"></dialog>
+<div class="hub-message" id="hub-message" role="status" hidden></div>
+
+<!-- Aperçu d'un document du coffre -->
+<div class="apercu-fond" id="doc-apercu" role="dialog" aria-modal="true" aria-labelledby="ap-nom" hidden>
+  <div class="apercu-boite">
+    <div class="apercu-tete">
+      <button class="icon-btn" id="ap-prec" title="Document précédent" aria-label="Document précédent">‹</button>
+      <div class="apercu-titre"><div class="apercu-nom" id="ap-nom"></div><div class="apercu-meta" id="ap-meta"></div></div>
+      <button class="icon-btn" id="ap-suiv" title="Document suivant" aria-label="Document suivant">›</button>
+      <a class="icon-btn" id="ap-onglet" title="Ouvrir dans un nouvel onglet" aria-label="Ouvrir dans un nouvel onglet" target="_blank" rel="noopener">↗</a>
+      <a class="icon-btn" id="ap-dl" title="Télécharger" aria-label="Télécharger">⬇</a>
+      <button class="icon-btn" id="ap-fermer" title="Fermer (Échap)" aria-label="Fermer">✕</button>
+    </div>
+    <div class="apercu-corps" id="ap-corps"></div>
+  </div>
+</div>
+
+<!-- Modale caméra pour le scan de code-barres -->
+<div id="scan-modal" class="scan-modal" style="display:none">
+  <div class="scan-box">
+    <video id="scan-video" playsinline muted></video>
+    <div class="scan-actions">
+      <span id="scan-status">Vise un code-barres…</span>
+      <button class="inv-add" id="scan-close" style="background:var(--sport)">Fermer</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,297 @@
+/* theme.css — thème « Île » du hub, repris du bureau Hyprland du même auteur (MIT) : sombre, plat, angles nets,
+   une seule couleur d'accent. Elle se choisit dans Réglages, Affichage (theme.js change --accent) et tout suit.
+   Les couleurs sont toutes ici, en variables ; les autres feuilles de style ne font que s'en servir. */
+@font-face{font-family:"Roboto";src:url("/fonts/ile/roboto-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Roboto";src:url("/fonts/ile/roboto-latin-ext-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F}
+@font-face{font-family:"JetBrains Mono";src:url("/fonts/ile/jetbrains-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 800;font-display:swap}
+.logo.logo-img{background:none !important;border-radius:0 !important;display:block;object-fit:contain}
+
+html:root{
+  color-scheme:dark;
+  --accent:#4FC3A1;
+  --bg:#11171D; --bg-2:#1A222B; --card:#11171D; --card-hi:#25303B; --line:#2A3541; --line-2:#2B3743; --bord:#3A4856;
+  --txt:#E4EBF1; --muted:#8C9BAB; --faint:#8292A2; --encre-claire:#11171D; --clair:#11171D; --champ:#0D1217; --blanc:#0D1217;
+  --plein:var(--accent); --plein-survol:color-mix(in srgb,var(--accent) 82%,#FFFFFF); --plein-txt:#11171D; --lien:var(--accent); --sur-c:#11171D;
+  --choisi:color-mix(in srgb,var(--accent) 22%,#11171D); --choisi-txt:var(--accent);
+  --menu:#11171D; --menu-txt:#8C9BAB; --menu-gt:#8292A2; --menu-survol:#1A222B; --menu-actif:#25303B; --menu-actif-txt:#E4EBF1;
+  --feuille:#11171D; --rail:#1A222B; --rail-actif:#25303B; --pastille:var(--accent); --pastille-txt:#11171D;
+  --barre-bas:#11171D; --barre-txt:#8C9BAB; --barre-actif:var(--accent); --widget:rgba(17,23,29,.85); --or:#E8B364;
+  --danger:#FF8A8A; --alerte:#FF9F8A; --alerte-fond:#FF8A8A; --ombre:none; --voile:rgba(6,9,12,.7);
+  --sommeil:#7FA8FF; --sport:#E89478; --frigo:#7BD88F; --inventaire:#E8B364; --recettes:#F28BD0; --finance:#5AD1C8; --notes:#FF7A90;
+  --obsidian:#B9A2FF; --documents:#9DB0C4; --agenda:var(--accent); --photos:#FF9F5A; --navi:var(--accent);
+  --eveille:#E8B364; --rem:#A9C4FF; --leger:#7FA8FF; --profond:#4A66B8;
+  --eau:#7FA8FF; --mac-p:#E08268; --mac-g:#E8B364; --mac-l:#7BD88F; --jauge:#2B3743; --barre:#526273; --trait:#3A4856;
+
+  --display:"Roboto",system-ui,sans-serif; --body:var(--display); --mono:var(--body); --chiffres:"JetBrains Mono",ui-monospace,monospace;
+  --code:var(--chiffres); --r:3px; --r-sm:3px; --rayon:3px; --c:var(--documents);
+}
+
+/* Couleur de chaque secteur (pastille, liseré, titre) */
+html:root [data-secteur="navi"]{--c:var(--navi)}
+html:root [data-secteur="sante"]{--c:var(--sport)}
+html:root [data-secteur="cuisine"]{--c:var(--frigo)}
+html:root [data-secteur="agenda"]{--c:var(--agenda)}
+html:root [data-secteur="finance"]{--c:var(--finance)}
+html:root [data-secteur="maison"]{--c:var(--inventaire)}
+html:root [data-secteur="notes"]{--c:var(--obsidian)}
+html:root [data-secteur="photos"]{--c:var(--photos)}
+html:root [data-secteur="systeme"]{--c:var(--documents)}
+html:root [data-secteur="bilan"]{--c:var(--recettes)}
+html:root [data-secteur="contacts"]{--c:var(--notes)}
+
+/* ---------- Page ---------- */
+html:root body{background:var(--menu);color:var(--txt);font-size:15px;line-height:1.55}
+html:root .wrap{max-width:1200px;padding:0 24px}
+html:root ::selection{background:color-mix(in srgb,var(--plein) 25%,transparent)}
+html:root :focus-visible{outline:2px solid var(--plein);outline-offset:2px}
+
+/* ---------- Barre du haut (le reste est dans navigation.css) ---------- */
+html:root .chip{border-color:var(--bord);color:var(--muted);font-family:var(--body);font-size:12.5px;padding:7px 12px;min-height:34px}
+html:root .chip-btn:hover{border-color:var(--txt);color:var(--txt);background:var(--card)}
+html:root .dot{box-shadow:0 0 0 3px color-mix(in srgb,var(--frigo) 18%,transparent)}
+html:root .rq-champ{background:var(--card);border-color:var(--line-2)}
+html:root .rq-champ:focus{outline:2px solid var(--plein);outline-offset:1px}
+html:root .rq-panneau,html:root .al-panneau{background:var(--card);border-color:var(--line-2);box-shadow:0 24px 60px -18px color-mix(in srgb,var(--txt) 50%,transparent)}
+html:root .rq-item.actif,html:root .rq-item:hover{background:var(--card-hi)}
+
+/* ---------- Titres, sur-titres ---------- */
+html:root .eyebrow{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin:28px 0 12px}
+html:root .eyebrow::after{background:var(--line-2)}
+
+/* ---------- Cartes ---------- */
+html:root .card{background:var(--card);border:0}
+html:root .card-head h3{font-family:var(--display);font-weight:600;font-size:20px}
+html:root .card-head .sub{font-family:var(--body);font-size:12.5px;color:var(--muted)}
+html:root .tag{border-radius:3px}
+html:root .reveal{animation-duration:.35s}
+
+/* ---------- Champs et boutons ---------- */
+html:root .inv-input,html:root .rec-prep-zone,html:root .notepad,html:root .ph-lieu-row input,html:root .ph-lb-album select{
+  background:var(--champ);border:1px solid var(--line-2);color:var(--txt);font-family:var(--body);font-size:14.5px;border-radius:3px}
+html:root .inv-input{padding:10px 13px;min-height:44px}
+html:root .inv-input::placeholder,html:root .rq-champ::placeholder,html:root .notepad::placeholder,html:root .rec-prep-zone::placeholder{color:var(--faint)}
+html:root .inv-input:focus,html:root .notepad:focus,html:root .rec-prep-zone:focus{outline:2px solid var(--txt);outline-offset:1px;border-color:transparent}
+/* Les boutons colorés (fond = couleur du domaine) passent en texte clair : lisible sur les teintes foncées. */
+html:root .inv-add,html:root .btn{color:var(--encre-claire) !important;font-family:var(--body);font-weight:600;font-size:14px;border-radius:3px;padding:10px 18px;min-height:44px}
+html:root .inv-add,html:root .btn{background:var(--plein) !important}
+html:root .inv-add:hover,html:root .btn:hover{background:var(--plein-survol) !important;filter:none}
+/* Boutons « neutres » (fond carte dans le HTML) : restent en encre foncée. */
+html:root .inv-add[style*="--card-hi"],html:root .inv-add[style*="--bg-2"],html:root .btn[style*="--card-hi"],
+html:root .rec-annuler,html:root #alb-picker-annuler{background:var(--card) !important;color:var(--txt) !important;border:1px solid var(--bord) !important}
+html:root .inv-add[style*="--card-hi"]:hover,html:root .inv-add[style*="--bg-2"]:hover,html:root .btn[style*="--card-hi"]:hover{background:var(--card-hi) !important}
+html:root .inv-add[style*="#c0455a"],html:root .inv-add[style*="192, 69, 90"]{background:var(--danger) !important}
+html:root .icon-btn{background:var(--card);border-color:var(--line-2);color:var(--muted);width:40px;height:40px;border-radius:3px}
+html:root .icon-btn:hover{border-color:var(--txt);color:var(--txt)}
+html:root .icon-btn.danger:hover{color:var(--danger);border-color:var(--danger)}
+html:root .sys-lien{color:var(--documents);font-family:var(--body);font-size:13px}
+html:root .inv-check{font-family:var(--body);font-size:13px;color:var(--muted)}
+html:root .seg-toggle,html:root .ph-bascule{background:var(--card);border-color:var(--line-2)}
+html:root .seg-toggle button,html:root .ph-bascule button{color:var(--muted);font-family:var(--body);font-size:13px;min-height:34px}
+html:root .seg-toggle button.actif{background:var(--plein);color:var(--encre-claire)}
+html:root .ph-bascule button.actif{background:var(--photos);color:var(--encre-claire)}
+html:root .fin-nav button,html:root .cal-head .nav i,html:root .hnav,html:root .qte-step button{background:var(--card);border-color:var(--line-2);color:var(--txt)}
+html:root .hnav{color:var(--sommeil)}
+html:root .hnav:hover:not(:disabled){background:color-mix(in srgb,var(--sommeil) 12%,var(--card))}
+html:root .cmpt-onglet{border-color:var(--line-2);color:var(--muted);font-family:var(--body)}
+html:root .cmpt-onglet.actif{background:color-mix(in srgb,var(--sommeil) 12%,var(--card));color:var(--sommeil);border-color:color-mix(in srgb,var(--sommeil) 45%,var(--card))}
+
+/* ---------- Listes, lignes, pastilles d'état ---------- */
+html:root .list,html:root .ev-list,html:root .file-list{background:none;border:0;border-radius:0;gap:0}
+html:root .row,html:root .ev-row,html:root .file-row,html:root .rec-ing-row,html:root .mj-row{background:none;border-top:1px solid var(--line);padding:12px 2px;min-height:52px}
+html:root .row .name{font-size:15px;font-weight:600} html:root .row .meta{font-family:var(--body);font-size:13px;color:var(--muted)}
+html:root .pill.danger{color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent);border-color:color-mix(in srgb,var(--danger) 32%,transparent)}
+html:root .pill.warn{color:var(--inventaire);background:color-mix(in srgb,var(--inventaire) 10%,transparent);border-color:color-mix(in srgb,var(--inventaire) 30%,transparent)}
+html:root .pill.ok{color:var(--frigo);background:color-mix(in srgb,var(--frigo) 10%,transparent);border-color:color-mix(in srgb,var(--frigo) 30%,transparent)}
+html:root .pill.off{color:var(--faint);background:color-mix(in srgb,var(--txt) 5%,transparent);border-color:var(--line)}
+html:root .doc-msg.err,html:root #navi-sub.ko,html:root .navi-diag .ko,html:root .veille-src small.ko,
+html:root .agc-err,html:root .sv-probleme,html:root .gt-montant.depense,html:root .gt-res.erreur span,
+html:root .obs-vider,html:root .navi-pied .sys-lien.confirmer,html:root .cat-chip b:hover{color:var(--danger)}
+html:root .doc-msg{font-family:var(--body);font-size:13px}
+html:root .empty,html:root .no-vide{border-color:var(--line-2);color:var(--muted);font-family:var(--body);font-size:13.5px}
+html:root .verdict{border-color:var(--line-2)}
+html:root .sys-aide{color:var(--muted);font-size:13.5px}
+html:root .sys-aide code,html:root .sys-nouveau code{background:var(--card-hi);border-color:var(--line)}
+html:root .sys-table-wrap{background:var(--bg-2);border-color:var(--line)}
+html:root .sys-table th{color:var(--muted)}
+html:root .rp-bloc{background:var(--bg-2);border-color:var(--line)}
+html:root .agc-ligne,html:root .gt-ligne,html:root .folder,html:root .stock-result,html:root .no-item,html:root .navi-conv,
+html:root .no-version,html:root .obs-retro-item,html:root .rec-card,html:root .ag-chip,html:root .cat-chip,html:root .no-tag,
+html:root .ph-lieu-res button,html:root .lot-b,html:root .ev-cal-choix{background:var(--bg-2);border-color:var(--line)}
+html:root .folder:hover{border-color:color-mix(in srgb,var(--documents) 50%,var(--card))}
+html:root .folder .fdel{background:var(--card)}
+html:root .file-row .ic{background:var(--card-hi);border-color:var(--line-2)}
+html:root .prj,html:root .cmpt-row{border-bottom-color:var(--line)}
+html:root .prj-jauge{background:color-mix(in srgb,var(--txt) 10%,transparent)}
+html:root .cmpt-tarif,html:root .rec-totaux,html:root .macros-apercu,html:root .navi-reglages{background:color-mix(in srgb,var(--c,var(--documents)) 5%,var(--bg-2));border-color:var(--line-2)}
+html:root .crs-q{color:var(--frigo)}
+
+/* ---------- Sommeil (grand bloc) ---------- */
+html:root .hero{background:var(--card);border:0;box-shadow:var(--ombre);padding:26px 28px}
+html:root .hero-title{font-family:var(--display);font-size:22px}
+html:root .hero-title span{color:var(--sommeil)}
+html:root .hero-sub{font-family:var(--body);color:var(--muted)}
+html:root .score b{font-family:var(--display);font-weight:600;font-size:48px;color:var(--sommeil)}
+html:root .score b small{font-family:var(--body);color:var(--muted)}
+html:root .score em{color:var(--muted)}
+html:root .hypno-bar{border-color:var(--line)}
+html:root .readouts{background:none;border:0;border-radius:0;gap:10px;overflow:visible}
+html:root .ro{background:var(--bg-2);border-radius:3px}
+html:root .ro .k{font-family:var(--body);font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted)}
+html:root .ro .v{font-family:var(--display);font-weight:600;font-size:24px}
+html:root .montre-panel{background:var(--card);border:0;box-shadow:var(--ombre);padding:16px 22px}
+html:root .montre-panel .pp-title{font-family:var(--display);font-size:17px}
+html:root .montre-panel .pp-sub,html:root .montre-panel .pp-etat{font-family:var(--body)}
+html:root #appli-sport-etat.ok,html:root #montre-etat.ok{color:var(--frigo)}
+html:root .wstack.vide,html:root .hypno-bar:empty{background:color-mix(in srgb,var(--txt) 8%,transparent)}
+html:root .metric .n,html:root .kcal{font-family:var(--display);font-weight:600}
+
+/* ---------- Agenda ---------- */
+html:root .cal-head .mois{font-family:var(--display);font-size:17px}
+html:root .cal .d{color:var(--txt);font-family:var(--body)}
+html:root .cal .d.today{background:var(--agenda);color:var(--encre-claire)}
+html:root .cal .d.clic:hover{background:var(--card-hi)}
+html:root .cal .d.today .ev,html:root .cal .d.today .evs i{background:var(--encre-claire)}
+html:root .ev-row .when{color:var(--agenda);font-family:var(--body);font-size:12.5px}
+
+/* ---------- Finance ---------- */
+html:root .donut::after{background:var(--bg-2)}
+html:root .donut .center b,html:root .fin-resume .r .v,html:root .cpt-solde,html:root .gt-montant{font-family:var(--display);font-weight:600}
+html:root .fin-resume{background:none;border:0;border-radius:0;gap:10px;overflow:visible}
+html:root .fin-resume .r{background:var(--bg-2);border-radius:3px}
+html:root .fin-resume .r .k,html:root .cpt-head .cpt-titre{font-family:var(--body);letter-spacing:.04em;color:var(--muted)}
+html:root .fin-nav .periode{font-family:var(--display);font-size:17px}
+
+/* ---------- Notes, Obsidian, Markdown ---------- */
+html:root .notepad{background:var(--bg-2)}
+html:root .obs-arbre{background:var(--bg-2);border-color:var(--line)}
+html:root .obs-dos:hover,html:root .obs-fic:hover{background:var(--card-hi)}
+html:root .obs-fic.actif,html:root .obs-dos.courant{background:color-mix(in srgb,var(--obsidian) 12%,var(--card))}
+html:root .no-item.actif{background:color-mix(in srgb,var(--notes) 8%,var(--card));border-color:color-mix(in srgb,var(--notes) 45%,var(--card))}
+html:root .no-titre,html:root .obs-titre{font-family:var(--display);color:var(--txt)}
+html:root .no-version-texte{background:var(--card-hi)}
+html:root .md code{background:var(--card-hi)}
+html:root .md pre{background:var(--bg-2);border-color:var(--line)}
+html:root .md h1,html:root .md h2,html:root .md h3{font-family:var(--display)}
+html:root .obs-props{background:var(--bg-2);border-color:var(--line)}
+
+/* ---------- Navi ---------- */
+html:root .navi-fil{background:var(--bg-2);border-color:var(--line)}
+html:root .navi-bulle.user{background:color-mix(in srgb,var(--navi) 12%,var(--bg-2));border-color:color-mix(in srgb,var(--navi) 35%,var(--bg-2))}
+html:root .navi-bulle.assistant{background:var(--card);border-color:var(--line-2)}
+html:root .navi-bulle.erreur{color:var(--danger);background:color-mix(in srgb,var(--danger) 6%,transparent);border-color:color-mix(in srgb,var(--danger) 35%,transparent)}
+html:root .navi-outil,html:root .navi-resultat{background:var(--card);border-color:var(--line-2)}
+html:root .navi-conv.actif{background:color-mix(in srgb,var(--navi) 10%,var(--card));border-color:color-mix(in srgb,var(--navi) 45%,var(--card))}
+html:root .navi-saisie .navi-stop{background:var(--danger) !important}
+html:root .navi-alerte,html:root .obs-conflits{background:color-mix(in srgb,var(--inventaire) 8%,transparent);border-color:color-mix(in srgb,var(--inventaire) 35%,transparent)}
+html:root .obs-alerte{background:color-mix(in srgb,var(--danger) 6%,transparent);border-color:color-mix(in srgb,var(--danger) 35%,transparent)}
+
+/* ---------- Photos, fenêtres ---------- */
+html:root .ph-grille img,html:root .ph-vt img{background:var(--card-hi)}
+html:root #ph-carte{background:var(--card-hi);border-color:var(--line)}
+html:root .alb-picker-carte,html:root .lot-lieu-carte,html:root #ph-lb-editlieu,html:root .scan-box,html:root .apercu-boite{background:var(--card);border-color:var(--line-2);color:var(--txt)}
+html:root .apercu-corps{background:var(--bg-2)}
+html:root .apercu-tete{border-bottom-color:var(--line)}
+
+html:root code,html:root pre{font-family:var(--code)}
+html:root body{font-variant-numeric:tabular-nums}
+/* Couleurs choisies par l'utilisateur (calendriers, catégories de dépenses) : estompées pour rester dans les tons du thème. */
+html:root .donut,html:root .swatch,html:root .ac-trait,html:root .pts i,html:root .sem-legende i{filter:none}
+html:root .sem-ev{--fond:color-mix(in srgb,color-mix(in srgb,var(--ev) 62%,var(--muted)) 26%,var(--card));border-left-color:color-mix(in srgb,var(--ev) 62%,var(--muted))}
+html:root .ev-cal-nom{color:var(--muted)}
+html:root .obs-bt.primaire,html:root .lv-btn[data-lv="ajouter"]{background:var(--plein);border-color:var(--plein);color:var(--plein-txt)}
+/* Courbes et barres (sport, nuit) : mêmes couleurs, moins vives */
+html:root #spt-card svg,html:root .hero svg:not(.hypnogramme){filter:none}
+html:root .sps-bloc select,html:root .sps-bloc textarea{background:var(--champ);border-color:var(--line-2);border-radius:3px}
+
+/* ---------- Formes de l'Île : rail, tiroir, widgets ---------- */
+html:root body{background:var(--feuille);font-size:15px}
+html:root .menu{width:214px;background:var(--menu);border-right:1px solid var(--line);padding:16px 0}
+html:root .menu-marque{margin:0 16px;padding:0;gap:12px;font-size:16px;color:var(--txt)}
+html:root .menu-marque img{width:28px;height:28px}
+html:root .menu-gt{padding:0 18px 6px;font-family:var(--chiffres);font-size:11.5px;text-transform:uppercase;color:var(--or)}
+html:root .menu-groupe{gap:0}
+html:root .menu-lien{min-height:40px;padding:0 16px 0 18px;border-radius:0;font-size:14px;font-weight:400}
+html:root .menu-lien:hover{color:var(--txt)}
+html:root .menu-lien[aria-current]{box-shadow:inset 3px 0 var(--accent)}
+html:root .menu-lien[aria-current] .ic{color:var(--accent)}
+html:root .al-nb,html:root .menu-nb{border-radius:3px;font-family:var(--chiffres);font-size:11.5px}
+@media (min-width:901px){
+  html:root.menu-replie .menu,html:root .menu-replie .menu{width:60px;padding-left:0}
+  html:root.menu-replie .menu-lien,html:root .menu-replie .menu-lien{padding:0}
+  html:root.menu-replie .menu-marque,html:root .menu-replie .menu-marque{margin:0}
+}
+html:root .feuille{margin:0;border-radius:0}
+html:root .bt-vide,html:root .bt-rond,html:root .icon-btn{background:var(--bg-2);border-color:var(--line)}
+html:root .bt-vide:hover,html:root .bt-rond:hover,html:root .icon-btn:hover{background:var(--card-hi);border-color:transparent}
+html:root .al-cloche{color:var(--txt)}
+html:root .bt-plein,html:root .bt-vide{font-weight:500}
+html:root .chip{background:none;border-color:var(--line)}
+html:root .rq-champ{background:var(--champ);border-color:var(--line-2)}
+html:root .rq-panneau,html:root .al-panneau{background:var(--bg);border-color:var(--bord);box-shadow:none}
+html:root .card,html:root .hero,html:root .montre-panel{background:var(--card);border:1px solid var(--line)}
+html:root .cat-ic{display:none}
+html:root .cat-noms h1{font-weight:600;font-size:24px;letter-spacing:0}
+html:root .card-head h3,html:root .hero-title{font-size:17px}
+html:root .eyebrow,html:root .sem-legende{font-family:var(--chiffres)}
+html:root .eyebrow{color:var(--or);font-weight:500;letter-spacing:0}
+html:root .cat-onglets{width:100%;padding:0;gap:2px;border-radius:0;background:none;border-bottom:1px solid var(--line)}
+html:root .cat-onglets a{padding:0 14px;font-weight:400}
+html:root .cat-onglets a:hover{background:var(--bg-2)}
+html:root .cat-onglets a[aria-current]{color:var(--txt);background:none}
+html:root .cat-onglets a[aria-current]::before{border-radius:0;background:var(--card-hi);box-shadow:inset 0 -3px var(--accent)}
+html:root .aj-ic{background:var(--choisi);color:var(--accent)}
+html:root .seg-toggle,html:root .ph-bascule{background:var(--bg-2);border-color:transparent}
+/* Chiffres : JetBrains Mono, comme les widgets du bureau */
+html:root .ro .v,html:root .score b,html:root .ac-gros b,html:root .ac-fil b,html:root .ac-sem b,html:root .ac-eau b,html:root .ac-val,html:root .ac-anneau b,
+html:root .fin-resume .r .v,html:root .cpt-solde,html:root .gt-montant,html:root .kcal,html:root .metric .n{font-family:var(--chiffres);font-weight:500;letter-spacing:-.02em;word-spacing:-.3em}
+
+/* Accueil : des widgets posés sur les courbes de niveau */
+html:root .feuille:has(> #jour:not([hidden])){background:var(--bg) url("/fonds/courbes.webp") center/cover fixed}
+html:root .feuille:has(> #jour:not([hidden])) > .barre{background:none}
+html:root .ac-haut,html:root .ac-bloc{background:var(--widget);border:0;border-left:2px solid var(--accent);border-radius:0}
+html:root .ac-tete h2{font-family:var(--chiffres);font-weight:500;font-size:15px;text-transform:uppercase;color:var(--or)}
+html:root .ac-pastille{width:34px;height:34px;background:var(--card-hi);color:var(--c)}
+html:root .ac-date{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:6px 40px;padding:16px 22px 14px;font-family:var(--chiffres)}
+html:root .ac-date .ac-heure{font-size:58px;line-height:1.1;letter-spacing:-.03em;color:var(--txt)}
+html:root .ac-date h1{margin:0;font:500 15px/1.5 var(--chiffres);text-transform:uppercase;letter-spacing:0;color:var(--or)}
+html:root .ac-date .ac-soleil svg{display:block;width:100%;height:auto;overflow:visible}
+html:root .ac-soleil p{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase}
+html:root .ac-meteo{display:flex;flex-direction:column;gap:10px;justify-content:space-between;font-size:13.5px}
+html:root .ac-jours{display:flex;flex-wrap:wrap;gap:8px 30px;padding-top:10px;border-top:1px solid var(--line)}
+html:root .ac-jours span{display:grid;gap:3px;text-align:center;color:var(--txt);font-size:13px}
+html:root .ac-jours em{font-style:normal;color:var(--or);text-transform:uppercase;font-size:12px}
+html:root .ac-mini{align-self:flex-start;color:var(--muted) !important;font-family:var(--body)}
+html:root .ac-fil{border-top:1px solid var(--line);margin:0 22px;padding:14px 0 16px}
+html:root .ac-fil > div:first-child{border-left:0;padding-left:0}
+html:root .ac-sem a{background:var(--bg-2)}
+html:root .ac-sem .auj{background:var(--accent)}
+html:root .ac-verres i{border-radius:0}
+
+/* Couleur d'accent (Réglages, Affichage) */
+.af-accents{display:flex;flex-wrap:wrap;gap:8px}
+.af-accents button{width:36px;height:36px;border:0;border-radius:3px;background:var(--ca);cursor:pointer}
+.af-accents button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--txt)}
+.af-accents [data-accent="#4FC3A1"]{--ca:#4FC3A1}
+.af-accents [data-accent="#6CA6F0"]{--ca:#6CA6F0}
+.af-accents [data-accent="#5AD1C8"]{--ca:#5AD1C8}
+.af-accents [data-accent="#7BD88F"]{--ca:#7BD88F}
+.af-accents [data-accent="#F5C542"]{--ca:#F5C542}
+.af-accents [data-accent="#FF9F5A"]{--ca:#FF9F5A}
+.af-accents [data-accent="#FF7A90"]{--ca:#FF7A90}
+.af-accents [data-accent="#F28BD0"]{--ca:#F28BD0}
+.af-accents [data-accent="#E8E8E6"]{--ca:#E8E8E6}
+
+@media (max-width:760px){
+  html:root.tel .tb{border-top:1px solid var(--line)}
+  html:root.tel .feuille > .barre{background:var(--bg);border-bottom:1px solid var(--line)}
+  html:root.tel .tb [aria-current]{color:var(--accent)}
+  html:root.tel .tb [aria-current] span{border-radius:3px;color:var(--accent)}
+  html:root.tel .cat-onglets{border:0;width:auto;padding:4px 12px 8px;gap:6px;mask-image:none}
+  html:root.tel .feuille .cat-onglets a{border-radius:3px;background:var(--bg-2)}
+  html:root.tel .feuille .cat-onglets a[aria-current]{background:var(--choisi);color:var(--accent)}
+  html:root.tel .feuille .cat-onglets a[aria-current]::before{display:none}
+  html:root.tel .to-ic{background:var(--card-hi);color:var(--c,var(--accent))}
+  html:root.tel .to-bloc{border:1px solid var(--line)}
+  html:root .ac-date{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 16px}
+  html:root .ac-fil{margin:0 16px}
+}

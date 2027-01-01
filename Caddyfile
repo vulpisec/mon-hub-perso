@@ -1,0 +1,111 @@
+# Caddyfile — HTTPS pour Mon Hub Perso
+#
+# Caddy joue le role de reverse proxy devant l'app FastAPI :
+#   navigateur --HTTPS--> Caddy (:443) --HTTP interne--> hub-app (:8000)
+#
+# "tls internal" : Caddy cree sa propre petite autorite de certification (CA)
+# locale et signe un certificat pour l'adresse ci-dessous. Aucun contact avec
+# l'exterieur (pas de Let's Encrypt, pas de domaine public) — 100 % local,
+# parfait derriere le VPN. Il suffira d'installer le certificat racine de
+# cette CA sur tes appareils pour avoir le cadenas sans avertissement.
+
+{
+	# Pas de redirection automatique HTTP->HTTPS ni de tentative de
+	# certificat public : tout reste en interne.
+	auto_https disable_redirects
+	# Les connexions par adresse IP n'envoient pas de nom de serveur (SNI) :
+	# on indique a Caddy quel certificat servir dans ce cas.
+	default_sni {$HUB_IP:192.168.1.10}
+}
+
+# En-tetes de securite appliques a tous les sites (importes plus bas).
+#  - X-Content-Type-Options : interdit au navigateur de "deviner" le type MIME.
+#  - X-Frame-Options        : anti-clickjacking. SAMEORIGIN pour le hub (l'apercu des
+#                             PDF du coffre s'affiche dans un cadre de la page elle-meme),
+#                             DENY pour les autres.
+#  - Referrer-Policy        : n'envoie jamais l'URL du hub aux sites externes (tuiles OSM...).
+#  - -Server                : masque la banniere "Caddy".
+# Pas de HSTS : ignore sur une adresse IP, et sur hub.home.arpa il bloquerait l'acces au moindre
+# souci de certificat, sans rien proteger de plus (rien n'ecoute en HTTP).
+(entetes_securite) {
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options {args[0]}
+		Referrer-Policy no-referrer
+		-Server
+	}
+}
+
+# Lot 21 — en-tetes supplementaires du hub uniquement (pas Vaultwarden,
+# qui gere ses propres regles).
+#  - Permissions-Policy : la camera (scan des codes-barres) et la position restent
+#    permises au hub lui-meme ; micro, paiement, USB... coupes pour toute page.
+#  - Content-Security-Policy (APPLIQUEE en entier depuis le lot 46 ; observee seulement avant) :
+#    seuls les fichiers .js du hub s'executent. Un script glisse dans un nom de produit, une
+#    note ou un livre ne tourne pas. Pas de plugins, pas de <base> detournee, formulaires et
+#    echanges de donnees avec le hub seulement, page encadrable seulement par le hub.
+#    Les images https: restent permises (fonds de carte OpenStreetMap, images des notes).
+#    Un fichier servi par le hub avec sa propre regle (apercus, livres) suit les DEUX regles.
+#    Si un ecran cesse de marcher : F12, onglet Console, chercher « Content Security Policy ».
+(entetes_hub) {
+	header {
+		Permissions-Policy "camera=(self), geolocation=(self), microphone=(), payment=(), usb=(), serial=(), bluetooth=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+	}
+}
+
+# Page, scripts et styles du hub : le navigateur doit verifier a chaque
+# chargement s'ils ont change (reponse 304 tres legere s'ils n'ont pas bouge).
+# Evite de garder une ancienne version en cache apres une mise a jour.
+# Lot 30 : la page de la tablette (/tablette/) aussi.
+# Les polices, elles, ne changent jamais : gardees 30 jours sans revérification.
+(cache_page) {
+	# Lot 40 : les scripts et styles demandes avec leur empreinte (« ?v=... », ajoutee par
+	# l'application, pages.py) ne sont pas concernes : le navigateur les garde, leur adresse
+	# change des que le fichier change.
+	@page {
+		path / /index.html /m/ /tablette/ *.js *.css *.webmanifest
+		not query v=*
+	}
+	header @page {
+		Cache-Control "no-cache"
+		defer
+	}
+	@polices path /fonts/*
+	header @polices {
+		Cache-Control "private, max-age=2592000"
+		defer
+	}
+}
+
+# Compression (lot 21) : pages, scripts, styles et reponses JSON partent compresses
+# (zstd, sinon gzip) — souvent 70 a 80 % de poids en moins.
+# Exception : la reponse de Navi arrive mot a mot en continu ; la compresser la
+# retiendrait dans une memoire tampon. Elle part donc telle quelle.
+(compression) {
+	@compressible not path /api/navi/message
+	encode @compressible zstd gzip
+}
+
+# Le nom et l'adresse IP menent au meme hub, avec un certificat de la meme autorite maison.
+# Le nom sert aux cles de securite, qu'un navigateur refuse sur une adresse IP. Il n'a pas besoin
+# d'exister sur Internet : DNS de la maison, ou fichier hosts des appareils.
+# HUB_IP, HUB_NOM et COFFRE_NOM viennent du .env (docker-compose.yml) ; apres « : », la valeur par defaut.
+https://{$HUB_IP:192.168.1.10}, https://{$HUB_NOM:hub.home.arpa}, https://localhost {
+	import entetes_securite SAMEORIGIN
+	import entetes_hub
+	import cache_page
+	import compression
+	tls internal
+	# Le lien « Mots de passe » du menu : le coffre est sur la meme adresse, port 2443.
+	redir /coffre https://{host}:2443/ 302
+	reverse_proxy hub-app:8000
+}
+
+# Vaultwarden (gestionnaire de mots de passe) : meme autorite interne, port dedie pour l'adresse IP et
+# pour le nom du hub, sans port pour son propre nom. Les notifications en direct (WebSocket) passent seules.
+https://{$HUB_IP:192.168.1.10}:2443, https://{$HUB_NOM:hub.home.arpa}:2443, https://localhost:2443, https://{$COFFRE_NOM:coffre.home.arpa} {
+	import entetes_securite DENY
+	tls internal
+	reverse_proxy hub-vaultwarden:80
+}

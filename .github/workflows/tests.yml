@@ -1,0 +1,22 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Le même script que sur le serveur : base vide en mémoire, réseau sans sortie, aucun secret.
+      - run: sh outils/tests-hub.sh
+      # Le modèle de réglages suffit à lire la configuration.
+      - run: cp .env.example .env && docker compose --profile hermes --profile mesures config --quiet

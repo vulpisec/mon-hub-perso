@@ -1,0 +1,34 @@
+# Secrets et réglages de l'installation
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+
+# Données : jamais dans le dépôt
+/data/
+/etat-sauvegarde/
+/sauvegardes/
+*.sql
+*.sql.gz
+*.tar
+*.tar.gz
+*.dump
+*.fit
+*.epub
+
+# Fichiers de travail
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

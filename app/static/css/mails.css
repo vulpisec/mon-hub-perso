@@ -1,0 +1,40 @@
+/* mails.css — mails triés par Navi (lot 70), partagé par le hub et le téléphone.
+   Boutons, filtres et champs : ceux de contacts.css (.ct), avec la couleur de Navi. */
+.ml{--ct:var(--navi)}
+.ml-haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
+.ml-tete{flex:1 1 220px;min-width:0}
+.ml-titre{margin:0;font-family:var(--display);font-weight:600;font-size:20px}
+.ml-etat{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.ml-avis{margin:0 0 12px;padding:12px 14px;border-radius:3px;background:var(--bg-2);color:var(--alerte,var(--danger));overflow-wrap:anywhere}
+.ml-avis.doux{color:var(--txt)}
+.ml-mail{padding:16px 0;border-top:1px solid var(--line)}
+.ml-mail:first-child{border-top:0;padding-top:4px}
+.ml-qui{display:flex;justify-content:space-between;gap:12px}
+.ml-qui b{min-width:0;font-weight:600;overflow-wrap:anywhere}
+.ml-qui time{flex:none;font-size:13px;color:var(--muted)}
+.ml-objet{overflow-wrap:anywhere}
+.ml-resume{max-width:70ch;margin:6px 0 0;overflow-wrap:anywhere}
+.ml-infos{margin:4px 0 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.ml-doute{margin:6px 0 0;font-size:13.5px;color:var(--alerte,var(--danger))}
+.ml-actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-top:10px}
+.ml-ouvrir{display:inline-flex;align-items:center;text-decoration:none}
+.ml summary{min-height:44px;display:flex;align-items:center;color:var(--lien,var(--ct));font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ml summary:focus-visible{outline:2px solid var(--ct);outline-offset:2px}
+.ml-corriger[open]{flex:1 0 100%}
+.ml-toujours{display:flex;align-items:center;gap:10px;min-height:40px}
+.ml-toujours input{flex:none;width:20px;height:20px;accent-color:var(--ct)}
+.ml h4{margin:0 0 4px;font-family:var(--display);font-weight:600;font-size:17px}
+.ml-section{margin-bottom:28px}
+.ml-section .ct-btn{margin-top:12px}
+.ml-table{width:100%;margin-top:10px;border-collapse:collapse}
+.ml-table th{padding:6px 0;text-align:left;font-size:13px;font-weight:600;color:var(--muted)}
+.ml-table td{padding:10px 0;border-top:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+.ml-table td:first-child{overflow-wrap:anywhere}
+.ml-table :is(th,td):not(:first-child){padding-left:14px;text-align:right;white-space:nowrap}
+.ml-table small{display:block;font-size:13px;color:var(--muted)}
+.ml-reglages{margin-top:18px;padding-top:6px;border-top:1px solid var(--line)}
+.ml-form{display:grid;gap:6px;max-width:520px;margin:4px 0 20px}
+.ml-form .ct-btn{justify-self:start;margin-top:8px}
+.ml-regle{display:flex;align-items:center;justify-content:space-between;gap:12px;overflow-wrap:anywhere}
+.ml-code{margin:14px 0;font-family:ui-monospace,monospace;font-size:28px;font-weight:600;letter-spacing:.12em;overflow-wrap:anywhere;user-select:all}
+.ml-reglages > div + div > h4{margin-top:18px}

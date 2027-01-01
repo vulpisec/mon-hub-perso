@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11171D">
+<title>Le serveur et la maison — Mon Hub Perso</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/tablette/tablette.css">
+</head>
+<body>
+<!-- Écran de la tablette (tablette murale, 1280×800, Chromium 119). Lot 30, refait au lot 49 dans le
+     style du hub : menu à gauche, trois pages. Lot 51 : pages de détail d'un service et du serveur.
+     Page fixe, sans aucune donnée : tout vient de /api/reseau/ (jeton « kiosque » ou session).
+     Volontairement légère : ni flou, ni ombre ; seules les mesures du serveur glissent quand elles
+     changent (lot 53, voir « glisser » dans tablette.js). -->
+<nav class="menu" aria-label="Pages">
+  <div class="marque"><img src="/favicon.svg" width="34" height="34" alt="">Mon Hub Perso</div>
+  <div class="heure"><span id="horloge">--:--</span><span id="date"></span></div>
+  <div class="liens">
+    <button class="lien-menu" type="button" data-page="accueil" aria-current="page"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg><span>Accueil</span></button>
+    <button class="lien-menu" type="button" data-page="courses"><svg class="ic" viewBox="0 0 24 24"><path d="M3 5h3l2 10h10l2-7H7M9 20h.01M17 20h.01"/></svg><span>Courses</span><b id="nb-courses" class="nb doux" hidden></b></button>
+    <button class="lien-menu" type="button" data-page="appareils"><svg class="ic" viewBox="0 0 24 24"><path d="M8 3h8v18H8zM11 18h2"/></svg><span>Appareils</span><b id="nb-appareils" class="nb" hidden></b></button>
+    <button class="lien-menu" type="button" data-page="services"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Services</span><b id="nb-services" class="nb" hidden></b></button>
+    <button class="lien-menu" type="button" data-page="box"><svg class="ic" viewBox="0 0 24 24"><path d="M4 14h16v5H4zM7.500 16.500h.01M11 16.500h5M8.500 10.500a5 5 0 0 1 7 0M6 7.500a8.500 8.500 0 0 1 12 0"/></svg><span>Box</span></button>
+  </div>
+  <div class="menu-bas">
+    <div id="moi" class="info" hidden></div>
+    <div id="visiteurs" class="info" hidden></div>
+    <div id="internet" class="info">Internet : …</div>
+    <div id="direct" class="info">En attente…</div>
+    <div id="batterie" class="info" hidden></div>
+    <button id="valider-ouvrir" class="lien-associer" type="button" hidden>Valider une connexion</button>
+    <button id="associer-ici" class="lien-associer" type="button" hidden>Associer cet écran comme kiosque</button>
+  </div>
+</nav>
+
+<div class="feuille">
+  <div id="bandeau" class="bandeau" hidden></div>
+
+  <main id="principal" hidden>
+    <section class="page accueil" data-page="accueil">
+      <div class="carte resume-carte">
+        <div class="resume"><h1 id="resume-titre">…</h1><div id="resume-detail"></div></div>
+        <div id="meteo" class="meteo" hidden></div>
+      </div>
+
+      <div class="carte serveur-carte touche" data-ouvre="serveur" role="button" tabindex="0">
+        <h2>Serveur <span id="serveur-maj" class="gris"></span><span class="voir">Tout voir</span></h2>
+        <div class="serveur-haut">
+          <div id="anneaux" class="anneaux"></div>
+          <div class="courbe-bloc">
+            <div class="courbe-titre"><span>Processeur, 10 dernières minutes</span></div>
+            <div id="courbe" class="courbe"></div>
+          </div>
+        </div>
+        <div id="serveur" class="tuiles"></div>
+      </div>
+
+      <div class="carte stockage-carte touche" data-ouvre="serveur" role="button" tabindex="0">
+        <h2>Stockage <span id="stockage-version" class="gris"></span></h2>
+        <div id="stockage" class="defile"></div>
+      </div>
+
+      <div class="carte box-carte">
+        <h2>Box <span id="box-modele" class="gris"></span></h2>
+        <div id="box" class="defile"></div>
+      </div>
+
+      <div class="carte resume-services">
+        <h2>Services</h2>
+        <ul id="services-court" class="services-court"></ul>
+      </div>
+
+      <div class="carte passages-carte">
+        <h2>Derniers passages</h2>
+        <ul id="historique-court" class="historique"></ul>
+      </div>
+    </section>
+
+    <!-- Lot 56 : liste de courses. Ajouter et cocher seulement ; « Terminer » se fait dans le hub. -->
+    <section class="page courses-page" data-page="courses" hidden>
+      <div class="carte pleine">
+        <h2>Courses <span id="courses-compte" class="gris"></span></h2>
+        <form id="courses-form" class="ajout" autocomplete="off">
+          <input id="courses-nom" maxlength="120" enterkeyhint="done" aria-label="Article à ajouter" placeholder="Ajouter un article">
+          <button id="courses-ok" class="bouton" type="submit">Ajouter</button>
+        </form>
+        <p id="courses-dit" class="petit sans-marge" role="status" hidden></p>
+        <ul id="courses" class="courses"></ul>
+      </div>
+    </section>
+
+    <section class="page appareils-page" data-page="appareils" hidden>
+      <div class="carte pleine">
+        <div class="entete">
+          <h2>Appareils <span id="compte" class="gris"></span></h2>
+          <button id="voir-tous" class="bouton discret" type="button">Afficher les déconnectés</button>
+        </div>
+        <ul id="appareils" class="appareils"></ul>
+      </div>
+      <div class="carte pleine">
+        <h2>Arrivées et départs</h2>
+        <p class="gris petit sans-marge">Un départ est compté après 10 min d'absence.</p>
+        <ul id="historique" class="historique defile"></ul>
+      </div>
+    </section>
+
+    <section class="page services-page" data-page="services" hidden>
+      <div class="carte pleine">
+        <h2>Services <span id="services-compte" class="gris"></span></h2>
+        <p class="gris petit sans-marge">Touche un service pour voir son détail.</p>
+        <ul id="services" class="services"></ul>
+      </div>
+    </section>
+
+    <!-- Lot 54 : réglages de la box. Tout se lit librement ; chaque modification demande le code de la tablette (lot 59). -->
+    <section class="page appareils-page" data-page="box" hidden>
+      <div class="carte pleine">
+        <h2>Adresses IP <span id="box-compte" class="gris"></span></h2>
+        <p id="box-aide" class="gris petit sans-marge"></p>
+        <p id="box-fait" class="fait sans-marge" role="status" hidden></p>
+        <ul id="box-adresses" class="appareils"></ul>
+      </div>
+      <div class="colonne">
+        <div class="carte">
+          <div class="entete"><h2>DNS de la maison</h2><button id="dns-modifier" class="bouton discret" type="button" hidden>Modifier</button></div>
+          <div id="box-dns"></div>
+        </div>
+        <div class="carte"><h2>VPN</h2><div id="box-vpn"></div></div>
+        <div class="carte"><h2>Réseau</h2><div id="box-reseau"></div></div>
+      </div>
+    </section>
+
+    <section class="page detail-page" data-page="service" hidden>
+      <div class="carte tete">
+        <button class="bouton discret retour" type="button">Retour</button>
+        <div id="service-tete" class="tete-texte"></div>
+        <div id="service-lien"></div>
+      </div>
+      <div id="service-corps" class="detail-corps"></div>
+    </section>
+
+    <section class="page detail-page" data-page="serveur" hidden>
+      <div class="carte tete">
+        <button class="bouton discret retour" type="button">Retour</button>
+        <div id="machine-tete" class="tete-texte"></div>
+      </div>
+      <div id="machine-corps" class="detail-corps"></div>
+    </section>
+  </main>
+
+  <section id="association" class="association" hidden>
+    <h1>Écran de la maison</h1>
+    <p id="asso-texte">Cet écran n'est pas encore associé au hub.</p>
+    <button id="asso-bouton" class="bouton" type="button">Se connecter</button>
+    <p class="gris petit">L'écran garde un jeton limité à l'état du réseau. Ta session est fermée
+      juste après l'association : le reste du hub n'est jamais ouvert sur la tablette.</p>
+  </section>
+</div>
+
+<div id="fiche" class="voile" hidden>
+  <form id="fiche-form" class="dialogue" autocomplete="off">
+    <h2 id="fiche-titre">Appareil</h2>
+    <p id="fiche-infos" class="gris petit"></p>
+    <label>Nom<input id="fiche-nom" maxlength="60" required></label>
+    <label>Contact<input id="fiche-contact" maxlength="80" placeholder="Tape les premières lettres du nom"></label>
+    <div id="fiche-contact-choix" class="choix" hidden></div>
+    <label id="fiche-prevenir-bloc" hidden>Me prévenir de son arrivée
+      <select id="fiche-prevenir">
+        <option value="toujours">Toujours</option>
+        <option value="absent">Seulement si je suis absent</option>
+        <option value="jamais">Jamais</option>
+      </select></label>
+    <label>Page d'administration<input id="fiche-lien" maxlength="300" placeholder="http://192.168.1.20/"></label>
+    <label>Note<input id="fiche-note" maxlength="300"></label>
+    <label class="case"><input id="fiche-moi" type="checkbox"> C'est mon téléphone (présence à la maison)</label>
+    <div class="choix"><button id="fiche-ip" class="bouton discret" type="button">Régler son adresse IP</button></div>
+    <div id="fiche-historique" class="fiche-historique gris petit"></div>
+    <label id="fiche-code-bloc" hidden>Code de la tablette<input id="fiche-code" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+    <p id="fiche-erreur" class="erreur" role="alert" hidden></p>
+    <div class="actions">
+      <button id="fiche-annuler" class="bouton discret" type="button">Annuler</button>
+      <button class="bouton" type="submit">Enregistrer</button>
+    </div>
+  </form>
+</div>
+
+<div id="reglage" class="voile" hidden>
+  <form id="reglage-form" class="dialogue" autocomplete="off">
+    <h2 id="reglage-titre"></h2>
+    <p id="reglage-infos" class="gris petit"></p>
+    <div id="reglage-ip">
+      <label class="case"><input id="ip-fixe" type="checkbox"> Toujours la même adresse</label>
+      <label id="ip-bloc">Adresse IP<input id="ip-adresse" maxlength="15" autocapitalize="off" spellcheck="false" placeholder="192.168.1.50"></label>
+    </div>
+    <div id="reglage-dns">
+      <div id="dns-champs"></div>
+      <div class="choix"><button id="dns-box" class="bouton discret" type="button">Remettre la box</button></div>
+    </div>
+    <label>Code de la tablette<input id="reglage-code" type="password" inputmode="numeric" maxlength="12" autocomplete="off" required></label>
+    <p id="reglage-erreur" class="erreur" role="alert" hidden></p>
+    <div class="actions">
+      <button id="reglage-annuler" class="bouton discret" type="button">Annuler</button>
+      <button id="reglage-ok" class="bouton" type="submit">Modifier</button>
+    </div>
+  </form>
+</div>
+
+<!-- Lot 69 : valider une connexion au hub à la place du téléphone. -->
+<div id="validation" class="voile" hidden>
+  <form id="validation-form" class="dialogue" autocomplete="off">
+    <h2>Valider une connexion</h2>
+    <p id="validation-infos" class="gris petit" role="status"></p>
+    <div id="validation-demande" hidden>
+      <div id="validation-numero" class="validation-numero"></div>
+      <p id="validation-qui"></p>
+      <label>Code de la tablette<input id="validation-code" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+    </div>
+    <p id="validation-erreur" class="erreur" role="alert" hidden></p>
+    <div class="actions">
+      <button id="validation-fermer" class="bouton discret" type="button">Fermer</button>
+      <button id="validation-refuser" class="bouton discret" type="button" hidden>Ce n'est pas moi</button>
+      <button id="validation-ok" class="bouton" type="submit" hidden>Valider</button>
+    </div>
+  </form>
+</div>
+
+<script src="/tablette/tablette.js"></script>
+</body>
+</html>

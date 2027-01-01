@@ -1,0 +1,74 @@
+/* messages.css — réponses préparées par Navi (lot 74), partagé par le hub et le téléphone.
+   Complète mails.css (.ml) et contacts.css (.ct). */
+.ms-fil{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:10px 0 14px}
+.ms-bulle{max-width:min(85%,60ch);margin:0;padding:9px 13px;border-radius:3px 3px 3px 3px;background:var(--bg-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.ms-bulle.moi{align-self:flex-end;margin-left:auto;width:fit-content;border-radius:3px 3px 3px 3px;background:color-mix(in srgb,var(--ct) 16%,var(--bg-2))}
+.ms-qui{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ms-reponse{display:grid;gap:8px;max-width:70ch}
+.ms-reponse label{font-size:13.5px;color:var(--muted)}
+.ms-reponse textarea{width:100%;min-height:84px;box-sizing:border-box;resize:vertical;font-size:16px;line-height:1.45;field-sizing:content}
+.ms-etat{margin:0;font-size:13.5px;color:var(--muted)}
+.ms-etat.ok{text-align:right}
+.ms-note{margin:0;padding:10px 13px;border-radius:3px;background:var(--bg-2);overflow-wrap:anywhere}
+.ms-note.err{color:var(--alerte,var(--danger))}
+.ms-actions{margin:0}
+/* À noter sur la fiche (lot 77) */
+.ms-fait{display:grid;gap:6px;max-width:70ch;margin:12px 0 18px}
+.ms-fait label{font-size:13.5px;color:var(--muted)}
+.ms-fait textarea{width:100%;box-sizing:border-box;resize:vertical;font-size:16px;line-height:1.45;field-sizing:content}
+.ms-extrait{margin:0;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.ms-suivi{margin:10px 0;padding-left:20px;display:grid;gap:6px;overflow-wrap:anywhere}
+.ms-choisir{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.ml-reglages input[type=file],.ms-import select{width:100%;max-width:70ch;box-sizing:border-box;font-size:16px}
+/* Mes personnes (lot 78) */
+.ms-gens{list-style:none;margin:10px 0;padding:0;max-width:70ch}
+.ms-gens li{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}
+.ms-gens li:first-child{border-top:0}
+.ms-gens label,.ms-fait label.ms-accord{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 6px;font-size:14px;color:var(--txt);cursor:pointer}
+.ms-gens input,.ms-accord input{width:20px;height:20px;margin:0;accent-color:var(--plein,var(--ct))}
+.ms-gens + .ms-pied{position:sticky;bottom:0;z-index:1;padding:10px 0;background:var(--card,var(--bg))}
+.ml-reglages > .ct-btn,.ml-reglages > .ct-champ{margin-top:10px}
+@media (max-width:760px){.ms-gens + .ms-pied{bottom:calc(76px + env(safe-area-inset-bottom))}}
+/* Messages dans Contacts (lot 84) : qui a écrit à gauche, la conversation à droite */
+.ms{--ct:var(--notes,var(--notes))}
+.ms [hidden]{display:none}
+.ms-haut{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ms-resume{margin:0;font-family:var(--display);font-weight:600;font-size:20px;line-height:1.25}
+.ms .ct-gauche h5{margin:16px 0 4px;font-size:14px}
+.ms .ct-gauche h5:first-child{margin-top:0}
+.ms .ct-ligne{align-items:flex-start}
+.ms-l1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ms-l1 time{flex:none;font-size:12.5px;color:var(--muted)}
+.ct-qui small.ms-apercu{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+.ms-marques{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px}
+.ms-marque{padding:2px 9px;border-radius:3px;background:var(--bg-2);font-size:12.5px;color:var(--muted)}
+.ct-ligne:is(:hover,[aria-current]) .ms-marque:not(.agir){background:var(--card)}
+.ms-marque.agir{background:var(--ct);color:var(--sur-c,var(--sur-c));font-weight:600}
+.ms-jour{align-self:center;margin:8px 0 2px;font-size:12.5px;color:var(--muted)}
+.ms-reponse{margin-top:18px;padding:16px;border-radius:3px;background:var(--bg-2)}
+.ms-reponse .ms-titre{font-family:var(--display);font-weight:600;font-size:16px;color:var(--txt)}
+.ms-reponse .ms-note{padding:0;background:none}
+.ms-reponse .ct-btn.doux{background:var(--card)}
+.ms-reponse .ms-bulle{background:var(--card)}
+.ms-plus .ms-reponse{margin-top:4px}
+.ms-noter{margin-top:24px}
+.ms-arriere > h4{margin:0 0 4px;font-size:19px} .ms-arriere > h4:focus{outline:none}
+.ms-arriere .ml-reglages{margin-top:6px}
+@media (min-width:1000px){
+  #ms-card.ct{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0 28px;align-items:start}
+  #ms-card > :is(.ms-haut,.ct-msg,.ms-arriere,.ms-avis){grid-column:1 / -1}
+  #ms-card > .ct-gauche{max-height:calc(100vh - 300px);min-height:300px;overflow-y:auto;margin:0 -6px;padding:2px 6px}
+}
+@media (max-width:999px){.ms.ouverte > .ms-haut{display:none}}
+.ms .ct-tete h4{margin:0;font-size:21px}
+.ms .ct-tete .ct-rond:has(img){width:58px;height:58px}
+@media (max-width:999px){.ms.ouverte > .ms-avis{display:none}}
+.ms-piste{display:grid;gap:5px;margin-top:4px}
+.ms-voies{margin:12px 0 0}
+.ms-point{display:inline-block;width:8px;height:8px;margin-left:7px;border-radius:50%;background:var(--ct);vertical-align:1px}
+/* Photos (lot 87) */
+.ms-photo{display:flex;flex-direction:column;align-items:flex-start;max-width:min(85%,320px)}
+.ms-photo.moi{align-self:flex-end;align-items:flex-end}
+.ms-photo img{display:block;max-width:100%;max-height:360px;border-radius:3px;background:var(--bg-2)}
+.ms-photo .ct-lien{display:inline-flex;align-items:center}
+.ms-reponse p.ms-titre{margin:0}

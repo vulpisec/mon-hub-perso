@@ -1,0 +1,18 @@
+{
+  "name": "Mon Hub Perso",
+  "short_name": "Hub",
+  "description": "Version téléphone du hub : sport, Navi, agenda, journée, ajouts rapides.",
+  "lang": "fr",
+  "id": "/m/",
+  "start_url": "/m/",
+  "scope": "/m/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#11171D",
+  "theme_color": "#11171D",
+  "icons": [
+    { "src": "/m/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/m/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/m/icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

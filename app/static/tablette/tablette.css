@@ -1,0 +1,258 @@
+/* tablette.css — écran de la tablette (lot 30), thème « Île » du hub (css/theme.css).
+   Pensé pour un écran 1280×800 et une puce graphique de 2012 : aucun flou, ombre, dégradé ni
+   animation ici (les mesures du serveur glissent par tablette.js, lot 53). */
+
+@font-face{ font-family:"Roboto";src:url("/fonts/ile/roboto-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap }
+@font-face{ font-family:"Roboto";src:url("/fonts/ile/roboto-latin-ext-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F }
+@font-face{ font-family:"JetBrains Mono";src:url("/fonts/ile/jetbrains-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 800;font-display:swap }
+:root {
+  --menu: #11171D; --menu-txt: #8C9BAB; --menu-gris: #8292A2; --menu-actif: #25303B; --menu-actif-txt: #E4EBF1; --menu-ok: #7BD88F; --menu-ko: #FF8A8A;
+  --feuille: #11171D; --card: #11171D; --tuile: #1A222B; --champ: #0D1217; --line: #2A3541; --bord: #3A4856; --jauge: #2B3743;
+  --txt: #E4EBF1; --muted: #8C9BAB; --plein: #4FC3A1; --plein-txt: #11171D; --pastille: #FF8A8A; --pastille-txt: #11171D;
+  --ok: #7BD88F; --ko: #FF8A8A; --miel: #E8B364; --attention: #E8B364; --lien: #4FC3A1;
+  --display: Roboto, system-ui, sans-serif; --body: var(--display); --chiffres: "JetBrains Mono", monospace;
+}
+/* Nuit (22 h – 7 h) : plus sombre encore, pour un écran allumé en permanence. */
+body.nuit {
+  --menu: #0A0E12; --feuille: #07090C; --card: #0D1217; --tuile: #141B22; --txt: #B8C2CC; --menu-actif-txt: #B8C2CC; --plein: #3F9C81; --lien: #4FC3A1;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--menu); color: var(--txt); font-family: var(--body); font-size: 16px; line-height: 1.35;
+  font-variant-numeric: tabular-nums; display: flex; overflow: hidden;
+}
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+ul { list-style: none; margin: 0; padding: 0; }
+.gris { color: var(--muted); }
+.petit { font-size: 14px; }
+.sans-marge { margin: 0 0 8px; }
+h1, h2 { margin: 0; font-family: var(--display); font-weight: 600; }
+h2 { font-size: 20px; line-height: 1.2; margin-bottom: 10px; }
+h2 .gris { font-family: var(--body); font-size: 14px; font-weight: 400; margin-left: 4px; }
+
+/* ---------- Menu ---------- */
+.menu { position: relative; flex: 0 0 220px; display: flex; flex-direction: column; padding: 18px 12px 14px 14px; color: var(--menu-txt); }
+.menu > * { position: relative; }
+.marque { display: flex; align-items: center; gap: 10px; padding: 0 4px; font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--menu-actif-txt); white-space: nowrap; }
+.heure { padding: 16px 6px 18px; }
+#horloge { display: block; font-family: var(--display); font-weight: 600; font-size: 58px; line-height: 1; color: var(--menu-actif-txt); }
+#date { display: block; margin-top: 6px; font-size: 15px; color: var(--menu-gris); }
+.liens { display: flex; flex-direction: column; gap: 4px; }
+.lien-menu { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border: 0; border-radius: 3px; background: none; font-size: 17px; font-weight: 600; text-align: left; }
+.lien-menu span { flex: 1 1 auto; }
+.lien-menu[aria-current] { background: var(--menu-actif); color: var(--menu-actif-txt); }
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.nb { min-width: 24px; padding: 2px 7px; border-radius: 3px; background: var(--pastille); color: var(--pastille-txt); font-size: 13px; text-align: center; }
+.menu-bas { margin-top: auto; display: flex; flex-direction: column; gap: 9px; padding: 0 6px; font-size: 14px; }
+.info { padding-left: 18px; position: relative; }
+.info::before { content: ""; position: absolute; left: 0; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--menu-gris); }
+.info.ok::before { background: var(--menu-ok); }
+.info.ko { color: var(--menu-ko); font-weight: 600; }
+.info.ko::before { background: var(--menu-ko); }
+.lien-associer { padding: 8px 0; border: 0; background: none; color: var(--menu-actif-txt); font-size: 14px; text-align: left; text-decoration: underline; }
+
+/* ---------- Feuille et pages ---------- */
+.feuille { flex: 1 1 0; min-width: 0; margin: 0; border-left: 1px solid var(--line); padding: 12px; border-radius: 3px; background: var(--feuille); display: flex; flex-direction: column; gap: 12px; }
+main { flex: 1 1 auto; min-height: 0; }
+.page { height: 100%; display: grid; gap: 12px; }
+.accueil { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 128px minmax(0, 1.12fr) minmax(0, 1fr); }
+.resume-carte { grid-column: 1 / -1; }
+.serveur-carte { grid-column: span 8; }
+.stockage-carte { grid-column: span 4; }
+.box-carte, .resume-services, .passages-carte { grid-column: span 4; }
+.appareils-page { grid-template-columns: minmax(0, 1fr) 320px; }
+.carte { border: 1px solid var(--line); min-width: 0; min-height: 0; background: var(--card); border-radius: 3px; padding: 14px 16px; overflow: hidden; display: flex; flex-direction: column; }
+.defile { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.bandeau { padding: 10px 16px; border-radius: 3px; background: var(--card); color: var(--attention); font-weight: 600; font-size: 15px; }
+.bandeau.ko { color: var(--ko); }
+
+/* ---------- Résumé ---------- */
+.resume-carte { position: relative; padding: 0; background: var(--card); }
+.resume { position: relative; padding: 14px 20px; max-width: 630px; }
+.resume h1 { font-size: 32px; line-height: 1.1; }
+#resume-detail { margin-top: 6px; font-size: 16px; }
+#resume-detail div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.meteo { position: absolute; right: 12px; top: 12px; bottom: 12px; width: 370px; padding: 10px 16px; border-radius: 3px; background: var(--card); display: flex; align-items: center; gap: 12px; }
+.meteo .ciel { width: 46px; height: 46px; flex: none; fill: none; stroke: var(--miel); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.meteo .degres { font-family: var(--display); font-weight: 600; font-size: 36px; line-height: 1; white-space: nowrap; }
+.meteo .texte { flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.meteo .texte div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meteo .texte b { color: var(--txt); font-size: 15px; font-weight: 600; }
+
+/* ---------- Serveur ---------- */
+.serveur-haut { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; gap: 22px; }
+.anneaux { display: flex; gap: 14px; flex: none; }
+.anneau { position: relative; width: 112px; text-align: center; }
+.anneau svg { display: block; width: 112px; height: 112px; }
+.an-fond, .an-part { fill: none; stroke-width: 10; }
+.an-fond { stroke: var(--jauge); }
+.an-part { stroke: var(--ok); stroke-linecap: round; }
+.an-part.haute { stroke: var(--miel); } .an-part.pleine { stroke: var(--ko); }
+.anneau b { position: absolute; left: 0; right: 0; top: 37px; font-family: var(--display); font-size: 26px; line-height: 1; }
+.anneau i { position: absolute; left: 0; right: 0; top: 65px; font-style: normal; font-size: 12px; color: var(--muted); }
+.anneau span { display: block; margin-top: 5px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.courbe-bloc { flex: 1 1 0; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+.courbe-titre { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.courbe { height: 96px; border-radius: 3px; background: var(--tuile); overflow: hidden; }
+.courbe svg { display: block; width: 100%; height: 100%; }
+.courbe .trait { fill: none; stroke: var(--miel); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.courbe .repere { stroke: var(--jauge); stroke-width: 1; }
+.tuiles { display: flex; gap: 10px; margin-top: 10px; }
+.tuile { flex: 1 1 auto; min-width: 0; padding: 8px 12px; border-radius: 3px; background: var(--tuile); }
+.tuile span { display: block; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.tuile b { display: block; font-size: 16px; font-weight: 600; white-space: nowrap; }
+b.ok, .ok-txt { color: var(--ok); } b.ko, .ko-txt { color: var(--ko); }
+
+/* ---------- Stockage, box ---------- */
+.pool { padding: 7px 0; border-top: 1px solid var(--line); }
+.pool:first-child { border-top: 0; padding-top: 0; }
+.ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+.ligne:first-child, .pool .ligne { border-top: 0; }
+.pool .ligne { padding: 0; }
+.ligne b { font-weight: 600; text-align: right; }
+.ligne > span { color: var(--muted); white-space: nowrap; }
+.pool .ligne > span { color: var(--txt); font-weight: 600; }
+.jauge { height: 8px; margin: 6px 0 4px; background: var(--jauge); border-radius: 3px; overflow: hidden; }
+.jauge > div { height: 100%; border-radius: 3px; background: var(--ok); }
+.jauge.haute > div { background: var(--miel); } .jauge.pleine > div { background: var(--ko); }
+.pied { display: flex; justify-content: space-between; gap: 4px 12px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+
+/* ---------- Services ---------- */
+.point { width: 11px; height: 11px; border-radius: 50%; flex: none; background: var(--bord); }
+.point.ok { background: var(--ok); } .point.ko { background: var(--ko); }
+.services-court { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; flex: 1 1 auto; align-content: space-evenly; }
+.services-court li { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 15px; }
+.services-court span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.services { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; overflow-y: auto; }
+.services li { display: flex; align-items: center; gap: 12px; min-height: 92px; padding: 14px 16px; border-radius: 3px; background: var(--tuile); }
+.services .texte { flex: 1 1 auto; min-width: 0; }
+.services b { display: block; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.services .texte span { font-size: 14px; color: var(--muted); }
+.services .texte span.ko-txt { color: var(--ko); }
+
+/* ---------- Courses (lot 56) ---------- */
+.nb.doux { background: var(--jauge); color: var(--menu-txt); }
+.lien-menu[aria-current] .nb.doux { background: var(--tuile); color: var(--txt); }
+.courses-page { grid-template-columns: minmax(0, 1fr); }
+.ajout { display: flex; gap: 10px; margin-bottom: 10px; }
+.ajout input { flex: 1 1 auto; min-width: 0; min-height: 52px; padding: 8px 15px; font: inherit; font-size: 18px; color: var(--txt); background: var(--champ); border: 1px solid var(--bord); border-radius: 3px; }
+.courses { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); grid-auto-rows: max-content; gap: 10px; }
+.courses li { display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 8px 14px; border-radius: 3px; background: var(--tuile); cursor: pointer; }
+.courses li.vide { grid-column: 1 / -1; background: none; padding: 8px 0; cursor: default; }
+.courses .case-article { width: 28px; height: 28px; flex: none; border: 2px solid var(--bord); border-radius: 3px; }
+.courses .case-article svg { display: none; width: 100%; height: 100%; fill: none; stroke: var(--card); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.courses .texte { flex: 1 1 auto; min-width: 0; font-size: 18px; overflow-wrap: anywhere; }
+.courses .quantite { flex: none; color: var(--muted); font-size: 15px; }
+.courses .coche .case-article { background: var(--ok); border-color: var(--ok); }
+.courses .coche .case-article svg { display: block; }
+.courses .coche .texte { color: var(--muted); text-decoration: line-through; }
+.alerte-truenas { padding: 2px 0 8px; font-size: 13px; line-height: 1.35; color: var(--ko); overflow-wrap: anywhere; }
+
+/* ---------- Appareils, passages ---------- */
+.entete { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.entete h2 { margin: 0; }
+.appareils { overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+.appareils li { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 10px; border-top: 1px solid var(--line); }
+.appareils li.inconnu { background: var(--tuile); border-radius: 3px; border-top-color: transparent; }
+.appareils li.absent .nom, .appareils li.absent .ip { color: var(--muted); }
+.appareils .texte { flex: 1 1 auto; min-width: 0; }
+.appareils .nom { font-weight: 600; font-size: 17px; }
+.appareils .sous { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.appareils .ip { font-size: 15px; color: var(--muted); }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 9px; border-radius: 3px; margin-left: 7px; vertical-align: 2px; background: var(--pastille); color: var(--pastille-txt); }
+.badge.nouveau { background: var(--plein); color: var(--plein-txt); }
+.historique li { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.historique li:first-child { border-top: 0; }
+.historique .h { flex: none; min-width: 44px; color: var(--muted); }
+.historique .qui { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.historique .depart .qui { color: var(--muted); }
+.historique .inconnu .qui { color: var(--ko); font-weight: 600; }
+
+/* ---------- Détail d'un service et du serveur (lot 51) ---------- */
+.touche, .services li, .services-court li { cursor: pointer; }
+.voir { float: right; font-family: var(--body); font-size: 14px; font-weight: 600; color: var(--lien); }
+.services .chiffres { display: block; margin-top: 2px; }
+.detail-page { display: flex; flex-direction: column; }
+.tete { flex: none; flex-direction: row; align-items: center; gap: 16px; padding: 10px 14px; }
+.tete-texte { flex: 1 1 auto; min-width: 0; }
+.tete-texte h2 { margin: 0; font-size: 24px; }
+.tete-texte .sous { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.detail-corps { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; align-content: start; grid-auto-rows: max-content; }
+.detail-corps .carte { overflow: visible; }
+.d3 { grid-column: span 3; } .d4 { grid-column: span 4; } .d5 { grid-column: span 5; } .d6 { grid-column: span 6; } .d7 { grid-column: span 7; } .d8 { grid-column: span 8; } .d12 { grid-column: 1 / -1; }
+.gros { font-family: var(--display); font-weight: 600; font-size: 32px; line-height: 1.1; margin-bottom: 8px; }
+.gros span { font-family: var(--body); font-weight: 400; font-size: 14px; color: var(--muted); margin-left: 6px; }
+.axe { display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.detail-corps .tuiles { flex-wrap: wrap; margin-top: 0; }
+.detail-corps .tuile { flex: 1 1 150px; }
+.coeurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 4px 16px; }
+.coeur { font-size: 13px; color: var(--muted); }
+.coeur div:first-child { display: flex; justify-content: space-between; }
+.coeur b { color: var(--txt); }
+.rang { display: grid; grid-template-columns: minmax(0, 1fr) 74px 82px; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); }
+.rang.titre { border-top: 0; padding-top: 0; font-size: 13px; color: var(--muted); }
+.rang > * { text-align: right; } .rang > :first-child { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rang[data-service] { cursor: pointer; } .rang[data-service] > :first-child { color: var(--lien); font-weight: 600; }
+
+/* ---------- Réglages de la Freebox (lot 54) ---------- */
+.colonne { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+.colonne .carte { flex: none; }
+.appareils li.touche { cursor: pointer; }
+.fait { margin-top: 8px; font-weight: 600; color: var(--ok); }
+
+/* ---------- Boutons, association, fiche ---------- */
+.bouton, .lien-admin { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 3px; border: 1px solid transparent; background: var(--plein); color: var(--plein-txt); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.bouton.discret, .lien-admin { background: var(--card); color: var(--txt); border-color: var(--bord); }
+.association { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; }
+.association h1 { font-size: 34px; }
+.association p { max-width: 560px; }
+.voile { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(20, 14, 10, .55); display: flex; align-items: center; justify-content: center; z-index: 10; padding: 10px; }
+.dialogue { width: 540px; max-width: 100%; max-height: 100%; overflow-y: auto; background: var(--card); border-radius: 3px; padding: 20px 22px; }
+.dialogue p { margin: 0; }
+.dialogue label { display: block; margin-top: 10px; color: var(--muted); font-size: 14px; }
+.dialogue input { display: block; width: 100%; min-height: 46px; margin-top: 4px; padding: 8px 13px; font: inherit; font-size: 16px; color: var(--txt); background: var(--champ); border: 1px solid var(--bord); border-radius: 3px; }
+.dialogue select { display: block; width: 100%; min-height: 46px; margin-top: 4px; padding: 8px 13px; font: inherit; font-size: 16px; color: var(--txt); background: var(--champ); border: 1px solid var(--bord); border-radius: 3px; }
+.choix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+.dialogue label.case { display: flex; align-items: center; gap: 10px; color: var(--txt); font-size: 15px; }
+.dialogue label.case input { width: 24px; height: 24px; min-height: 0; margin: 0; flex: none; }
+.fiche-historique { margin-top: 10px; max-height: 90px; overflow-y: auto; }
+.actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.dialogue .erreur { color: var(--ko); margin-top: 10px; }
+:focus-visible { outline: 2px solid var(--miel); outline-offset: 2px; }
+
+/* Écran étroit (téléphone, fenêtre réduite) : tout s'empile et la page défile. */
+@media (max-width: 1000px) {
+  body { display: block; overflow: auto; }
+  .menu { padding-bottom: 16px; }
+  .liens { flex-direction: row; flex-wrap: wrap; }
+  .lien-menu span { flex: none; }
+  .menu-bas { margin-top: 14px; }
+  .feuille { margin: 0; border-radius: 3px 3px 0 0; }
+  .page { display: flex; flex-direction: column; height: auto; }
+  .resume-carte { min-height: 128px; }
+  .meteo { position: relative; right: auto; top: auto; bottom: auto; width: auto; margin: 0 12px 12px; }
+  .serveur-haut, .anneaux { flex-wrap: wrap; }
+  .anneaux { flex: 0 1 auto; }
+  .courbe-bloc { flex-basis: 260px; }
+  .tuiles { flex-wrap: wrap; }
+  .services-court { row-gap: 8px; }
+  .detail-corps { display: flex; flex-direction: column; overflow: visible; }
+  .tete { flex-wrap: wrap; }
+}
+
+/* Lot 69 : valider une connexion */
+.validation-numero { margin: 8px 0 4px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 64px; line-height: 1.1; letter-spacing: .06em; text-align: center; }
+#validation-qui { text-align: center; }
+
+/* ---------- Formes de l'Île ---------- */
+.menu { padding-left: 0; padding-right: 0; }
+.marque, .heure, .menu-bas { margin-left: 18px; margin-right: 12px; padding-left: 0; }
+#horloge { font-family: var(--chiffres); font-weight: 400; letter-spacing: -3px; color: var(--txt); }
+#date { color: #E8B364; font-family: var(--chiffres); font-size: 14px; }
+.liens { gap: 0; }
+.lien-menu { border-radius: 0; font-weight: 400; padding: 0 16px 0 17px; border-left: 3px solid transparent; }
+.lien-menu[aria-current] { border-left-color: var(--plein); }
+.lien-menu[aria-current] .ic { color: var(--plein); }
